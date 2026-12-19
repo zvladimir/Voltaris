@@ -1,0 +1,20 @@
+//! Built-in components, one JSON file each. Generated list: keep in sync with `components/`.
+pub(crate) const FILES: &[&str] = &[
+    include_str!("../components/converter.buck-generic.json"),
+    include_str!("../components/custom.converter-table.json"),
+    include_str!("../components/converter.isolated.json"),
+    include_str!("../components/converter.ldo.json"),
+    include_str!("../components/load.constant-current.json"),
+    include_str!("../components/load.constant-power.json"),
+    include_str!("../components/custom.load-table.json"),
+    include_str!("../components/load.resistive.json"),
+    include_str!("../components/passive.cable-generic.json"),
+    include_str!("../components/passive.cable-sized.json"),
+    include_str!("../components/passive.connector.json"),
+    include_str!("../components/passive.diode.json"),
+    include_str!("../components/passive.fuse.json"),
+    include_str!("../components/passive.hotswap.json"),
+    include_str!("../components/passive.shunt.json"),
+    include_str!("../components/custom.source-curve.json"),
+    include_str!("../components/source.ideal.json"),
+];

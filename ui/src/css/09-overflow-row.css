@@ -1,0 +1,80 @@
+/* ------------------------------------------------- a row that does not run out of room */
+.tb-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+
+.tb-right {
+  flex: none;
+}
+
+/* The shown buttons and an unseen copy of all of them share one cell: the copy gives the row its
+   natural width (what it would need), the shown ones are cut to the room the row really has. */
+.overflow-row {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+}
+
+.overflow-shown {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.overflow-shown > * {
+  flex: none;
+}
+
+
+.overflow-ruler {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Over the end of the row, not beside the buttons: whether it shows must not change the width the
+   row asks for, or the rows would keep resizing each other (an endless loop). */
+.overflow-more {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.overflow-more > button {
+  width: 32px;
+  height: 40px;
+}
+
+.overflow-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-width: min(420px, calc(100vw - 16px));
+  margin-top: 4px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--block-bg);
+  box-shadow: var(--shadow-raised);
+}

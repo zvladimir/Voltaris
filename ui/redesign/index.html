@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Gallery of the interface studies (branch ui/redesign). Pictures only: nothing works in these pages. -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voltaris design studies</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 48px; background: #14161a; color: #e6e8eb; font: 14px/1.45 system-ui, "Noto Sans", sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; } .lead { margin: 0 0 24px; color: #9aa4b2; max-width: 80ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 22px; }
+  .card { display: block; overflow: hidden; border: 1px solid #3a3f47; border-radius: 12px; background: #1d2026; color: inherit; text-decoration: none; }
+  .card:hover { border-color: #6ea0ff; } .card img { display: block; width: 100%; border-bottom: 1px solid #3a3f47; }
+  .card div { padding: 12px 16px 14px; } .card h2 { margin: 0 0 4px; font-size: 16px; } .card p { margin: 0 0 6px; color: #c3c9d2; }
+  .card small { color: #9aa4b2; }
+  h2.sec { margin: 34px 0 14px; font-size: 18px; }
+</style></head><body>
+<h1>Voltaris: interface studies</h1>
+<p class="lead">The data is made up and nothing works. Round 3 mixes the ideas you liked. Round 1 keeps one skeleton: a top panel with big buttons, the work field and a right panel that cannot be hidden. Round 2 changes the whole idea of the window. Click a card to open the page at full size.</p>
+<h2 class="sec">Round 3: your favorites combined (with the project tree)</h2>
+<div class="grid">
+  <a class="card" href="h1-reference-outline.html"><img src="thumbs/h1-reference-outline.png" alt="H1 · Reference + project tree" />
+    <div><h2>H1 · Reference + project tree</h2><p>Your favorite, almost unchanged: two rows of big buttons. New on the left: the project tree (the power tree as on the schematic, then scenarios, variables, widgets) and a path bar over the schematic. Library moved into a tab of the left panel.</p><small>Theme: follows the system (dark and light)</small></div></a>
+  <a class="card" href="h2-ribbon-outline.html"><img src="thumbs/h2-ribbon-outline.png" alt="H2 · Ribbon, reworked + project tree" />
+    <div><h2>H2 · Ribbon, reworked + project tree</h2><p>The ribbon of v1, but lower: one slim bar with the tabs and Calculate, and a ribbon of 66px without group captions (it had 138px). The ribbon can be collapsed with the arrow.</p><small>Theme: follows the system (dark and light)</small></div></a>
+  <a class="card" href="h3-short-top.html"><img src="thumbs/h3-short-top.png" alt="H3 · Short top row + project tree (reworked)" />
+    <div><h2>H3 · Short top row + project tree</h2><p>One row on top: file, history, Calculate, then Align, Group, Clone, Ungroup, Chart, Table, Text, and on the right Capture bug, Settings, Donate. In a window narrower than 1400px the edit buttons go to a second row. Cut, Copy, Paste and Delete have no buttons (keys only). The left panel has two tabs, Project and Library. The analysis panels (Profiles, Timeline, Transient, Scenarios, Sweeps, SPICE) are tabs along the bottom of the work area, next to Schematic. The right panel holds only the selected block. A status bar runs along the bottom: project counts, the totals (Sources, Loads, Loss, η) and the calculation state.</p><small>Theme: follows the system (dark and light)</small></div></a>
+
+  <a class="card" href="h3-complex.html"><img src="thumbs/h3-complex.png" alt="H3 on a complex schematic" />
+    <div><h2>H3 · on a complex schematic</h2><p>The same window with two channels and 21 blocks: a long project tree (scrolls), a block fed from both channels (a link row in the tree and a merge on the schematic), channel frames on the field, a mini-map in the corner, two warnings.</p><small>Theme: follows the system (dark and light)</small></div></a>
+
+  <a class="card" href="h3-split.html"><img src="thumbs/h3-split.png" alt="H3 with a split work area" />
+    <div><h2>H3 · split work area</h2><p>The work area is divided into three parts. Each part has its own tabs at the bottom (Schematic and SPICE; Timeline, Transient and Profiles; Scenarios and Sweeps) and a menu for split, move and close. The bars between parts are dragged to resize.</p><small>Theme: follows the system (dark and light)</small></div></a>
+  <a class="card" href="h3-split-drag.html"><img src="thumbs/h3-split-drag.png" alt="H3 dragging a tab" />
+    <div><h2>H3 · dragging a tab</h2><p>The moment of dragging the Sweeps tab over the schematic: five drop zones appear in the middle of the part (top, left, centre, right, bottom). The chosen zone shows a blue preview of the new part, here "Split right".</p><small>Theme: follows the system (dark and light)</small></div></a>
+
+  <a class="card" href="h3-live.html"><img src="thumbs/h3-live.png" alt="H3 live layout" />
+    <div><h2>H3 · live layout (try it)</h2><p>Not a picture: drag a tab by its label to move it. Drop it on the edge of a part to split the window, in the middle of a part to add it as a tab, on a tab strip to place it between tabs. Drag the bars to resize. The menu with three dots splits a part or resets the layout. The layout is remembered.</p><small>Theme: follows the system (dark and light)</small></div></a>
+</div>
+<h2 class="sec">Round 1: the same skeleton (top panel, field, right panel)</h2>
+<div class="grid">
+  <a class="card" href="reference.html"><img src="thumbs/reference.png" alt="Reference" />
+    <div><h2>Reference</h2><p>Two rows of big buttons, as in ECW. The current idea, kept to compare with.</p><small>Theme: dark / light by system</small></div></a>
+  <a class="card" href="v1-ribbon.html"><img src="thumbs/v1-ribbon.png" alt="1 · Ribbon with tabs" />
+    <div><h2>1 · Ribbon with tabs</h2><p>Like an office program: tabs Home, Insert, Analysis. One row of big buttons at a time, with group names under them. Calculate always stays in the blue title bar.</p><small>Theme: light</small></div></a>
+  <a class="card" href="v2-dense.html"><img src="thumbs/v2-dense.png" alt="2 · One dense row" />
+    <div><h2>2 · One dense row</h2><p>The whole top panel is one low row. Main actions are big, rare ones are small icons in matrices. The least height for the schematic.</p><small>Theme: dark</small></div></a>
+  <a class="card" href="v3-paper.html"><img src="thumbs/v3-paper.png" alt="3 · Engineer's paper" />
+    <div><h2>3 · Engineer's paper</h2><p>A drawing sheet: frame, mono labels, hatched block stripes, a title block in the right panel. For people who think in drawings.</p><small>Theme: paper</small></div></a>
+  <a class="card" href="v4-tiles.html"><img src="thumbs/v4-tiles.png" alt="4 · Colored tiles" />
+    <div><h2>4 · Colored tiles</h2><p>Every group has its own color of icon tile; the right panel opens with a big efficiency ring. Easy to find a button by color.</p><small>Theme: dark</small></div></a>
+  <a class="card" href="v5-tabs.html"><img src="thumbs/v5-tabs.png" alt="5 · Few buttons, tabbed side panel" />
+    <div><h2>5 · Few buttons, tabbed side panel</h2><p>Only the main buttons stay on top. Edit, groups, widgets and analysis panels move into the tabs of the right panel (Block, Tools, Panels).</p><small>Theme: light</small></div></a>
+</div>
+<h2 class="sec">Round 2: different ideas</h2>
+<div class="grid">
+  <a class="card" href="n1-floating.html"><img src="thumbs/n1-floating.png" alt="A · Floating cards" />
+    <div><h2>A · Floating cards</h2><p>No panels at all: the schematic fills the window and every tool floats over it as a card. A dark mini-bar with Cut / Copy / Delete hangs above the selected block.</p><small>Theme: light</small></div></a>
+  <a class="card" href="n2-dock.html"><img src="thumbs/n2-dock.png" alt="B · Dock and popover" />
+    <div><h2>B · Dock and popover</h2><p>All buttons live in one big dock at the bottom (the Calculate icon is the largest). Block parameters open in a popover right at the block, not in a side panel.</p><small>Theme: dark glass</small></div></a>
+  <a class="card" href="n3-ide.html"><img src="thumbs/n3-ide.png" alt="C · Like an IDE" />
+    <div><h2>C · Like an IDE</h2><p>Left: an outline tree of all blocks with live numbers and warnings. Tabs: Schematic, Results, Netlist. A results table and Problems at the bottom, a status bar under everything.</p><small>Theme: dark</small></div></a>
+  <a class="card" href="n4-dashboard.html"><img src="thumbs/n4-dashboard.png" alt="D · Dashboard" />
+    <div><h2>D · Dashboard</h2><p>Results first: big numbers, a power-flow diagram (where every watt goes) and findings. The schematic is just one card; “Open editor” goes to it.</p><small>Theme: light, colorful</small></div></a>
+  <a class="card" href="n5-cad.html"><img src="thumbs/n5-cad.png" alt="E · Like a CAD program" />
+    <div><h2>E · Like a CAD program</h2><p>Text menus, a toolbar of small icons, palettes on the left, a command line at the bottom that prints what the program does, coordinates and GRID / SNAP in the status bar.</p><small>Theme: dark, yellow accent</small></div></a>
+</div></body></html>

@@ -1,0 +1,4030 @@
+(
+  format_version: 2,
+  project: (
+    name: "OCP Tioga Pass: 2-socket server board",
+    blocks: [
+      (
+        id: "0223cc5c-c320-4594-bd41-7b867e244644",
+        kind: Load,
+        name: "CPU0 VCCIN",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "cpu_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 20.0,
+            max: 190.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("0194f0d8-8fe9-438b-aabe-0b8447562a8b"),
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("0223cc5c-c320-4594-bd41-7b867e244644"),
+        enabled: true,
+      ),
+      (
+        id: "0433ba3f-c38f-45bc-b753-11ba331927c1",
+        kind: Converter,
+        name: "CPU0 VCCIN VR TDA21470",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.0005,
+          "vout": 1.8,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 1.0,
+                eta: 0.784,
+              ),
+              (
+                iout: 5.0,
+                eta: 0.864,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 40.0,
+                eta: 0.929,
+              ),
+              (
+                iout: 70.0,
+                eta: 0.934,
+              ),
+              (
+                iout: 100.0,
+                eta: 0.929,
+              ),
+              (
+                iout: 140.0,
+                eta: 0.919,
+              ),
+              (
+                iout: 158.0,
+                eta: 0.909,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 1.0,
+                eta: 0.776,
+              ),
+              (
+                iout: 5.0,
+                eta: 0.856,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 40.0,
+                eta: 0.921,
+              ),
+              (
+                iout: 70.0,
+                eta: 0.926,
+              ),
+              (
+                iout: 100.0,
+                eta: 0.921,
+              ),
+              (
+                iout: 140.0,
+                eta: 0.911,
+              ),
+              (
+                iout: 158.0,
+                eta: 0.901,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 158.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("0433ba3f-c38f-45bc-b753-11ba331927c1"),
+        enabled: true,
+      ),
+      (
+        id: "05727fe8-8ba9-463b-a37e-47e1587655d9",
+        kind: Load,
+        name: "CPU1 VCCIO",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 6.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 4.0,
+            max: 10.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("1792ad4f-14fe-4958-89b7-aac982b493b2"),
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("05727fe8-8ba9-463b-a37e-47e1587655d9"),
+        enabled: true,
+      ),
+      (
+        id: "08476c94-f6df-4e58-8012-493566a05af9",
+        kind: Load,
+        name: "CPU0 VCCIO",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 6.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 4.0,
+            max: 10.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("1792ad4f-14fe-4958-89b7-aac982b493b2"),
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("08476c94-f6df-4e58-8012-493566a05af9"),
+        enabled: true,
+      ),
+      (
+        id: "1869cf73-e2e2-44de-b1ca-bc86b0a9348f",
+        kind: Converter,
+        name: "P1V05 STBY TDA21460",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.002,
+          "vout": 1.05,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.1,
+                eta: 0.654,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.804,
+              ),
+              (
+                iout: 1.5,
+                eta: 0.864,
+              ),
+              (
+                iout: 4.0,
+                eta: 0.884,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.874,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.1,
+                eta: 0.646,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.796,
+              ),
+              (
+                iout: 1.5,
+                eta: 0.856,
+              ),
+              (
+                iout: 4.0,
+                eta: 0.876,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.866,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 10.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("1869cf73-e2e2-44de-b1ca-bc86b0a9348f"),
+        enabled: true,
+      ),
+      (
+        id: "1cb6abc1-d9ff-41de-9352-72a97328adbc",
+        kind: HotSwap,
+        name: "PCIe isolation",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 15.0,
+          "ramp": 0.002,
+          "ron": 0.005,
+          "uvlo": 9.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 16.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 16.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.hotswap",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("1cb6abc1-d9ff-41de-9352-72a97328adbc"),
+        enabled: true,
+      ),
+      (
+        id: "1cde187a-3b02-4000-bc06-42d1bce2f99b",
+        kind: Load,
+        name: "CPU0 DIMMs AB",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "3 * dimm_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 6.0,
+            max: 36.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("ea1906b5-d19a-4d81-9446-f547f9b8e5c0"),
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("1cde187a-3b02-4000-bc06-42d1bce2f99b"),
+        enabled: true,
+      ),
+      (
+        id: "2770c489-bf1c-4fd7-821e-fb9bcd77c687",
+        kind: Load,
+        name: "PCH 1.05 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 4.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {},
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("2770c489-bf1c-4fd7-821e-fb9bcd77c687"),
+        enabled: true,
+      ),
+      (
+        id: "2b0c4932-6004-47f9-a117-1ed9e23a84c5",
+        kind: Converter,
+        name: "PVNN STBY TDA21460",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.002,
+          "vout": 0.9,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.1,
+                eta: 0.654,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.804,
+              ),
+              (
+                iout: 1.5,
+                eta: 0.864,
+              ),
+              (
+                iout: 4.0,
+                eta: 0.884,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.874,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.1,
+                eta: 0.646,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.796,
+              ),
+              (
+                iout: 1.5,
+                eta: 0.856,
+              ),
+              (
+                iout: 4.0,
+                eta: 0.876,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.866,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 8.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("2b0c4932-6004-47f9-a117-1ed9e23a84c5"),
+        enabled: true,
+      ),
+      (
+        id: "304a78ec-ed59-4f43-bc95-48b7c8c76bb2",
+        kind: Load,
+        name: "CPU0 DIMMs CD",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "3 * dimm_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 6.0,
+            max: 36.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("ea1906b5-d19a-4d81-9446-f547f9b8e5c0"),
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("304a78ec-ed59-4f43-bc95-48b7c8c76bb2"),
+        enabled: true,
+      ),
+      (
+        id: "310cd527-1696-429c-b4b9-d7b19db37b98",
+        kind: HotSwap,
+        name: "Disk isolation",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 15.0,
+          "ramp": 0.002,
+          "ron": 0.01,
+          "uvlo": 9.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 13.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 16.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.hotswap",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("310cd527-1696-429c-b4b9-d7b19db37b98"),
+        enabled: true,
+      ),
+      (
+        id: "3805c894-ceea-4058-a6eb-d332a52c4a7e",
+        kind: Converter,
+        name: "CPU0 VDDQ CD TDA21470",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.2,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.754,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.854,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.904,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.746,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.846,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.896,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 45.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("3805c894-ceea-4058-a6eb-d332a52c4a7e"),
+        enabled: true,
+      ),
+      (
+        id: "3d07dc25-1732-4def-b97f-f09dcd5a2044",
+        kind: Load,
+        name: "HDDs 12 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.1,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "current": "hdd_count * 1.0",
+        },
+        limits: {},
+        ranges: {
+          "current": (
+            min: 0.0,
+            max: 9.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-current",
+          version: 1,
+        )),
+        profile: Some("cca50185-73c0-4b2b-bd90-2c885764db04"),
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("3d07dc25-1732-4def-b97f-f09dcd5a2044"),
+        enabled: true,
+      ),
+      (
+        id: "443ed886-9e9a-42bb-b102-c0b47e5849b8",
+        kind: Converter,
+        name: "CPU0 VDDQ AB TDA21470",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.2,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.754,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.854,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.904,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.746,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.846,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.896,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 45.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("443ed886-9e9a-42bb-b102-c0b47e5849b8"),
+        enabled: true,
+      ),
+      (
+        id: "45b60429-f4d0-4451-bc0a-549bb602d1dc",
+        kind: Converter,
+        name: "CPU0 VCCSA VR TDA21460",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.0,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.724,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.824,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.884,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.894,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.874,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.716,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.816,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.876,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.886,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.866,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 18.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("45b60429-f4d0-4451-bc0a-549bb602d1dc"),
+        enabled: true,
+      ),
+      (
+        id: "4a3459f9-5f98-4b33-9f41-9551ba2c4c53",
+        kind: HotSwap,
+        name: "HSC ADM1278",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 48.8,
+          "ramp": 0.002,
+          "ron": 0.0015,
+          "uvlo": 10.1,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 100.0,
+          "p_loss_max": 15.0,
+          "v_in_max": 16.0,
+        },
+        ranges: {
+          "ilimit": (
+            min: 48.8,
+            max: 100.0,
+          ),
+        },
+        component: Some((
+          id: "passive.hotswap",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("1cd88ef0-9ef8-40d8-8da8-2333e1d1327c"),
+        twin: Some("4a3459f9-5f98-4b33-9f41-9551ba2c4c53"),
+        enabled: true,
+      ),
+      (
+        id: "61688c6e-e004-44a2-b75d-9f3915ce68b1",
+        kind: Load,
+        name: "PCIe x32 riser",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 25.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 10.0,
+            max: 100.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("71eda1df-a523-4439-b99d-7f9387ee46be"),
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("61688c6e-e004-44a2-b75d-9f3915ce68b1"),
+        enabled: true,
+      ),
+      (
+        id: "6c28fda7-3884-4d0b-96f2-6a4778943608",
+        kind: Load,
+        name: "HDDs 5 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.1,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "current": "hdd_count * 0.75",
+        },
+        limits: {},
+        ranges: {
+          "current": (
+            min: 0.0,
+            max: 6.75,
+          ),
+        },
+        component: Some((
+          id: "load.constant-current",
+          version: 1,
+        )),
+        profile: Some("ed391f3a-6913-42bf-8a31-9a69a46e2dbb"),
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("6c28fda7-3884-4d0b-96f2-6a4778943608"),
+        enabled: true,
+      ),
+      (
+        id: "72fcb2c3-ac29-49d4-97ea-2388c819206e",
+        kind: Converter,
+        name: "P3V3 VR",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.005,
+          "vout": 3.3,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.1,
+                eta: 0.684,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.824,
+              ),
+              (
+                iout: 1.8,
+                eta: 0.914,
+              ),
+              (
+                iout: 3.6,
+                eta: 0.924,
+              ),
+              (
+                iout: 5.4,
+                eta: 0.919,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.914,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.1,
+                eta: 0.676,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.816,
+              ),
+              (
+                iout: 1.8,
+                eta: 0.906,
+              ),
+              (
+                iout: 3.6,
+                eta: 0.916,
+              ),
+              (
+                iout: 5.4,
+                eta: 0.911,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.906,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 6.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("72fcb2c3-ac29-49d4-97ea-2388c819206e"),
+        enabled: true,
+      ),
+      (
+        id: "7d6fa546-b76c-4649-af32-c1951f6ff698",
+        kind: Load,
+        name: "CPU0 VCCSA",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 8.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 6.0,
+            max: 12.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("b31fcf1e-8c45-4034-a91d-bf87727fe49e"),
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("7d6fa546-b76c-4649-af32-c1951f6ff698"),
+        enabled: true,
+      ),
+      (
+        id: "815522d4-6802-42ca-9c09-fbef404b0876",
+        kind: Converter,
+        name: "CPU1 VDDQ AB TDA21470",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.2,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.754,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.854,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.904,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.746,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.846,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.896,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 45.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("815522d4-6802-42ca-9c09-fbef404b0876"),
+        enabled: true,
+      ),
+      (
+        id: "8b6b7c4a-e1d7-4f47-81db-08d13dfa7a8d",
+        kind: Converter,
+        name: "CPU1 VDDQ CD TDA21470",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.2,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.754,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.854,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.924,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.904,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.5,
+                eta: 0.746,
+              ),
+              (
+                iout: 2.0,
+                eta: 0.846,
+              ),
+              (
+                iout: 6.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 30.0,
+                eta: 0.916,
+              ),
+              (
+                iout: 45.0,
+                eta: 0.896,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 45.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("8b6b7c4a-e1d7-4f47-81db-08d13dfa7a8d"),
+        enabled: true,
+      ),
+      (
+        id: "8e3d4c2e-f09b-482d-a11d-da1645291eb0",
+        kind: Load,
+        name: "M.2 SSD and TPM",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 8.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 2.0,
+            max: 10.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("8e3d4c2e-f09b-482d-a11d-da1645291eb0"),
+        enabled: true,
+      ),
+      (
+        id: "96ede095-669a-4907-9485-e206094adf47",
+        kind: Cable,
+        name: "P12V_AUX plane",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.0005,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 120.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.cable-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("1cd88ef0-9ef8-40d8-8da8-2333e1d1327c"),
+        twin: Some("96ede095-669a-4907-9485-e206094adf47"),
+        enabled: true,
+      ),
+      (
+        id: "b7e4d463-bb57-4d0f-987b-289bb699a052",
+        kind: Load,
+        name: "System fans",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 24.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 8.0,
+            max: 60.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("a0fb51af-dc60-4a48-986a-c12fd63e9576"),
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("b7e4d463-bb57-4d0f-987b-289bb699a052"),
+        enabled: true,
+      ),
+      (
+        id: "b8ca4f79-af99-4ba9-bfc9-1175af25cdb5",
+        kind: Converter,
+        name: "CPU1 VCCIN VR TDA21470",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.0005,
+          "vout": 1.8,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 1.0,
+                eta: 0.784,
+              ),
+              (
+                iout: 5.0,
+                eta: 0.864,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 40.0,
+                eta: 0.929,
+              ),
+              (
+                iout: 70.0,
+                eta: 0.934,
+              ),
+              (
+                iout: 100.0,
+                eta: 0.929,
+              ),
+              (
+                iout: 140.0,
+                eta: 0.919,
+              ),
+              (
+                iout: 158.0,
+                eta: 0.909,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 1.0,
+                eta: 0.776,
+              ),
+              (
+                iout: 5.0,
+                eta: 0.856,
+              ),
+              (
+                iout: 15.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 40.0,
+                eta: 0.921,
+              ),
+              (
+                iout: 70.0,
+                eta: 0.926,
+              ),
+              (
+                iout: 100.0,
+                eta: 0.921,
+              ),
+              (
+                iout: 140.0,
+                eta: 0.911,
+              ),
+              (
+                iout: 158.0,
+                eta: 0.901,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 158.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("b8ca4f79-af99-4ba9-bfc9-1175af25cdb5"),
+        enabled: true,
+      ),
+      (
+        id: "b8d871b0-198e-431a-b769-2d8cd5ae9e59",
+        kind: Load,
+        name: "CPU1 VCCSA",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 8.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 6.0,
+            max: 12.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("b31fcf1e-8c45-4034-a91d-bf87727fe49e"),
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("b8d871b0-198e-431a-b769-2d8cd5ae9e59"),
+        enabled: true,
+      ),
+      (
+        id: "ba36c9a6-a130-4a72-97fb-b8bb7ed69591",
+        kind: Converter,
+        name: "CPU1 VCCIO VR TDA21460",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.0,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.724,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.824,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.884,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.894,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.874,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.716,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.816,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.876,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.886,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.866,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 15.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("ba36c9a6-a130-4a72-97fb-b8bb7ed69591"),
+        enabled: true,
+      ),
+      (
+        id: "c42e7251-bbc7-4ec3-aadb-0466d1402830",
+        kind: Source,
+        name: "ORv2 bus bar",
+        ports: [
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "resistance": 0.004,
+          "voltage": 12.0,
+        },
+        curves: [],
+        formulas: {
+          "voltage": "v_bus",
+        },
+        limits: {},
+        ranges: {
+          "voltage": (
+            min: 11.0,
+            max: 13.0,
+          ),
+        },
+        component: Some((
+          id: "source.ideal",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("1cd88ef0-9ef8-40d8-8da8-2333e1d1327c"),
+        twin: Some("c42e7251-bbc7-4ec3-aadb-0466d1402830"),
+        enabled: true,
+      ),
+      (
+        id: "c78b8524-64db-49ae-ad86-87e3fc20843b",
+        kind: HotSwap,
+        name: "Fan MOSFET",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 10.0,
+          "ramp": 0.002,
+          "ron": 0.005,
+          "uvlo": 10.5,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 9.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 16.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.hotswap",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("c78b8524-64db-49ae-ad86-87e3fc20843b"),
+        enabled: true,
+      ),
+      (
+        id: "c95961a6-1051-4c9a-b79f-a60133a6668d",
+        kind: Load,
+        name: "CPU1 DIMMs AB",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "3 * dimm_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 6.0,
+            max: 36.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("ea1906b5-d19a-4d81-9446-f547f9b8e5c0"),
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("c95961a6-1051-4c9a-b79f-a60133a6668d"),
+        enabled: true,
+      ),
+      (
+        id: "d941fed8-1e21-405b-88ee-cc40070d4e91",
+        kind: Load,
+        name: "OCP mezzanine NIC",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 12.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "power": (
+            min: 8.0,
+            max: 25.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("09b438ae-1804-42fc-8625-e35d5089cf25"),
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("d941fed8-1e21-405b-88ee-cc40070d4e91"),
+        enabled: true,
+      ),
+      (
+        id: "d9f024c3-65bf-456f-bd83-b350e58e4e96",
+        kind: Cable,
+        name: "AirMax VS Power 2x2",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.001,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 120.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.cable-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("1cd88ef0-9ef8-40d8-8da8-2333e1d1327c"),
+        twin: Some("d9f024c3-65bf-456f-bd83-b350e58e4e96"),
+        enabled: true,
+      ),
+      (
+        id: "de83030a-1163-4591-a42a-4075567fb138",
+        kind: Load,
+        name: "USB SATA 5 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 5.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {},
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("de83030a-1163-4591-a42a-4075567fb138"),
+        enabled: true,
+      ),
+      (
+        id: "e16530df-3bf5-4089-8fa8-93138c2f5611",
+        kind: Load,
+        name: "CPU1 DIMMs CD",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "3 * dimm_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 6.0,
+            max: 36.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("ea1906b5-d19a-4d81-9446-f547f9b8e5c0"),
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("e16530df-3bf5-4089-8fa8-93138c2f5611"),
+        enabled: true,
+      ),
+      (
+        id: "e1e86191-f5cc-4b81-8ba0-9aa8cc96b052",
+        kind: Converter,
+        name: "P5V VR",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.005,
+          "vout": 5.0,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.2,
+                eta: 0.704,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.854,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 4.0,
+                eta: 0.919,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.929,
+              ),
+              (
+                iout: 11.0,
+                eta: 0.919,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.914,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.2,
+                eta: 0.696,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.846,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 4.0,
+                eta: 0.911,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.921,
+              ),
+              (
+                iout: 11.0,
+                eta: 0.911,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.906,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 12.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("9b72becc-4028-441b-b40a-3690c7b58438"),
+        twin: Some("e1e86191-f5cc-4b81-8ba0-9aa8cc96b052"),
+        enabled: true,
+      ),
+      (
+        id: "e25e7e7d-f495-4eb1-a341-dd65425dd7ea",
+        kind: Converter,
+        name: "CPU1 VCCSA VR TDA21460",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.0,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.724,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.824,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.884,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.894,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.874,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.716,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.816,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.876,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.886,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.866,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 18.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("e25e7e7d-f495-4eb1-a341-dd65425dd7ea"),
+        enabled: true,
+      ),
+      (
+        id: "e333a4ba-d645-49f4-9f39-b204038735c3",
+        kind: Converter,
+        name: "CPU0 VCCIO VR TDA21460",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.001,
+          "vout": 1.0,
+        },
+        curves: [
+          (
+            vin: 10.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.724,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.824,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.884,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.904,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.894,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.874,
+              ),
+            ],
+          ),
+          (
+            vin: 14.0,
+            points: [
+              (
+                iout: 0.3,
+                eta: 0.716,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.816,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.876,
+              ),
+              (
+                iout: 8.0,
+                eta: 0.896,
+              ),
+              (
+                iout: 12.0,
+                eta: 0.886,
+              ),
+              (
+                iout: 18.0,
+                eta: 0.866,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 15.0,
+          "v_in_max": 16.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("f9a52892-5d9d-4154-bdbd-89d21def0ade"),
+        twin: Some("e333a4ba-d645-49f4-9f39-b204038735c3"),
+        enabled: true,
+      ),
+      (
+        id: "ea8adef0-2a3e-4eb3-8448-2657f7e541b1",
+        kind: Load,
+        name: "CPU1 VCCIN",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "cpu_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 20.0,
+            max: 190.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("0194f0d8-8fe9-438b-aabe-0b8447562a8b"),
+        custom: None,
+        geometry: None,
+        group: Some("e350ec64-c89d-4660-8a98-a3bf0c2200ac"),
+        twin: Some("ea8adef0-2a3e-4eb3-8448-2657f7e541b1"),
+        enabled: true,
+      ),
+      (
+        id: "ec54a457-0509-4d35-9e88-077c00236cb9",
+        kind: Load,
+        name: "PCH VNN",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 3.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {},
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("ec54a457-0509-4d35-9e88-077c00236cb9"),
+        enabled: true,
+      ),
+      (
+        id: "fb396553-0d51-415c-8db2-d804d3f1b3e8",
+        kind: Load,
+        name: "BMC AST2500",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 4.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {},
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: Some("3cb814b3-c384-4beb-a898-b8e8c7ed9573"),
+        twin: Some("fb396553-0d51-415c-8db2-d804d3f1b3e8"),
+        enabled: true,
+      ),
+    ],
+    wires: [
+      (
+        id: "01a1f593-776d-4206-a924-ca0c8a4a7ecc",
+        from: (
+          block: "ba36c9a6-a130-4a72-97fb-b8bb7ed69591",
+          port: "out",
+        ),
+        to: (
+          block: "05727fe8-8ba9-463b-a37e-47e1587655d9",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "10c7667f-5e43-4055-b7e6-9481110ff404",
+        from: (
+          block: "443ed886-9e9a-42bb-b102-c0b47e5849b8",
+          port: "out",
+        ),
+        to: (
+          block: "1cde187a-3b02-4000-bc06-42d1bce2f99b",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "1bbd029c-1766-497a-97df-22c0639f8269",
+        from: (
+          block: "3805c894-ceea-4058-a6eb-d332a52c4a7e",
+          port: "out",
+        ),
+        to: (
+          block: "304a78ec-ed59-4f43-bc95-48b7c8c76bb2",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "3297c4fd-5ffd-468f-a7c6-156600a84bba",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "45b60429-f4d0-4451-bc0a-549bb602d1dc",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "32deb89d-d6b6-46c5-a93a-affb0609d379",
+        from: (
+          block: "e1e86191-f5cc-4b81-8ba0-9aa8cc96b052",
+          port: "out",
+        ),
+        to: (
+          block: "6c28fda7-3884-4d0b-96f2-6a4778943608",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "342527b7-288f-48de-a771-753ede3cccd3",
+        from: (
+          block: "1cb6abc1-d9ff-41de-9352-72a97328adbc",
+          port: "out",
+        ),
+        to: (
+          block: "d941fed8-1e21-405b-88ee-cc40070d4e91",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "3cd7947e-e5fc-4536-9935-e2697b05b1f1",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "310cd527-1696-429c-b4b9-d7b19db37b98",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "42651a8b-d879-44cb-b308-1e781bd66ea8",
+        from: (
+          block: "c42e7251-bbc7-4ec3-aadb-0466d1402830",
+          port: "out",
+        ),
+        to: (
+          block: "d9f024c3-65bf-456f-bd83-b350e58e4e96",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "4600bf70-c3ea-45bf-8c6c-28028d3d3cc6",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "0433ba3f-c38f-45bc-b753-11ba331927c1",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "4ed6de03-1750-4c15-9809-5ecbd53fe139",
+        from: (
+          block: "b8ca4f79-af99-4ba9-bfc9-1175af25cdb5",
+          port: "out",
+        ),
+        to: (
+          block: "ea8adef0-2a3e-4eb3-8448-2657f7e541b1",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "51ca946e-2609-4137-95eb-a32f7a270e3e",
+        from: (
+          block: "72fcb2c3-ac29-49d4-97ea-2388c819206e",
+          port: "out",
+        ),
+        to: (
+          block: "fb396553-0d51-415c-8db2-d804d3f1b3e8",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "52ee4b15-f9e0-4537-84ec-8577973da53b",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "72fcb2c3-ac29-49d4-97ea-2388c819206e",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "5d79ceda-36eb-4a8a-a0bf-bcb398bea362",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "b8ca4f79-af99-4ba9-bfc9-1175af25cdb5",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "5e2b6c42-4a1d-4d14-844e-deae2a7c5fea",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "8b6b7c4a-e1d7-4f47-81db-08d13dfa7a8d",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "6880a2f7-2ab5-47d1-b102-15f5ea1f5519",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "1869cf73-e2e2-44de-b1ca-bc86b0a9348f",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "6b121927-2b13-4dc5-858e-294a4bb2e289",
+        from: (
+          block: "0433ba3f-c38f-45bc-b753-11ba331927c1",
+          port: "out",
+        ),
+        to: (
+          block: "0223cc5c-c320-4594-bd41-7b867e244644",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "6c2c090f-389a-45fa-9447-4d98fd583d11",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "e1e86191-f5cc-4b81-8ba0-9aa8cc96b052",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "7793053e-c324-4bb4-9e12-b8852d4e44d6",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "3805c894-ceea-4058-a6eb-d332a52c4a7e",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "7c673f73-8aec-4c95-9f28-cc0622eda994",
+        from: (
+          block: "45b60429-f4d0-4451-bc0a-549bb602d1dc",
+          port: "out",
+        ),
+        to: (
+          block: "7d6fa546-b76c-4649-af32-c1951f6ff698",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "8f0d189a-a046-46ae-a235-8dc78ed46f54",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "815522d4-6802-42ca-9c09-fbef404b0876",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "9ccd22ee-9e97-4366-88f3-eabd2dabc372",
+        from: (
+          block: "8b6b7c4a-e1d7-4f47-81db-08d13dfa7a8d",
+          port: "out",
+        ),
+        to: (
+          block: "e16530df-3bf5-4089-8fa8-93138c2f5611",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "9e524e7f-806d-4ca0-af91-16b7e8a933d2",
+        from: (
+          block: "310cd527-1696-429c-b4b9-d7b19db37b98",
+          port: "out",
+        ),
+        to: (
+          block: "3d07dc25-1732-4def-b97f-f09dcd5a2044",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "a3a92e3c-ac62-410c-a4f3-0d035f023362",
+        from: (
+          block: "1cb6abc1-d9ff-41de-9352-72a97328adbc",
+          port: "out",
+        ),
+        to: (
+          block: "61688c6e-e004-44a2-b75d-9f3915ce68b1",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "a748882a-3105-4719-81d6-2058b92518eb",
+        from: (
+          block: "e1e86191-f5cc-4b81-8ba0-9aa8cc96b052",
+          port: "out",
+        ),
+        to: (
+          block: "de83030a-1163-4591-a42a-4075567fb138",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "a970f68c-b15f-4b1c-927f-6584e80d0eba",
+        from: (
+          block: "e25e7e7d-f495-4eb1-a341-dd65425dd7ea",
+          port: "out",
+        ),
+        to: (
+          block: "b8d871b0-198e-431a-b769-2d8cd5ae9e59",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "b63031df-cc07-479f-811d-b06c9197b381",
+        from: (
+          block: "72fcb2c3-ac29-49d4-97ea-2388c819206e",
+          port: "out",
+        ),
+        to: (
+          block: "8e3d4c2e-f09b-482d-a11d-da1645291eb0",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "b715ff5a-7bfb-4eaa-a1e1-55880893221d",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "c78b8524-64db-49ae-ad86-87e3fc20843b",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "b83c6dc3-d824-4f35-9787-2466047b6f25",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "ba36c9a6-a130-4a72-97fb-b8bb7ed69591",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "be09c0bf-6ffb-453d-ae11-5997e788ea09",
+        from: (
+          block: "4a3459f9-5f98-4b33-9f41-9551ba2c4c53",
+          port: "out",
+        ),
+        to: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "c7f82c64-5e4a-4d8b-ac74-d6683e3b2812",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "e25e7e7d-f495-4eb1-a341-dd65425dd7ea",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "cc6a7bf3-87de-44bb-a7b8-36b78d1afb67",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "1cb6abc1-d9ff-41de-9352-72a97328adbc",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "d1236865-293f-4c30-9933-f3f0a3e379ac",
+        from: (
+          block: "d9f024c3-65bf-456f-bd83-b350e58e4e96",
+          port: "out",
+        ),
+        to: (
+          block: "4a3459f9-5f98-4b33-9f41-9551ba2c4c53",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "d508cc08-ccde-4c7c-9d35-a8bac6b8e522",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "e333a4ba-d645-49f4-9f39-b204038735c3",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "d6e09e44-87ca-45b9-88d5-df1bf7f4b3f0",
+        from: (
+          block: "1869cf73-e2e2-44de-b1ca-bc86b0a9348f",
+          port: "out",
+        ),
+        to: (
+          block: "2770c489-bf1c-4fd7-821e-fb9bcd77c687",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "d89e6520-4f6e-4076-b2fe-82e842028731",
+        from: (
+          block: "815522d4-6802-42ca-9c09-fbef404b0876",
+          port: "out",
+        ),
+        to: (
+          block: "c95961a6-1051-4c9a-b79f-a60133a6668d",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "de8e222c-9778-42fe-b5d6-cf8840adea35",
+        from: (
+          block: "2b0c4932-6004-47f9-a117-1ed9e23a84c5",
+          port: "out",
+        ),
+        to: (
+          block: "ec54a457-0509-4d35-9e88-077c00236cb9",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "e18f7f9b-0650-428f-8174-ec05a3d05e00",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "2b0c4932-6004-47f9-a117-1ed9e23a84c5",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "e812ebd7-7bd5-41de-a942-db2d2a9812b0",
+        from: (
+          block: "96ede095-669a-4907-9485-e206094adf47",
+          port: "out",
+        ),
+        to: (
+          block: "443ed886-9e9a-42bb-b102-c0b47e5849b8",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "ecb14e38-006c-4268-af5a-d2dd28720e96",
+        from: (
+          block: "e333a4ba-d645-49f4-9f39-b204038735c3",
+          port: "out",
+        ),
+        to: (
+          block: "08476c94-f6df-4e58-8012-493566a05af9",
+          port: "in",
+        ),
+        bend: None,
+      ),
+      (
+        id: "f5d2814a-b64e-497f-a861-69691c379aa8",
+        from: (
+          block: "c78b8524-64db-49ae-ad86-87e3fc20843b",
+          port: "out",
+        ),
+        to: (
+          block: "b7e4d463-bb57-4d0f-987b-289bb699a052",
+          port: "in",
+        ),
+        bend: None,
+      ),
+    ],
+    layout: {
+      "0223cc5c-c320-4594-bd41-7b867e244644": (
+        x: 1240.0,
+        y: 0.0,
+      ),
+      "0433ba3f-c38f-45bc-b753-11ba331927c1": (
+        x: 920.0,
+        y: 0.0,
+      ),
+      "05727fe8-8ba9-463b-a37e-47e1587655d9": (
+        x: 1240.0,
+        y: 1040.0,
+      ),
+      "06494774-ec8c-4cfd-a11d-e6a18a3a7993": (
+        x: 0.0,
+        y: 2800.0,
+      ),
+      "08476c94-f6df-4e58-8012-493566a05af9": (
+        x: 1240.0,
+        y: 260.0,
+      ),
+      "12ec623e-7248-477d-834a-314067734b12": (
+        x: 1620.0,
+        y: 1560.0,
+      ),
+      "1869cf73-e2e2-44de-b1ca-bc86b0a9348f": (
+        x: 920.0,
+        y: 1560.0,
+      ),
+      "1cb6abc1-d9ff-41de-9352-72a97328adbc": (
+        x: 920.0,
+        y: 2665.0,
+      ),
+      "1cde187a-3b02-4000-bc06-42d1bce2f99b": (
+        x: 1240.0,
+        y: 390.0,
+      ),
+      "247b9ca2-a740-4a19-9f5f-8f3e3bdfbd8b": (
+        x: 1620.0,
+        y: 2080.0,
+      ),
+      "2515c69e-159d-4a88-9070-ce75ef84a9c0": (
+        x: 1620.0,
+        y: 0.0,
+      ),
+      "257c54dd-2b6a-46ce-85b7-c7467bbb2dec": (
+        x: 1620.0,
+        y: 780.0,
+      ),
+      "2770c489-bf1c-4fd7-821e-fb9bcd77c687": (
+        x: 1240.0,
+        y: 1560.0,
+      ),
+      "2b0c4932-6004-47f9-a117-1ed9e23a84c5": (
+        x: 920.0,
+        y: 1690.0,
+      ),
+      "304a78ec-ed59-4f43-bc95-48b7c8c76bb2": (
+        x: 1240.0,
+        y: 520.0,
+      ),
+      "310cd527-1696-429c-b4b9-d7b19db37b98": (
+        x: 920.0,
+        y: 2340.0,
+      ),
+      "34cc0a6a-6f56-476c-af5c-8751f009d286": (
+        x: 0.0,
+        y: 1640.0,
+      ),
+      "3805c894-ceea-4058-a6eb-d332a52c4a7e": (
+        x: 920.0,
+        y: 520.0,
+      ),
+      "3d07dc25-1732-4def-b97f-f09dcd5a2044": (
+        x: 1240.0,
+        y: 2340.0,
+      ),
+      "443ed886-9e9a-42bb-b102-c0b47e5849b8": (
+        x: 920.0,
+        y: 390.0,
+      ),
+      "45b60429-f4d0-4451-bc0a-549bb602d1dc": (
+        x: 920.0,
+        y: 130.0,
+      ),
+      "4a3459f9-5f98-4b33-9f41-9551ba2c4c53": (
+        x: 460.0,
+        y: 1500.0,
+      ),
+      "61688c6e-e004-44a2-b75d-9f3915ce68b1": (
+        x: 1240.0,
+        y: 2600.0,
+      ),
+      "6c28fda7-3884-4d0b-96f2-6a4778943608": (
+        x: 1240.0,
+        y: 2080.0,
+      ),
+      "72fcb2c3-ac29-49d4-97ea-2388c819206e": (
+        x: 920.0,
+        y: 1820.0,
+      ),
+      "7d6fa546-b76c-4649-af32-c1951f6ff698": (
+        x: 1240.0,
+        y: 130.0,
+      ),
+      "815522d4-6802-42ca-9c09-fbef404b0876": (
+        x: 920.0,
+        y: 1170.0,
+      ),
+      "8b6b7c4a-e1d7-4f47-81db-08d13dfa7a8d": (
+        x: 920.0,
+        y: 1300.0,
+      ),
+      "8e3d4c2e-f09b-482d-a11d-da1645291eb0": (
+        x: 1240.0,
+        y: 1950.0,
+      ),
+      "961c6cd1-6b7f-47b7-906e-858cc9f479f0": (
+        x: 0.0,
+        y: 2200.0,
+      ),
+      "96ede095-669a-4907-9485-e206094adf47": (
+        x: 690.0,
+        y: 1500.0,
+      ),
+      "9f3ba9ae-001a-4c33-9713-e8b9549ce884": (
+        x: 0.0,
+        y: 0.0,
+      ),
+      "abd18ba0-8f6a-4c9d-b80e-f6fddb36a221": (
+        x: 0.0,
+        y: 900.0,
+      ),
+      "b7e4d463-bb57-4d0f-987b-289bb699a052": (
+        x: 1240.0,
+        y: 2470.0,
+      ),
+      "b8ca4f79-af99-4ba9-bfc9-1175af25cdb5": (
+        x: 920.0,
+        y: 780.0,
+      ),
+      "b8d871b0-198e-431a-b769-2d8cd5ae9e59": (
+        x: 1240.0,
+        y: 910.0,
+      ),
+      "ba36c9a6-a130-4a72-97fb-b8bb7ed69591": (
+        x: 920.0,
+        y: 1040.0,
+      ),
+      "be819aee-e02e-46a1-90ce-0a81ff0745a0": (
+        x: 0.0,
+        y: 440.0,
+      ),
+      "c42e7251-bbc7-4ec3-aadb-0466d1402830": (
+        x: 0.0,
+        y: 1500.0,
+      ),
+      "c57a4fd3-87f9-4e5c-bda7-284b724f662c": (
+        x: 0.0,
+        y: 1210.0,
+      ),
+      "c78b8524-64db-49ae-ad86-87e3fc20843b": (
+        x: 920.0,
+        y: 2470.0,
+      ),
+      "c95961a6-1051-4c9a-b79f-a60133a6668d": (
+        x: 1240.0,
+        y: 1170.0,
+      ),
+      "d941fed8-1e21-405b-88ee-cc40070d4e91": (
+        x: 1240.0,
+        y: 2730.0,
+      ),
+      "d9f024c3-65bf-456f-bd83-b350e58e4e96": (
+        x: 230.0,
+        y: 1500.0,
+      ),
+      "de83030a-1163-4591-a42a-4075567fb138": (
+        x: 1240.0,
+        y: 2210.0,
+      ),
+      "e16530df-3bf5-4089-8fa8-93138c2f5611": (
+        x: 1240.0,
+        y: 1300.0,
+      ),
+      "e1e86191-f5cc-4b81-8ba0-9aa8cc96b052": (
+        x: 920.0,
+        y: 2145.0,
+      ),
+      "e25e7e7d-f495-4eb1-a341-dd65425dd7ea": (
+        x: 920.0,
+        y: 910.0,
+      ),
+      "e333a4ba-d645-49f4-9f39-b204038735c3": (
+        x: 920.0,
+        y: 260.0,
+      ),
+      "ea8adef0-2a3e-4eb3-8448-2657f7e541b1": (
+        x: 1240.0,
+        y: 780.0,
+      ),
+      "ec54a457-0509-4d35-9e88-077c00236cb9": (
+        x: 1240.0,
+        y: 1690.0,
+      ),
+      "fb396553-0d51-415c-8db2-d804d3f1b3e8": (
+        x: 1240.0,
+        y: 1820.0,
+      ),
+    },
+    variables: [
+      (
+        name: "cpu_power",
+        value: 100.0,
+        unit: "W",
+      ),
+      (
+        name: "dimm_power",
+        value: 4.0,
+        unit: "W",
+      ),
+      (
+        name: "hdd_count",
+        value: 2.0,
+        unit: "",
+      ),
+      (
+        name: "v_bus",
+        value: 12.5,
+        unit: "V",
+      ),
+    ],
+    scenarios: [
+      (
+        id: "15f85683-8b5b-490f-bc03-43b9c543f47f",
+        name: "High power, stock board (trips)",
+        picks: [
+          (
+            block: "0223cc5c-c320-4594-bd41-7b867e244644",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "ea8adef0-2a3e-4eb3-8448-2657f7e541b1",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "7d6fa546-b76c-4649-af32-c1951f6ff698",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "b8d871b0-198e-431a-b769-2d8cd5ae9e59",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "08476c94-f6df-4e58-8012-493566a05af9",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "05727fe8-8ba9-463b-a37e-47e1587655d9",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "1cde187a-3b02-4000-bc06-42d1bce2f99b",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "304a78ec-ed59-4f43-bc95-48b7c8c76bb2",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "c95961a6-1051-4c9a-b79f-a60133a6668d",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "e16530df-3bf5-4089-8fa8-93138c2f5611",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "8e3d4c2e-f09b-482d-a11d-da1645291eb0",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "6c28fda7-3884-4d0b-96f2-6a4778943608",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "3d07dc25-1732-4def-b97f-f09dcd5a2044",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "b7e4d463-bb57-4d0f-987b-289bb699a052",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "61688c6e-e004-44a2-b75d-9f3915ce68b1",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "d941fed8-1e21-405b-88ee-cc40070d4e91",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+        switches: [],
+      ),
+      (
+        id: "5ccc6db0-755e-4d6e-9745-0636ec3c6467",
+        name: "High power with 14.10 kit",
+        picks: [
+          (
+            block: "4a3459f9-5f98-4b33-9f41-9551ba2c4c53",
+            key: "ilimit",
+            pick: Max,
+          ),
+          (
+            block: "0223cc5c-c320-4594-bd41-7b867e244644",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "ea8adef0-2a3e-4eb3-8448-2657f7e541b1",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "7d6fa546-b76c-4649-af32-c1951f6ff698",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "b8d871b0-198e-431a-b769-2d8cd5ae9e59",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "08476c94-f6df-4e58-8012-493566a05af9",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "05727fe8-8ba9-463b-a37e-47e1587655d9",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "1cde187a-3b02-4000-bc06-42d1bce2f99b",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "304a78ec-ed59-4f43-bc95-48b7c8c76bb2",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "c95961a6-1051-4c9a-b79f-a60133a6668d",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "e16530df-3bf5-4089-8fa8-93138c2f5611",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "8e3d4c2e-f09b-482d-a11d-da1645291eb0",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "6c28fda7-3884-4d0b-96f2-6a4778943608",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "3d07dc25-1732-4def-b97f-f09dcd5a2044",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "b7e4d463-bb57-4d0f-987b-289bb699a052",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "61688c6e-e004-44a2-b75d-9f3915ce68b1",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "d941fed8-1e21-405b-88ee-cc40070d4e91",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+        switches: [],
+      ),
+      (
+        id: "a664f3a8-2e4d-4f7d-b954-15c8a8844296",
+        name: "Low input 11 V",
+        picks: [
+          (
+            block: "c42e7251-bbc7-4ec3-aadb-0466d1402830",
+            key: "voltage",
+            pick: Min,
+          ),
+        ],
+        profiles: [],
+        switches: [],
+      ),
+      (
+        id: "ad97ec01-1119-462a-b407-ace826371dbc",
+        name: "High input 13 V",
+        picks: [
+          (
+            block: "c42e7251-bbc7-4ec3-aadb-0466d1402830",
+            key: "voltage",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+        switches: [],
+      ),
+      (
+        id: "b8d780e4-328e-4264-82cc-fbe6cdd25d71",
+        name: "Worst case with kit",
+        picks: [
+          (
+            block: "c42e7251-bbc7-4ec3-aadb-0466d1402830",
+            key: "voltage",
+            pick: Min,
+          ),
+          (
+            block: "4a3459f9-5f98-4b33-9f41-9551ba2c4c53",
+            key: "ilimit",
+            pick: Max,
+          ),
+          (
+            block: "0223cc5c-c320-4594-bd41-7b867e244644",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "ea8adef0-2a3e-4eb3-8448-2657f7e541b1",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "7d6fa546-b76c-4649-af32-c1951f6ff698",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "b8d871b0-198e-431a-b769-2d8cd5ae9e59",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "08476c94-f6df-4e58-8012-493566a05af9",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "05727fe8-8ba9-463b-a37e-47e1587655d9",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "1cde187a-3b02-4000-bc06-42d1bce2f99b",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "304a78ec-ed59-4f43-bc95-48b7c8c76bb2",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "c95961a6-1051-4c9a-b79f-a60133a6668d",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "e16530df-3bf5-4089-8fa8-93138c2f5611",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "8e3d4c2e-f09b-482d-a11d-da1645291eb0",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "6c28fda7-3884-4d0b-96f2-6a4778943608",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "3d07dc25-1732-4def-b97f-f09dcd5a2044",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "b7e4d463-bb57-4d0f-987b-289bb699a052",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "61688c6e-e004-44a2-b75d-9f3915ce68b1",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "d941fed8-1e21-405b-88ee-cc40070d4e91",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+        switches: [],
+      ),
+      (
+        id: "dcf9d4ab-71ef-4bba-9a09-8153c3b2f268",
+        name: "Idle",
+        picks: [
+          (
+            block: "0223cc5c-c320-4594-bd41-7b867e244644",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "ea8adef0-2a3e-4eb3-8448-2657f7e541b1",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "7d6fa546-b76c-4649-af32-c1951f6ff698",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "b8d871b0-198e-431a-b769-2d8cd5ae9e59",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "08476c94-f6df-4e58-8012-493566a05af9",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "05727fe8-8ba9-463b-a37e-47e1587655d9",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "1cde187a-3b02-4000-bc06-42d1bce2f99b",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "304a78ec-ed59-4f43-bc95-48b7c8c76bb2",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "c95961a6-1051-4c9a-b79f-a60133a6668d",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "e16530df-3bf5-4089-8fa8-93138c2f5611",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "8e3d4c2e-f09b-482d-a11d-da1645291eb0",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "6c28fda7-3884-4d0b-96f2-6a4778943608",
+            key: "current",
+            pick: Min,
+          ),
+          (
+            block: "3d07dc25-1732-4def-b97f-f09dcd5a2044",
+            key: "current",
+            pick: Min,
+          ),
+          (
+            block: "b7e4d463-bb57-4d0f-987b-289bb699a052",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "61688c6e-e004-44a2-b75d-9f3915ce68b1",
+            key: "power",
+            pick: Min,
+          ),
+          (
+            block: "d941fed8-1e21-405b-88ee-cc40070d4e91",
+            key: "power",
+            pick: Min,
+          ),
+        ],
+        profiles: [],
+        switches: [],
+      ),
+    ],
+    components: [],
+    profiles: [
+      (
+        id: "0194f0d8-8fe9-438b-aabe-0b8447562a8b",
+        name: "CPU power states",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 20.0,
+            ),
+            (
+              t: 15.0,
+              value: 100.0,
+            ),
+            (
+              t: 30.0,
+              value: 135.0,
+            ),
+            (
+              t: 35.0,
+              value: 100.0,
+            ),
+            (
+              t: 45.0,
+              value: 20.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "09b438ae-1804-42fc-8625-e35d5089cf25",
+        name: "NIC power states (aux power stays in S5)",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 3.0,
+            ),
+            (
+              t: 5.0,
+              value: 8.0,
+            ),
+            (
+              t: 15.0,
+              value: 12.0,
+            ),
+            (
+              t: 30.0,
+              value: 18.0,
+            ),
+            (
+              t: 35.0,
+              value: 12.0,
+            ),
+            (
+              t: 45.0,
+              value: 8.0,
+            ),
+            (
+              t: 55.0,
+              value: 3.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "1792ad4f-14fe-4958-89b7-aac982b493b2",
+        name: "Uncore VCCIO power states",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 4.0,
+            ),
+            (
+              t: 15.0,
+              value: 6.0,
+            ),
+            (
+              t: 30.0,
+              value: 8.0,
+            ),
+            (
+              t: 35.0,
+              value: 6.0,
+            ),
+            (
+              t: 45.0,
+              value: 4.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "71eda1df-a523-4439-b99d-7f9387ee46be",
+        name: "PCIe riser power states",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 10.0,
+            ),
+            (
+              t: 15.0,
+              value: 25.0,
+            ),
+            (
+              t: 30.0,
+              value: 40.0,
+            ),
+            (
+              t: 35.0,
+              value: 25.0,
+            ),
+            (
+              t: 45.0,
+              value: 10.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "a0fb51af-dc60-4a48-986a-c12fd63e9576",
+        name: "Fan power states",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 8.0,
+            ),
+            (
+              t: 15.0,
+              value: 24.0,
+            ),
+            (
+              t: 30.0,
+              value: 40.0,
+            ),
+            (
+              t: 35.0,
+              value: 24.0,
+            ),
+            (
+              t: 45.0,
+              value: 8.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "b31fcf1e-8c45-4034-a91d-bf87727fe49e",
+        name: "Uncore VCCSA power states",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 5.0,
+            ),
+            (
+              t: 15.0,
+              value: 8.0,
+            ),
+            (
+              t: 30.0,
+              value: 10.0,
+            ),
+            (
+              t: 35.0,
+              value: 8.0,
+            ),
+            (
+              t: 45.0,
+              value: 5.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "cca50185-73c0-4b2b-bd90-2c885764db04",
+        name: "Disk 12 V current states",
+        quantity: Current,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 1.0,
+            ),
+            (
+              t: 15.0,
+              value: 2.0,
+            ),
+            (
+              t: 30.0,
+              value: 2.4,
+            ),
+            (
+              t: 35.0,
+              value: 2.0,
+            ),
+            (
+              t: 45.0,
+              value: 1.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "ea1906b5-d19a-4d81-9446-f547f9b8e5c0",
+        name: "DIMM group power states",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 6.0,
+            ),
+            (
+              t: 15.0,
+              value: 12.0,
+            ),
+            (
+              t: 30.0,
+              value: 18.0,
+            ),
+            (
+              t: 35.0,
+              value: 12.0,
+            ),
+            (
+              t: 45.0,
+              value: 6.0,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "ed391f3a-6913-42bf-8a31-9a69a46e2dbb",
+        name: "Disk 5 V current states",
+        quantity: Current,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 0.0,
+            ),
+            (
+              t: 5.0,
+              value: 0.75,
+            ),
+            (
+              t: 15.0,
+              value: 1.5,
+            ),
+            (
+              t: 30.0,
+              value: 1.8,
+            ),
+            (
+              t: 35.0,
+              value: 1.5,
+            ),
+            (
+              t: 45.0,
+              value: 0.75,
+            ),
+            (
+              t: 55.0,
+              value: 0.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+    ],
+    charts: [
+      (
+        id: "abd18ba0-8f6a-4c9d-b80e-f6fddb36a221",
+        title: "Power through the power states (Timeline)",
+        source: Timeline,
+        unit: W,
+        series: [
+          (
+            block: None,
+            quantity: PSources,
+          ),
+          (
+            block: None,
+            quantity: PLoads,
+          ),
+          (
+            block: None,
+            quantity: PLoss,
+          ),
+        ],
+        width: 820.0,
+        height: 280.0,
+      ),
+      (
+        id: "c57a4fd3-87f9-4e5c-bda7-284b724f662c",
+        title: "Input current of the hot-swap controller (Timeline)",
+        source: Timeline,
+        unit: A,
+        series: [
+          (
+            block: Some("4a3459f9-5f98-4b33-9f41-9551ba2c4c53"),
+            quantity: IIn,
+          ),
+        ],
+        width: 820.0,
+        height: 240.0,
+      ),
+    ],
+    tables: [
+      (
+        id: "be819aee-e02e-46a1-90ce-0a81ff0745a0",
+        title: "Operating point",
+        blocks: [
+          "c42e7251-bbc7-4ec3-aadb-0466d1402830",
+          "d9f024c3-65bf-456f-bd83-b350e58e4e96",
+          "4a3459f9-5f98-4b33-9f41-9551ba2c4c53",
+          "0433ba3f-c38f-45bc-b753-11ba331927c1",
+          "b8ca4f79-af99-4ba9-bfc9-1175af25cdb5",
+          "443ed886-9e9a-42bb-b102-c0b47e5849b8",
+          "815522d4-6802-42ca-9c09-fbef404b0876",
+          "45b60429-f4d0-4451-bc0a-549bb602d1dc",
+          "1869cf73-e2e2-44de-b1ca-bc86b0a9348f",
+          "72fcb2c3-ac29-49d4-97ea-2388c819206e",
+          "e1e86191-f5cc-4b81-8ba0-9aa8cc96b052",
+          "310cd527-1696-429c-b4b9-d7b19db37b98",
+          "c78b8524-64db-49ae-ad86-87e3fc20843b",
+          "1cb6abc1-d9ff-41de-9352-72a97328adbc",
+        ],
+        system: true,
+        columns: [
+          VIn,
+          IIn,
+          PIn,
+          PLoss,
+          Eta,
+        ],
+        width: 820.0,
+        height: 420.0,
+      ),
+    ],
+    texts: [
+      (
+        id: "06494774-ec8c-4cfd-a11d-e6a18a3a7993",
+        text: "## What is from the specification, what is assumed\n**From the spec (section numbers above):** the 12.5 V input and the 11-13 V range; the 10.8-13.2 V operating range; the hot-swap controller (ADM1278, 0.5 mΩ, 48.8 A); throttle levels; the VR list and phase counts (Table 14-2); VID 1.8 V and 1.2 V; the 150 % / 200 % sizing rule; the disk currents; the 91 % rule for other regulators; the 480-960 W high power use case; no second 12 V input.\n\n**Assumed (the spec does not give them):**\n- CPU, DIMM, fan, PCIe and chipset powers: busy CPU {cpu_power} per socket, TDP-class maximum 190 W, idle 20 W; DIMM {dimm_power} each (2-12 W); fans 24 W (8-60 W); riser 25 W; NIC 12 W. They are typical of such a platform, not of a measured board.\n- Efficiency curves: the spec only gives \"placeholder\" figures for the CPU and DIMM regulators (Figures 14-3 and 14-4). The curves are typical multiphase shapes with phase dropping; the other regulators follow the 91 % rule.\n- Resistances: bus bar 4 mΩ, connectors 1 mΩ, board plane 1 mΩ, MOSFET 1 mΩ. Real values need the schematic and the layout.\n- The standby rails are one 3.3 V regulator and two chipset regulators with guessed loads.\n\n**To get real numbers:** the board vendor must list the current budget of every rail (§14.6) and measure the VR efficiency curves; use those instead of these guesses.\n",
+        font_size: 13.0,
+        width: 820.0,
+        height: 520.0,
+      ),
+      (
+        id: "12ec623e-7248-477d-834a-314067734b12",
+        text: "## Always-on rails: chipset and BMC\nThe board has **only one 12 V input** (P12V_AUX, §14.1.3), so the standby rails come from it as well: the chipset standby regulators (1 phase each, PVNN_PCH_STBY and P1V05_PCH_STBY, Table 14-2) and, assumed here, a 3.3 V regulator for the BMC (an ASPEED AST2500, named in §14.2) and the M.2 slot.\n- If the hot-swap controller cuts the board off, the **BMC loses power too**. The BMC can power-cycle the controller itself over PMBus (§5.3.3) to reboot a hung node.\n- These rails stay on in the S5 state (\"soft off\"): in the *Timeline* the power falls to a few tens of watts, not to zero.\n- All loads of this group are assumed (4 W chipset core, 3 W chipset VNN, 4 W BMC, 8 W M.2 SSD with TPM).\n",
+        font_size: 13.0,
+        width: 760.0,
+        height: 420.0,
+      ),
+      (
+        id: "247b9ca2-a740-4a19-9f5f-8f3e3bdfbd8b",
+        text: "## Disks, fans, PCIe: isolated rails\nEverything that plugs into the board is **isolated from P12V_AUX by a MOSFET with soft start**, so that a faulty or hot-plugged device cannot pull the main rail down (§14.1.3). They are the \"Hot-swap\" blocks here.\n- **Hard disks:** up to nine; each needs **1 A at 12.5 V and 0.75 A at 5 V continuously** (§14.7.1). The drive outputs must survive short circuit and overload (§14.7.2). At spin-up a drive takes 1.5-2 A from 12 V, so the BIOS starts the drives one by one, 5 s apart (§14.7.3): a way to keep the inrush under the hot-swap limit. Installed drives: {hdd_count} (the scenarios change it from 0 to 9).\n- **Fans:** two fan connectors and a pump header (§10.10). Their power is taken **after** the hot-swap controller, through a MOSFET that opens below 10.5 V, and must be **off in S5** (§14.2): see the profile *Fan power states*.\n- **PCIe riser and OCP mezzanine NIC:** the power hot-swap of PCIe devices is outside the board (§5.5.1); here they sit behind one isolation switch. Their loads (25 W and 12 W, up to 100 W and 25 W) are assumed.\n- The 5 V regulator (**P5V VR**) feeds the drives\' 5 V side and the USB/SATA ports. It is one of the \"other\" regulators above 20 W for which the spec asks for **91 % efficiency over 30-90 % of the load** (§14.8): its curve is drawn above that line in that range.\n",
+        font_size: 13.0,
+        width: 760.0,
+        height: 700.0,
+      ),
+      (
+        id: "2515c69e-159d-4a88-9070-ce75ef84a9c0",
+        text: "## CPU and memory regulators (socket 0)\nEach socket has its own set of VRs (§14.3-§14.6). All of them take 12 V and are **multiphase buck converters**: several small converters share the load, and at light load the controller switches phases off (phase dropping, §14.3.1) to keep the efficiency up. That is why the curves climb from 1-5 A and peak near the middle of the range: see the *Idle* scenario.\n- **VCCIN**: the main CPU rail, 5 phases (Infineon TDA21470 or onsemi FDMF3180 power stages, Table 14-2). The spec tests it with a VID of 1.8 V and 1.6 V at 12.5 V in (§14.3.2); 1.8 V is used here.\n- **VCCSA** and **VCCIO**: 1 phase each. The loads (8 W and 6 W, ~1 V) are assumed.\n- **VDDQ**: the DDR4 memory rail, 1.2 V (§14.4). Two 2-phase regulators per socket (four in the board, Table 14-2). A single-sided board carries 12 DIMMs, so each regulator here feeds 3 DIMMs; the double-sided board has 24 sockets (§14.4.5).\n- **Sizing rule (§14.6):** parts for 150 % of the worst-case current budget, over-current protection at 200 %. The limits \"i_out_max\" are that 150 % for the worst case of the scenarios: CPU 190 W / 1.8 V x 1.5 = 158 A.\n- The CPU figure is the power of the *busy* node ({cpu_power} per socket, below the TDP); the *High-power use case* raises it to the range maximum (190 W).\n",
+        font_size: 13.0,
+        width: 760.0,
+        height: 560.0,
+      ),
+      (
+        id: "257c54dd-2b6a-46ce-85b7-c7467bbb2dec",
+        text: "## Socket 1\nThe same five regulators as socket 0 (Table 14-2 lists PVCCIN_CPU0 and PVCCIN_CPU1, PVSA, PVCCIO and the four PVDDQ regulators). A one-socket board works too (\"single processor support mode\", §5.3.1): disable the blocks of this group to see the one-socket power.\n",
+        font_size: 13.0,
+        width: 760.0,
+        height: 300.0,
+      ),
+      (
+        id: "34cc0a6a-6f56-476c-af5c-8751f009d286",
+        text: "## Input path: from the rack to the board\n- **12.5 V nominal at light load, 11 to 13 V** under load (§14.1.1). The sag of a loaded rack is modelled by the internal resistance of the bus bar (4 mΩ, assumed). The scenarios *Low input 11 V* and *High input 13 V* are the ends of that range.\n- The board must work from **10.8 to 13.2 V** and its under-voltage protection must trip below 10.1 V (§14.1.1): that is the hot-swap block\'s under-voltage lock-out here (10.1 V). The regulators behind it take 8-16 V, a typical range for 12 V power stages (assumed).\n- Two AirMax power connectors in parallel bring the power (1 mΩ together, assumed).\n- **One hot-swap controller** (Analog Devices ADM1278, §14.2) limits the inrush current to 10 A at insertion (§14.1.2) and cuts the board off at **48.8 A** (default of a single-sided board; 71.5 A for a double-sided one). Its sense resistor is 0.5 mΩ and may drop at most 25 mV: 48.8 A x 0.5 mΩ = 24.4 mV. With the MOSFET (1 mΩ, assumed) the block is 1.5 mΩ. It also reports the input power to the BMC over PMBus.\n- **Throttling comes before the cut-off** (Table 14-1, §14.2): input under 11.5 V (or 11 V by a jumper) slows the system within 20 µs; input current above 47.9 A does the same (when enabled); under 10.5 V the fans\' MOSFET opens. The under-voltage level matters for the NVDIMM memory too: more than 10,000 µF sit on P12V_AUX to ride through a power failure (§14.1.2).\n- There is **no second source** on the board: redundancy lives in the rack (2+1 power supplies and battery units, §4.2.1).\n",
+        font_size: 13.0,
+        width: 820.0,
+        height: 520.0,
+      ),
+      (
+        id: "961c6cd1-6b7f-47b7-906e-858cc9f479f0",
+        text: "## Operating modes: what to try\n**Scenarios panel** (each picks the minimum or maximum of the ranges set on the blocks):\n- *Nominal* (no scenario): a busy node, about 420 W, 34 A at the input. The efficiency is in the 90s: the converters run in their good range.\n- **Idle**: CPUs 20 W, DIMMs 2 W each, no disks, slow fans. Watch the efficiency of the CPU regulators fall: at 1-5 A they run on one or two phases, and the fixed losses weigh more.\n- **High power, stock board (trips)**: the spec defines 480-960 W (40-80 A at 12 V) as a \"high power use case\" for fully populated NVDIMM memory, high-TDP CPUs and heavy PCIe load (§14.10). Here every load is at its maximum, the node asks for about 80 A, and the stock single-sided board **cannot give it: the hot-swap controller trips at 48.8 A**. The calculation stops with \"demand beyond supply\": that is the node switching itself off, not a bug.\n- **High power with 14.10 kit**: the spec says such a node needs a *BOM change*: both power connectors with press-fit cables and the controller\'s sense resistor from 2 x 1 mΩ to 2 x 0.5 mΩ, which raises the trip point (100 A assumed here). Now the node runs; look at the input current (about 80 A), the loss in the connectors and the controller, and the efficiency of every regulator at full load.\n- **Low input 11 V**: the same power at the low end of the supply range needs 14 % more current, and under 11.5 V the board throttles (Table 14-1). **High input 13 V** is the other end.\n- **Worst case with kit**: 11 V and maximum loads together, on the kit board. The board then sees about 10.3 V behind the connectors and the controller; the **fan MOSFET opens below 10.5 V** (Table 14-1), so the analysis reports the fans as *not supplied*. In the real board the system would throttle first (below 11.5 V), long before this. It shows why the limits of Table 14-1 are layered: throttle, fans off, cut-off at 10.1 V.\n\n**Timeline panel:** the profiles *CPU power states*, *DIMM group power states* and *Fan power states* take the node through **S5** (soft off: only the always-on rails), idle, busy, a burst (CPUs 135 W each) and back. The burst takes the input to about 47 A, just under the 47.9 A throttle threshold and 3 % below the hot-swap trip point (48.8 A): an ordinary load peak of a loaded node is already at the edge, which is why the board has the throttling thresholds of Table 14-1. The charts show the total power (sources, loads, losses) and the hot-swap controller\'s input current. Note how little the board takes in S5 and how the loss grows with the load.\n",
+        font_size: 13.0,
+        width: 820.0,
+        height: 560.0,
+      ),
+      (
+        id: "9f3ba9ae-001a-4c33-9713-e8b9549ce884",
+        text: "# OCP Tioga Pass: power tree of a real 2-socket server board\n**Facebook Server Intel Motherboard V4.0, \"Tioga Pass\"**: two Intel Xeon (Skylake) sockets, built for the Open Rack V2 bus bar. This scheme follows its power chapter (chapter 14).\n- Source: OCP specification Rev 0.30, January 2017, https://opencompute.org/documents/facebook-server-intel-motherboard-v40-spec (released by Facebook under the OCP Hardware License, Permissive 1.0). Only numbers and facts are used here, with section numbers **(§14.2)**; the text and figures are not copied.\n- Block names end with the part the spec names (power stages Infineon TDA21470 / TDA21460, hot-swap controller Analog Devices ADM1278, BMC ASPEED AST2500, AirMax VS Power connectors). The block itself is a **generic model**, not that part\'s data sheet: it takes the voltage, current limits and phases from the spec and a typical efficiency curve.\n- **(assumed)** marks a value the specification does not give: a typical one was picked, see the last card.\n\n**Read it from left to right:** the rack bus bar gives about 12.5 V, a hot-swap controller guards the board, one 12 V rail (P12V_AUX) feeds the voltage regulators (VRs) of the CPUs, memory and chipset and the isolated rails of fans, disks and PCIe cards.\n\n**Right now (nominal, a busy node):** the board takes {\"HSC ADM1278\"#p_in} at {\"HSC ADM1278\"#i_in} and turns it into work with an efficiency of **{system#eta}**; the loss is {system#p_loss}. The specification calls anything above 480 W (40 A at 12 V) a \"high power use case\" (§14.10): see the scenarios.\n",
+        font_size: 13.0,
+        width: 820.0,
+        height: 400.0,
+      ),
+    ],
+    groups: [
+      (
+        id: "1cd88ef0-9ef8-40d8-8da8-2333e1d1327c",
+        name: "Rack input",
+        family: "1cd88ef0-9ef8-40d8-8da8-2333e1d1327c",
+      ),
+      (
+        id: "3cb814b3-c384-4beb-a898-b8e8c7ed9573",
+        name: "Always-on rails",
+        family: "3cb814b3-c384-4beb-a898-b8e8c7ed9573",
+      ),
+      (
+        id: "9b72becc-4028-441b-b40a-3690c7b58438",
+        name: "Peripherals",
+        family: "9b72becc-4028-441b-b40a-3690c7b58438",
+      ),
+      (
+        id: "e350ec64-c89d-4660-8a98-a3bf0c2200ac",
+        name: "Socket 1",
+        family: "e350ec64-c89d-4660-8a98-a3bf0c2200ac",
+      ),
+      (
+        id: "f9a52892-5d9d-4154-bdbd-89d21def0ade",
+        name: "Socket 0",
+        family: "f9a52892-5d9d-4154-bdbd-89d21def0ade",
+      ),
+    ],
+  ),
+)

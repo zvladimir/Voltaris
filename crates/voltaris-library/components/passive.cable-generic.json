@@ -1,0 +1,16 @@
+{
+  "id": "passive.cable-generic",
+  "version": 1,
+  "name": {
+    "en": "Cable / bus",
+    "ru": "Кабель / шина",
+    "eo": "Kablo / buso"
+  },
+  "category": "Passive",
+  "kind": "Cable",
+  "params": {
+    "resistance": 0.0,
+    "inductance": 0.0
+  },
+  "limits": {}
+}

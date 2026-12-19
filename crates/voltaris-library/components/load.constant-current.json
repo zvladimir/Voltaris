@@ -1,0 +1,15 @@
+{
+  "id": "load.constant-current",
+  "version": 1,
+  "name": {
+    "en": "Constant-current load",
+    "ru": "Нагрузка постоянного тока",
+    "eo": "Konstanta kurenta ŝarĝo"
+  },
+  "category": "Loads",
+  "kind": "Load",
+  "params": {
+    "power": 0.0,
+    "current": 0.1
+  }
+}

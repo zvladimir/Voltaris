@@ -1,0 +1,318 @@
+/* ---------------------------------------------------------------- canvas */
+.react-flow__handle {
+  width: var(--port-size, 10px);
+  height: var(--port-size, 10px);
+  min-width: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* The visible port is drawn by ::after so that its shape and fill can change with the style. */
+.react-flow__handle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--canvas);
+  border-radius: 2px;
+  background: var(--wire);
+  pointer-events: none;
+}
+
+.sch-port-circle .react-flow__handle::after {
+  border-radius: 50%;
+}
+
+.sch-port-diamond .react-flow__handle::after {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.72);
+}
+
+.sch-port-none .react-flow__handle::after {
+  display: none;
+}
+
+.sch-port-hollow .react-flow__handle::after {
+  border: 2px solid var(--wire);
+  background: var(--panel);
+}
+
+/* An arrow: an input points into the block, an output points away from it. */
+.sch-port-arrow .react-flow__handle::after {
+  border: none;
+  border-radius: 0;
+  background: var(--wire);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.sch-port-arrow .react-flow__handle-left::after {
+  transform: translateX(-50%);
+}
+
+.sch-port-arrow .react-flow__handle-right::after {
+  transform: translateX(50%);
+}
+
+.sch-port-arrow .react-flow__handle:hover::after,
+.sch-port-arrow.sch-port-hollow .react-flow__handle:hover::after {
+  border: none;
+  background: var(--accent);
+}
+
+/* The area that catches the mouse is larger than the visible port. */
+.react-flow__handle::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.react-flow__handle:hover::after {
+  background: var(--accent);
+}
+
+.sch-port-hollow .react-flow__handle:hover::after {
+  background: var(--panel);
+  border-color: var(--accent);
+}
+
+/* The port a connection starts from (or hovers over): marked with a ring, and it stays
+   marked after the pointer leaves, so it is clear which port was picked. The ring is on the
+   handle itself: the visible shape may be clipped (an arrow), which would clip its outline. */
+.react-flow__handle.connectingfrom,
+.react-flow__handle.connectingto {
+  z-index: 10;
+  border-radius: 50%;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The port the connection starts from is the one picked: a different color from a hovered
+   target, and it stays so while the wire is dragged. */
+.react-flow__handle.connectingfrom {
+  outline-color: var(--warn);
+}
+
+.react-flow__handle.connectingfrom::after {
+  background: var(--warn);
+  border-color: var(--warn);
+}
+
+.react-flow__handle.connectingto::after {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.sch-port-hollow .react-flow__handle.connectingfrom::after {
+  background: var(--panel);
+  border-color: var(--warn);
+}
+
+.sch-port-hollow .react-flow__handle.connectingto::after {
+  background: var(--panel);
+  border-color: var(--accent);
+}
+
+.block {
+  box-sizing: border-box;
+  /* A whole number of grid cells, so the ports (halfway up) stay on the grid. */
+  height: var(--block-h, 80px);
+  min-width: 160px;
+  padding: 7px 12px 5px 16px;
+  border: var(--block-bw, 1px) solid var(--border);
+  border-radius: var(--block-radius, 8px);
+  background: var(--block-bg);
+  color: var(--fg);
+  font-family: var(--block-font, inherit);
+  text-align: left;
+}
+
+/* The role stripe of a block: inside the card, not on its border (the design system's block). */
+.sch-marker-stripe .block::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--kind, var(--kind-passive));
+}
+
+/* How a block shows its kind: stripe (above), whole outline, tinted fill, or not at all. */
+.sch-marker-outline .block {
+  border-color: var(--kind);
+  border-left-width: var(--block-bw, 1px);
+  padding-left: 10px;
+}
+
+.sch-marker-fill .block {
+  border-left-width: var(--block-bw, 1px);
+  padding-left: 10px;
+  background: color-mix(in srgb, var(--kind) 20%, var(--panel));
+}
+
+.sch-marker-none .block {
+  border-left: var(--block-bw, 1px) solid var(--border);
+  padding-left: 10px;
+}
+
+.sch-transparent .block {
+  background: transparent;
+}
+
+.sch-shadow .block {
+  box-shadow: var(--shadow-raised);
+}
+
+.block strong {
+  display: block;
+  /* Room for the power button in the corner: a long name ends in an ellipsis before it. */
+  padding-right: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.block small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.block .badge {
+  color: var(--fg);
+  font-size: 12px;
+}
+
+.block .badge + .badge {
+  color: var(--muted);
+}
+
+/* A block shorted by the active scenario: a fault state, not a warning of the calculation. */
+.block .badge.short {
+  color: var(--danger);
+}
+
+/* Zoomed far out the small print is noise; keep the name and the main number. */
+.block.far,
+.block.far * {
+  color: transparent;
+}
+
+.block.compact small:not(.main) {
+  display: none;
+}
+
+/* A switched-off block stays on the schematic, dimmed. */
+.block {
+  position: relative;
+}
+
+.block.off {
+  border-style: dashed;
+}
+
+/* Dim what the block says, not the card itself: a transparent card lets the grid show through. */
+.block.off > :not(.react-flow__handle) {
+  opacity: 0.55;
+}
+
+.block .power {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.block .power[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.block .power:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fg) 15%, transparent);
+}
+
+.block .power:disabled {
+  cursor: default;
+}
+
+/* The state changes the colour only: no ring, no other change of the box. */
+.block.is-error {
+  border-color: var(--danger);
+}
+
+.block.is-warning {
+  border-color: var(--warn);
+}
+
+.react-flow__node.selected .block {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow-raised);
+}
+
+/* Results stay readable while a recalculation runs; they only dim a little. */
+.block.stale .badge,
+.results.stale,
+.kpis.stale b {
+  opacity: 0.7;
+}
+
+.wire,
+.react-flow__edge-path.wire {
+  stroke: var(--wire);
+  stroke-width: var(--wire-width, 2);
+  stroke-dasharray: var(--wire-dash, none);
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+  fill: none;
+}
+
+.sch-corner-rounded .wire,
+.sch-corner-rounded .react-flow__edge-path.wire {
+  stroke-linejoin: round;
+}
+
+.wire.selected {
+  stroke: var(--accent);
+}
+
+.junction {
+  fill: var(--wire);
+}
+
+.junction.ring {
+  fill: var(--canvas);
+  stroke: var(--wire);
+  stroke-width: 2;
+}
+
+/* How many identical loads a block stands for, on the type line so it takes no extra row. */
+.block small.sub {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.block small.sub .mult {
+  flex: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.block small.sub .sub-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

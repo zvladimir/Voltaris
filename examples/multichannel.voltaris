@@ -1,0 +1,2520 @@
+(
+  format_version: 2,
+  project: (
+    name: "Multichannel redundant node",
+    blocks: [
+      (
+        id: "0ed1e275-f831-5a3b-bc98-d2f4eb50fdba",
+        kind: Converter,
+        name: "Isolated 24-12 field bus",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.0000047,
+          "cout": 0.000047,
+          "efficiency": 0.85,
+          "rout": 0.02,
+          "vout": 12.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_out_max": 1.0,
+          "p_out_max": 12.0,
+          "v_in_max": 36.0,
+          "v_in_min": 18.0,
+        },
+        ranges: {},
+        component: None,
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "0f649a43-402a-53ab-ba39-dd23ddb474c3",
+        kind: Load,
+        name: "Compute module",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 6.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 5.5,
+          "v_in_min": 4.5,
+        },
+        ranges: {
+          "power": (
+            min: 3.0,
+            max: 8.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("746dc85d-c398-5d06-935c-52fe7617bc8b"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "1be253af-9e4f-5a73-a763-3c949cc9bd0f",
+        kind: Oring,
+        name: "5 V diode A",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.005,
+          "vf": 0.05,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.diode",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "1e82c379-cb77-58da-8298-d69641e3ac03",
+        kind: Load,
+        name: "Analog front-end",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.5,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 5.5,
+          "v_in_min": 4.5,
+        },
+        ranges: {
+          "power": (
+            min: 1.0,
+            max: 2.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "2459d9c6-1f8a-5b7e-a265-a7d7940d2e1a",
+        kind: Source,
+        name: "Bus B 24 V",
+        ports: [
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "resistance": 0.05,
+          "voltage": 24.0,
+        },
+        curves: [],
+        formulas: {
+          "voltage": "v_bus",
+        },
+        limits: {},
+        ranges: {
+          "voltage": (
+            min: 21.6,
+            max: 26.4,
+          ),
+        },
+        component: Some((
+          id: "source.ideal",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "25818e5d-450f-5bce-85cf-9ad4fb942cb0",
+        kind: HotSwap,
+        name: "Hot-swap radio PA",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 3.0,
+          "ramp": 0.002,
+          "ron": 0.01,
+          "uvlo": 9.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 6.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 16.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.hotswap",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "2c043381-c82b-5e31-bf97-6315b6799ed3",
+        kind: HotSwap,
+        name: "Hot-swap heaters",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 3.0,
+          "ramp": 0.002,
+          "ron": 0.01,
+          "uvlo": 18.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 4.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 36.0,
+        },
+        ranges: {},
+        component: None,
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "2fd450cb-1f08-5305-b803-3764a41de0bc",
+        kind: Oring,
+        name: "Schottky battery",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.02,
+          "vf": 0.3,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 8.0,
+          "p_loss_max": 3.0,
+        },
+        ranges: {},
+        component: None,
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "3768e98d-6ed1-5e3e-8740-e95410dbf967",
+        kind: Source,
+        name: "Battery 12 V",
+        ports: [
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "resistance": 0.08,
+          "voltage": 12.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {
+          "voltage": (
+            min: 10.2,
+            max: 12.6,
+          ),
+        },
+        component: Some((
+          id: "source.ideal",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "41042ba3-6d12-5377-b50f-c243d44a93b3",
+        kind: Oring,
+        name: "Module diode #1",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.005,
+          "vf": 0.05,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.diode",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "44e2975f-f26d-53ec-9deb-76385aa849e9",
+        kind: Load,
+        name: "Sensors 3V3",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.08,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 3.6,
+          "v_in_min": 3.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "load.constant-current",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "5c6a1e71-486d-526d-b6d9-1d5d0471744f",
+        kind: Load,
+        name: "MCU",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 0.3,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 3.6,
+          "v_in_min": 3.0,
+        },
+        ranges: {
+          "power": (
+            min: 0.05,
+            max: 0.6,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("55436e20-bc59-5338-826a-a7c2b18aeb10"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "63a0d451-96b3-558f-8506-d1976bf50105",
+        kind: Load,
+        name: "Fans 12 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.5,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 13.2,
+          "v_in_min": 10.8,
+        },
+        ranges: {
+          "current": (
+            min: 0.2,
+            max: 0.7,
+          ),
+        },
+        component: Some((
+          id: "load.constant-current",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "642de89d-4358-5547-afa1-9dd658b99f7e",
+        kind: Converter,
+        name: "Isolated 24-12 #2",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.0000047,
+          "cout": 0.000047,
+          "efficiency": 0.88,
+          "rout": 0.02,
+          "vout": 12.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_out_max": 5.0,
+          "p_out_max": 60.0,
+          "v_in_max": 36.0,
+          "v_in_min": 18.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.isolated",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+        kind: Cable,
+        name: "12 V rail",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.01,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.cable-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "7799d8d4-5d8c-5baa-86a8-dbb1b365b10e",
+        kind: HotSwap,
+        name: "Hot-swap actuators",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 3.0,
+          "ramp": 0.002,
+          "ron": 0.01,
+          "uvlo": 18.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 4.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 36.0,
+        },
+        ranges: {},
+        component: None,
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "7b33e6ed-92f8-523f-8978-3c0af10706f9",
+        kind: Load,
+        name: "Radio baseband",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.2,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 3.6,
+          "v_in_min": 3.0,
+        },
+        ranges: {
+          "power": (
+            min: 0.6,
+            max: 1.5,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "819fadc2-5522-55a7-b3b1-af56b5f30e76",
+        kind: Converter,
+        name: "Isolated 24-12 #1",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.0000047,
+          "cout": 0.000047,
+          "efficiency": 0.88,
+          "rout": 0.02,
+          "vout": 12.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_out_max": 5.0,
+          "p_out_max": 60.0,
+          "v_in_max": 36.0,
+          "v_in_min": 18.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.isolated",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "878068a4-bf85-58e8-a347-06e83a6873f1",
+        kind: Converter,
+        name: "Buck-boost 3V3 radio",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000022,
+          "efficiency": 0.9,
+          "rout": 0.02,
+          "vout": 3.3,
+        },
+        curves: [
+          (
+            vin: 9.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.5,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.78,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.88,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.87,
+              ),
+            ],
+          ),
+          (
+            vin: 12.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.5,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.78,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.88,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.87,
+              ),
+            ],
+          ),
+          (
+            vin: 15.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.5,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.78,
+              ),
+              (
+                iout: 0.5,
+                eta: 0.88,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.87,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 1.0,
+          "v_in_max": 16.0,
+          "v_in_min": 2.5,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "93855ee7-a5b4-59b2-9454-405667254fff",
+        kind: Cable,
+        name: "5 V rail",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.02,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 5.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.cable-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "95894002-11d2-5ca7-9f79-976ea73eb2f5",
+        kind: Cable,
+        name: "Fuse A",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.02,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 5.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.fuse",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "9870ae47-42b6-55c7-9626-1b3bdd0af7e6",
+        kind: Converter,
+        name: "Isolated 24-5 analog",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.0000047,
+          "cout": 0.000047,
+          "efficiency": 0.8,
+          "rout": 0.05,
+          "vout": 5.1,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_out_max": 2.0,
+          "p_out_max": 10.0,
+          "v_in_max": 36.0,
+          "v_in_min": 18.0,
+        },
+        ranges: {},
+        component: None,
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "a5cc8924-0c44-5728-bb46-593c7b37e2e0",
+        kind: Converter,
+        name: "Buck 5 V B",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.01,
+          "vout": 5.1,
+        },
+        curves: [
+          (
+            vin: 9.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+          (
+            vin: 12.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+          (
+            vin: 15.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 3.0,
+          "v_in_max": 28.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "b7add93c-7af3-578b-ab21-0cc885c766d9",
+        kind: Oring,
+        name: "Module diode #2",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.005,
+          "vf": 0.05,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.diode",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "b816bd5b-1e35-5a9e-89d6-c775c38dd728",
+        kind: Load,
+        name: "Field I/O 12 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.4,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 13.2,
+          "v_in_min": 10.8,
+        },
+        ranges: {
+          "current": (
+            min: 0.2,
+            max: 0.6,
+          ),
+        },
+        component: Some((
+          id: "load.constant-current",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "ba581e0d-0aa5-5542-93a0-b75a26b69702",
+        kind: Converter,
+        name: "LDO 3V3",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.0,
+          "cout": 0.000001,
+          "efficiency": 0.9,
+          "rout": 0.05,
+          "vout": 3.3,
+        },
+        curves: [],
+        formulas: {
+          "efficiency": "min(1, vout / Vin)",
+        },
+        limits: {
+          "i_out_max": 0.5,
+          "p_loss_max": 1.0,
+          "v_in_max": 6.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.ldo",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "bb9e044b-5cb5-555b-ab93-17b77311bfc9",
+        kind: Source,
+        name: "Bus A 24 V",
+        ports: [
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "resistance": 0.05,
+          "voltage": 24.0,
+        },
+        curves: [],
+        formulas: {
+          "voltage": "v_bus",
+        },
+        limits: {},
+        ranges: {
+          "voltage": (
+            min: 21.6,
+            max: 26.4,
+          ),
+        },
+        component: Some((
+          id: "source.ideal",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "c328da6e-d3db-5da4-a122-3d6b66a11c5d",
+        kind: Cable,
+        name: "Fuse B",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.02,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 5.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.fuse",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "c932bae4-12ae-5c7a-a39e-f39bc7e66f4b",
+        kind: Load,
+        name: "Actuators 24 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 20.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 30.0,
+          "v_in_min": 20.0,
+        },
+        ranges: {
+          "power": (
+            min: 2.0,
+            max: 30.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("11318e0d-fa1e-53d3-b500-7142a4bd796c"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+        kind: Cable,
+        name: "24 V backbone",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.02,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.cable-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "d37fa466-c086-5775-a750-084af409a610",
+        kind: Load,
+        name: "Radio PA",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 5.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 13.2,
+          "v_in_min": 10.8,
+        },
+        ranges: {
+          "power": (
+            min: 0.5,
+            max: 18.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("28a758e2-b0ba-5bf9-b94b-c40bd3cf6856"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "e6379253-3a64-5412-b58d-4fd89527899c",
+        kind: Oring,
+        name: "Ideal diode A",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.005,
+          "vf": 0.05,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.diode",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "e8a59b15-00f0-5f7c-ba15-2f94d6343b47",
+        kind: Oring,
+        name: "Ideal diode B",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.005,
+          "vf": 0.05,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.diode",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "eabc7677-16a6-5311-857f-b16914eda129",
+        kind: Load,
+        name: "Heaters 24 V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 30.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "p_heater",
+        },
+        limits: {
+          "v_in_max": 30.0,
+          "v_in_min": 20.0,
+        },
+        ranges: {
+          "power": (
+            min: 0.0,
+            max: 36.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("e44a557b-9d4a-5927-be92-ea4c49b808ff"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "f2b809e1-65b7-5c28-bc67-c55076e53a2c",
+        kind: Cable,
+        name: "Fuse battery",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.0,
+          "resistance": 0.02,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 5.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.fuse",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "f5585536-d63b-528b-9669-ba59bc10f7ed",
+        kind: Oring,
+        name: "5 V diode B",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ron": 0.005,
+          "vf": 0.05,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.diode",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "fbbd5572-3486-5659-ac4f-925c1d51346d",
+        kind: Converter,
+        name: "Buck 5 V A",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.01,
+          "vout": 5.1,
+        },
+        curves: [
+          (
+            vin: 9.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+          (
+            vin: 12.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+          (
+            vin: 15.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 3.0,
+          "v_in_max": 28.0,
+          "v_in_min": 8.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "ff40d85d-2597-5653-9223-ab3ad44ed5f1",
+        kind: Load,
+        name: "Storage",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 2.5,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 5.5,
+          "v_in_min": 4.5,
+        },
+        ranges: {},
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+    ],
+    wires: [
+      (
+        id: "1e489aa4-a0b9-52fe-ab98-6eedd7e63451",
+        from: (
+          block: "f2b809e1-65b7-5c28-bc67-c55076e53a2c",
+          port: "out",
+        ),
+        to: (
+          block: "2fd450cb-1f08-5305-b803-3764a41de0bc",
+          port: "in",
+        ),
+      ),
+      (
+        id: "356e4987-3ad7-5753-a6a3-54be5112b054",
+        from: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "out",
+        ),
+        to: (
+          block: "2c043381-c82b-5e31-bf97-6315b6799ed3",
+          port: "in",
+        ),
+      ),
+      (
+        id: "35a122fa-49ec-5b30-b757-7629f9d9f414",
+        from: (
+          block: "642de89d-4358-5547-afa1-9dd658b99f7e",
+          port: "out",
+        ),
+        to: (
+          block: "b7add93c-7af3-578b-ab21-0cc885c766d9",
+          port: "in",
+        ),
+      ),
+      (
+        id: "4568f952-a4e2-545f-9434-145e630469ec",
+        from: (
+          block: "ba581e0d-0aa5-5542-93a0-b75a26b69702",
+          port: "out",
+        ),
+        to: (
+          block: "5c6a1e71-486d-526d-b6d9-1d5d0471744f",
+          port: "in",
+        ),
+      ),
+      (
+        id: "48ccf612-1015-5661-ac7e-69513e7da6c0",
+        from: (
+          block: "878068a4-bf85-58e8-a347-06e83a6873f1",
+          port: "out",
+        ),
+        to: (
+          block: "7b33e6ed-92f8-523f-8978-3c0af10706f9",
+          port: "in",
+        ),
+      ),
+      (
+        id: "4b23c3bd-b0ce-5c13-95aa-4b5d96fde7c2",
+        from: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "out",
+        ),
+        to: (
+          block: "0ed1e275-f831-5a3b-bc98-d2f4eb50fdba",
+          port: "in",
+        ),
+      ),
+      (
+        id: "5112eb93-a6af-5f3b-a65d-d1b0149e0485",
+        from: (
+          block: "bb9e044b-5cb5-555b-ab93-17b77311bfc9",
+          port: "out",
+        ),
+        to: (
+          block: "95894002-11d2-5ca7-9f79-976ea73eb2f5",
+          port: "in",
+        ),
+      ),
+      (
+        id: "52c179eb-2bcf-52ea-9728-8659cc2b7ea7",
+        from: (
+          block: "e6379253-3a64-5412-b58d-4fd89527899c",
+          port: "out",
+        ),
+        to: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "in",
+        ),
+      ),
+      (
+        id: "5418190f-859c-5630-a831-5f6681a1a997",
+        from: (
+          block: "3768e98d-6ed1-5e3e-8740-e95410dbf967",
+          port: "out",
+        ),
+        to: (
+          block: "f2b809e1-65b7-5c28-bc67-c55076e53a2c",
+          port: "in",
+        ),
+      ),
+      (
+        id: "566e103f-3407-5760-85b0-d7b71b6e6f4a",
+        from: (
+          block: "a5cc8924-0c44-5728-bb46-593c7b37e2e0",
+          port: "out",
+        ),
+        to: (
+          block: "f5585536-d63b-528b-9669-ba59bc10f7ed",
+          port: "in",
+        ),
+      ),
+      (
+        id: "5a8080f8-fef7-570a-8a89-466133942869",
+        from: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "out",
+        ),
+        to: (
+          block: "fbbd5572-3486-5659-ac4f-925c1d51346d",
+          port: "in",
+        ),
+      ),
+      (
+        id: "5d1ffb73-e880-58fa-ac06-a26723ed6328",
+        from: (
+          block: "819fadc2-5522-55a7-b3b1-af56b5f30e76",
+          port: "out",
+        ),
+        to: (
+          block: "41042ba3-6d12-5377-b50f-c243d44a93b3",
+          port: "in",
+        ),
+      ),
+      (
+        id: "619c1c48-e0aa-5dbb-ab24-e3978a6bf079",
+        from: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "out",
+        ),
+        to: (
+          block: "9870ae47-42b6-55c7-9626-1b3bdd0af7e6",
+          port: "in",
+        ),
+      ),
+      (
+        id: "6d5f9e3f-2b18-584f-abd8-a22316f28654",
+        from: (
+          block: "95894002-11d2-5ca7-9f79-976ea73eb2f5",
+          port: "out",
+        ),
+        to: (
+          block: "e6379253-3a64-5412-b58d-4fd89527899c",
+          port: "in",
+        ),
+      ),
+      (
+        id: "70334113-368e-5f60-80fd-5b43a59c9675",
+        from: (
+          block: "2fd450cb-1f08-5305-b803-3764a41de0bc",
+          port: "out",
+        ),
+        to: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "in",
+        ),
+      ),
+      (
+        id: "725305fc-d1ca-5443-a351-3ceaf787272a",
+        from: (
+          block: "7799d8d4-5d8c-5baa-86a8-dbb1b365b10e",
+          port: "out",
+        ),
+        to: (
+          block: "c932bae4-12ae-5c7a-a39e-f39bc7e66f4b",
+          port: "in",
+        ),
+      ),
+      (
+        id: "78376f78-576b-5dc4-85f8-18e847d93dad",
+        from: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "out",
+        ),
+        to: (
+          block: "642de89d-4358-5547-afa1-9dd658b99f7e",
+          port: "in",
+        ),
+      ),
+      (
+        id: "7a2c26cc-7ec3-5426-b45c-993885da5166",
+        from: (
+          block: "f5585536-d63b-528b-9669-ba59bc10f7ed",
+          port: "out",
+        ),
+        to: (
+          block: "93855ee7-a5b4-59b2-9454-405667254fff",
+          port: "in",
+        ),
+      ),
+      (
+        id: "7f9aec10-4732-51cb-86e5-6598364b033b",
+        from: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "out",
+        ),
+        to: (
+          block: "819fadc2-5522-55a7-b3b1-af56b5f30e76",
+          port: "in",
+        ),
+      ),
+      (
+        id: "805d14dc-217f-53e7-916e-a95c64c61d07",
+        from: (
+          block: "b7add93c-7af3-578b-ab21-0cc885c766d9",
+          port: "out",
+        ),
+        to: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "in",
+        ),
+      ),
+      (
+        id: "826b25b1-c9ee-5dbc-87c0-6064d2ffe778",
+        from: (
+          block: "2c043381-c82b-5e31-bf97-6315b6799ed3",
+          port: "out",
+        ),
+        to: (
+          block: "eabc7677-16a6-5311-857f-b16914eda129",
+          port: "in",
+        ),
+      ),
+      (
+        id: "854771d5-fdcc-5c65-8f75-ba189e5c9de8",
+        from: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "out",
+        ),
+        to: (
+          block: "7799d8d4-5d8c-5baa-86a8-dbb1b365b10e",
+          port: "in",
+        ),
+      ),
+      (
+        id: "9800b05e-e9d1-5282-a70e-cdd8e66b3283",
+        from: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "out",
+        ),
+        to: (
+          block: "25818e5d-450f-5bce-85cf-9ad4fb942cb0",
+          port: "in",
+        ),
+      ),
+      (
+        id: "9dabdaaa-f8ed-5e42-9628-cda13fa67f5d",
+        from: (
+          block: "93855ee7-a5b4-59b2-9454-405667254fff",
+          port: "out",
+        ),
+        to: (
+          block: "ba581e0d-0aa5-5542-93a0-b75a26b69702",
+          port: "in",
+        ),
+      ),
+      (
+        id: "a753337f-5abc-5f63-b175-492a29e13fee",
+        from: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "out",
+        ),
+        to: (
+          block: "878068a4-bf85-58e8-a347-06e83a6873f1",
+          port: "in",
+        ),
+      ),
+      (
+        id: "a8af74e9-d970-56d4-8975-44d41bebfc74",
+        from: (
+          block: "9870ae47-42b6-55c7-9626-1b3bdd0af7e6",
+          port: "out",
+        ),
+        to: (
+          block: "1e82c379-cb77-58da-8298-d69641e3ac03",
+          port: "in",
+        ),
+      ),
+      (
+        id: "a94e4d52-aacb-5c4b-9c9c-5fe6889b9675",
+        from: (
+          block: "ba581e0d-0aa5-5542-93a0-b75a26b69702",
+          port: "out",
+        ),
+        to: (
+          block: "44e2975f-f26d-53ec-9deb-76385aa849e9",
+          port: "in",
+        ),
+      ),
+      (
+        id: "ade13186-fbff-5c92-ac5b-6a1dce202356",
+        from: (
+          block: "41042ba3-6d12-5377-b50f-c243d44a93b3",
+          port: "out",
+        ),
+        to: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "in",
+        ),
+      ),
+      (
+        id: "b2db2947-b2e0-582c-84f3-147402e032df",
+        from: (
+          block: "93855ee7-a5b4-59b2-9454-405667254fff",
+          port: "out",
+        ),
+        to: (
+          block: "ff40d85d-2597-5653-9223-ab3ad44ed5f1",
+          port: "in",
+        ),
+      ),
+      (
+        id: "c0b14a95-dc5d-5dc4-814e-e4b6acb412fc",
+        from: (
+          block: "c328da6e-d3db-5da4-a122-3d6b66a11c5d",
+          port: "out",
+        ),
+        to: (
+          block: "e8a59b15-00f0-5f7c-ba15-2f94d6343b47",
+          port: "in",
+        ),
+      ),
+      (
+        id: "c892df83-e387-5d6e-963f-3fe028034575",
+        from: (
+          block: "2459d9c6-1f8a-5b7e-a265-a7d7940d2e1a",
+          port: "out",
+        ),
+        to: (
+          block: "c328da6e-d3db-5da4-a122-3d6b66a11c5d",
+          port: "in",
+        ),
+      ),
+      (
+        id: "cc35d5cc-9b04-5e7a-9ed4-f0cdd93e6f55",
+        from: (
+          block: "0ed1e275-f831-5a3b-bc98-d2f4eb50fdba",
+          port: "out",
+        ),
+        to: (
+          block: "b816bd5b-1e35-5a9e-89d6-c775c38dd728",
+          port: "in",
+        ),
+      ),
+      (
+        id: "db0f3f34-7254-505c-8b0d-1f21834421e7",
+        from: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "out",
+        ),
+        to: (
+          block: "63a0d451-96b3-558f-8506-d1976bf50105",
+          port: "in",
+        ),
+      ),
+      (
+        id: "dba47414-dbc7-5b67-a12c-c334ad69bd25",
+        from: (
+          block: "1be253af-9e4f-5a73-a763-3c949cc9bd0f",
+          port: "out",
+        ),
+        to: (
+          block: "93855ee7-a5b4-59b2-9454-405667254fff",
+          port: "in",
+        ),
+      ),
+      (
+        id: "dcdff901-e022-5a92-93be-eee41bcd8328",
+        from: (
+          block: "e8a59b15-00f0-5f7c-ba15-2f94d6343b47",
+          port: "out",
+        ),
+        to: (
+          block: "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          port: "in",
+        ),
+      ),
+      (
+        id: "e4dae48a-37e5-53e8-bdaa-e16b7d6a204e",
+        from: (
+          block: "fbbd5572-3486-5659-ac4f-925c1d51346d",
+          port: "out",
+        ),
+        to: (
+          block: "1be253af-9e4f-5a73-a763-3c949cc9bd0f",
+          port: "in",
+        ),
+      ),
+      (
+        id: "e8fb2f49-05c6-5216-bb9f-e7be7d751d16",
+        from: (
+          block: "25818e5d-450f-5bce-85cf-9ad4fb942cb0",
+          port: "out",
+        ),
+        to: (
+          block: "d37fa466-c086-5775-a750-084af409a610",
+          port: "in",
+        ),
+      ),
+      (
+        id: "ead8845f-a8e8-548f-8ec5-3563245859f6",
+        from: (
+          block: "93855ee7-a5b4-59b2-9454-405667254fff",
+          port: "out",
+        ),
+        to: (
+          block: "0f649a43-402a-53ab-ba39-dd23ddb474c3",
+          port: "in",
+        ),
+      ),
+      (
+        id: "eff7d3e5-4d98-5acb-bb12-02a2da99cd80",
+        from: (
+          block: "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          port: "out",
+        ),
+        to: (
+          block: "a5cc8924-0c44-5728-bb46-593c7b37e2e0",
+          port: "in",
+        ),
+      ),
+    ],
+    layout: {
+      "01efb06e-921b-53d7-b3c0-ec3fd5e87c72": (
+        x: 700.0,
+        y: -330.0,
+      ),
+      "0ed1e275-f831-5a3b-bc98-d2f4eb50fdba": (
+        x: 980.0,
+        y: 500.0,
+      ),
+      "0f649a43-402a-53ab-ba39-dd23ddb474c3": (
+        x: 2480.0,
+        y: -110.0,
+      ),
+      "1be253af-9e4f-5a73-a763-3c949cc9bd0f": (
+        x: 1980.0,
+        y: -90.0,
+      ),
+      "1e82c379-cb77-58da-8298-d69641e3ac03": (
+        x: 1230.0,
+        y: 380.0,
+      ),
+      "2459d9c6-1f8a-5b7e-a265-a7d7940d2e1a": (
+        x: 0.0,
+        y: 190.0,
+      ),
+      "25818e5d-450f-5bce-85cf-9ad4fb942cb0": (
+        x: 1730.0,
+        y: 200.0,
+      ),
+      "2c043381-c82b-5e31-bf97-6315b6799ed3": (
+        x: 980.0,
+        y: 150.0,
+      ),
+      "2fd450cb-1f08-5305-b803-3764a41de0bc": (
+        x: 480.0,
+        y: 600.0,
+      ),
+      "3768e98d-6ed1-5e3e-8740-e95410dbf967": (
+        x: 0.0,
+        y: 600.0,
+      ),
+      "41042ba3-6d12-5377-b50f-c243d44a93b3": (
+        x: 1230.0,
+        y: -90.0,
+      ),
+      "44e2975f-f26d-53ec-9deb-76385aa849e9": (
+        x: 2730.0,
+        y: 160.0,
+      ),
+      "5c6a1e71-486d-526d-b6d9-1d5d0471744f": (
+        x: 2730.0,
+        y: 60.0,
+      ),
+      "63595450-f6f5-5f7c-a48b-435ff988afcb": (
+        x: 620.0,
+        y: 760.0,
+      ),
+      "63a0d451-96b3-558f-8506-d1976bf50105": (
+        x: 1730.0,
+        y: 420.0,
+      ),
+      "642de89d-4358-5547-afa1-9dd658b99f7e": (
+        x: 980.0,
+        y: 20.0,
+      ),
+      "7060b36e-bb2d-5e28-9266-feb3b051aba0": (
+        x: 1480.0,
+        y: 80.0,
+      ),
+      "737ff448-27be-5b1d-9883-ac7f42e3e3ff": (
+        x: 1240.0,
+        y: 760.0,
+      ),
+      "7799d8d4-5d8c-5baa-86a8-dbb1b365b10e": (
+        x: 980.0,
+        y: 260.0,
+      ),
+      "7b33e6ed-92f8-523f-8978-3c0af10706f9": (
+        x: 1980.0,
+        y: 310.0,
+      ),
+      "819fadc2-5522-55a7-b3b1-af56b5f30e76": (
+        x: 980.0,
+        y: -90.0,
+      ),
+      "82a6aca3-2b42-5243-a109-5efcc96ad9fc": (
+        x: 0.0,
+        y: 760.0,
+      ),
+      "878068a4-bf85-58e8-a347-06e83a6873f1": (
+        x: 1730.0,
+        y: 310.0,
+      ),
+      "93855ee7-a5b4-59b2-9454-405667254fff": (
+        x: 2230.0,
+        y: -30.0,
+      ),
+      "95894002-11d2-5ca7-9f79-976ea73eb2f5": (
+        x: 240.0,
+        y: 0.0,
+      ),
+      "9870ae47-42b6-55c7-9626-1b3bdd0af7e6": (
+        x: 980.0,
+        y: 380.0,
+      ),
+      "a5cc8924-0c44-5728-bb46-593c7b37e2e0": (
+        x: 1730.0,
+        y: 20.0,
+      ),
+      "b7add93c-7af3-578b-ab21-0cc885c766d9": (
+        x: 1230.0,
+        y: 20.0,
+      ),
+      "b816bd5b-1e35-5a9e-89d6-c775c38dd728": (
+        x: 1230.0,
+        y: 500.0,
+      ),
+      "ba581e0d-0aa5-5542-93a0-b75a26b69702": (
+        x: 2480.0,
+        y: 90.0,
+      ),
+      "bb9e044b-5cb5-555b-ab93-17b77311bfc9": (
+        x: 0.0,
+        y: 0.0,
+      ),
+      "c328da6e-d3db-5da4-a122-3d6b66a11c5d": (
+        x: 240.0,
+        y: 190.0,
+      ),
+      "c51354ed-42f2-5bd7-a246-55f6f31bc9a3": (
+        x: 0.0,
+        y: -330.0,
+      ),
+      "c932bae4-12ae-5c7a-a39e-f39bc7e66f4b": (
+        x: 1230.0,
+        y: 260.0,
+      ),
+      "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e": (
+        x: 730.0,
+        y: 95.0,
+      ),
+      "d37fa466-c086-5775-a750-084af409a610": (
+        x: 1980.0,
+        y: 200.0,
+      ),
+      "e6379253-3a64-5412-b58d-4fd89527899c": (
+        x: 480.0,
+        y: 0.0,
+      ),
+      "e8a59b15-00f0-5f7c-ba15-2f94d6343b47": (
+        x: 480.0,
+        y: 190.0,
+      ),
+      "eabc7677-16a6-5311-857f-b16914eda129": (
+        x: 1230.0,
+        y: 150.0,
+      ),
+      "f2b809e1-65b7-5c28-bc67-c55076e53a2c": (
+        x: 240.0,
+        y: 600.0,
+      ),
+      "f5585536-d63b-528b-9669-ba59bc10f7ed": (
+        x: 1980.0,
+        y: 20.0,
+      ),
+      "fbbd5572-3486-5659-ac4f-925c1d51346d": (
+        x: 1730.0,
+        y: -90.0,
+      ),
+      "ff40d85d-2597-5653-9223-ab3ad44ed5f1": (
+        x: 2480.0,
+        y: -10.0,
+      ),
+    },
+    variables: [
+      (
+        name: "p_heater",
+        value: 30.0,
+        unit: "W",
+      ),
+      (
+        name: "p_pa",
+        value: 15.0,
+        unit: "W",
+      ),
+      (
+        name: "v_bus",
+        value: 24.0,
+        unit: "V",
+      ),
+    ],
+    scenarios: [
+      (
+        id: "2ea78b04-756c-5a37-9ede-a002507aabfd",
+        name: "Full load, TX",
+        picks: [
+          (
+            block: "d37fa466-c086-5775-a750-084af409a610",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "0f649a43-402a-53ab-ba39-dd23ddb474c3",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "63a0d451-96b3-558f-8506-d1976bf50105",
+            key: "current",
+            pick: Max,
+          ),
+          (
+            block: "c932bae4-12ae-5c7a-a39e-f39bc7e66f4b",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "eabc7677-16a6-5311-857f-b16914eda129",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+      ),
+      (
+        id: "723a3b3c-5b87-5f8a-93da-0232104d9481",
+        name: "Bus brownout",
+        picks: [
+          (
+            block: "bb9e044b-5cb5-555b-ab93-17b77311bfc9",
+            key: "voltage",
+            pick: Min,
+          ),
+          (
+            block: "2459d9c6-1f8a-5b7e-a265-a7d7940d2e1a",
+            key: "voltage",
+            pick: Min,
+          ),
+          (
+            block: "eabc7677-16a6-5311-857f-b16914eda129",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "c932bae4-12ae-5c7a-a39e-f39bc7e66f4b",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+      ),
+      (
+        id: "8b38440f-41e1-5816-9a68-e54d8b4ec6e1",
+        name: "Low bus, full battery",
+        picks: [
+          (
+            block: "bb9e044b-5cb5-555b-ab93-17b77311bfc9",
+            key: "voltage",
+            pick: Min,
+          ),
+          (
+            block: "2459d9c6-1f8a-5b7e-a265-a7d7940d2e1a",
+            key: "voltage",
+            pick: Min,
+          ),
+          (
+            block: "3768e98d-6ed1-5e3e-8740-e95410dbf967",
+            key: "voltage",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+      ),
+    ],
+    components: [],
+    profiles: [
+      (
+        id: "11318e0d-fa1e-53d3-b500-7142a4bd796c",
+        name: "Actuator moves",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 1.0,
+            ),
+            (
+              t: 3.0,
+              value: 20.0,
+            ),
+            (
+              t: 4.0,
+              value: 28.0,
+            ),
+            (
+              t: 5.5,
+              value: 20.0,
+            ),
+            (
+              t: 6.5,
+              value: 1.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+      (
+        id: "28a758e2-b0ba-5bf9-b94b-c40bd3cf6856",
+        name: "Radio idle / RX / TX",
+        quantity: Power,
+        shape: States(
+          states: [
+            (
+              name: "idle",
+              value: 0.5,
+            ),
+            (
+              name: "rx",
+              value: 4.0,
+            ),
+            (
+              name: "tx",
+              value: 15.0,
+            ),
+          ],
+          sequence: [
+            (
+              state: 0,
+              duration: 2.0,
+            ),
+            (
+              state: 1,
+              duration: 1.0,
+            ),
+            (
+              state: 2,
+              duration: 1.5,
+            ),
+            (
+              state: 1,
+              duration: 0.5,
+            ),
+          ],
+          repeat: true,
+        ),
+      ),
+      (
+        id: "55436e20-bc59-5338-826a-a7c2b18aeb10",
+        name: "MCU sleep / active",
+        quantity: Power,
+        shape: States(
+          states: [
+            (
+              name: "sleep",
+              value: 0.05,
+            ),
+            (
+              name: "active",
+              value: 0.5,
+            ),
+          ],
+          sequence: [
+            (
+              state: 0,
+              duration: 1.5,
+            ),
+            (
+              state: 1,
+              duration: 0.5,
+            ),
+          ],
+          repeat: true,
+        ),
+      ),
+      (
+        id: "746dc85d-c398-5d06-935c-52fe7617bc8b",
+        name: "Compute burst",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 3.0,
+            ),
+            (
+              t: 1.0,
+              value: 8.0,
+            ),
+            (
+              t: 4.0,
+              value: 8.0,
+            ),
+            (
+              t: 5.0,
+              value: 3.0,
+            ),
+            (
+              t: 8.0,
+              value: 3.0,
+            ),
+          ],
+          interpolation: Linear,
+        ),
+      ),
+      (
+        id: "e44a557b-9d4a-5927-be92-ea4c49b808ff",
+        name: "Heater thermostat",
+        quantity: Power,
+        shape: Periodic(
+          period: 6.0,
+          duty: 0.5,
+          low: 0.0,
+          high: 30.0,
+          delay: 0.0,
+        ),
+      ),
+    ],
+    charts: [
+      (
+        id: "63595450-f6f5-5f7c-a48b-435ff988afcb",
+        title: "System power (Timeline)",
+        source: Timeline,
+        unit: W,
+        series: [
+          (
+            block: None,
+            quantity: PSources,
+          ),
+          (
+            block: None,
+            quantity: PLoads,
+          ),
+          (
+            block: None,
+            quantity: PLoss,
+          ),
+        ],
+        width: 560.0,
+        height: 280.0,
+      ),
+      (
+        id: "737ff448-27be-5b1d-9883-ac7f42e3e3ff",
+        title: "12 V rail current (Timeline)",
+        source: Timeline,
+        unit: A,
+        series: [
+          (
+            block: Some("819fadc2-5522-55a7-b3b1-af56b5f30e76"),
+            quantity: IOut,
+          ),
+          (
+            block: Some("642de89d-4358-5547-afa1-9dd658b99f7e"),
+            quantity: IOut,
+          ),
+        ],
+        width: 560.0,
+        height: 280.0,
+      ),
+    ],
+    tables: [
+      (
+        id: "82a6aca3-2b42-5243-a109-5efcc96ad9fc",
+        title: "Power stages",
+        blocks: [
+          "bb9e044b-5cb5-555b-ab93-17b77311bfc9",
+          "2459d9c6-1f8a-5b7e-a265-a7d7940d2e1a",
+          "cb02228b-d8f6-5197-8519-5b4d5e4d8c5e",
+          "819fadc2-5522-55a7-b3b1-af56b5f30e76",
+          "642de89d-4358-5547-afa1-9dd658b99f7e",
+          "7060b36e-bb2d-5e28-9266-feb3b051aba0",
+          "fbbd5572-3486-5659-ac4f-925c1d51346d",
+          "a5cc8924-0c44-5728-bb46-593c7b37e2e0",
+          "9870ae47-42b6-55c7-9626-1b3bdd0af7e6",
+          "0ed1e275-f831-5a3b-bc98-d2f4eb50fdba",
+          "3768e98d-6ed1-5e3e-8740-e95410dbf967",
+        ],
+        system: true,
+        columns: [
+          VIn,
+          IIn,
+          PIn,
+          PLoss,
+          Eta,
+        ],
+        width: 560.0,
+        height: 380.0,
+      ),
+    ],
+    texts: [
+      (
+        id: "01efb06e-921b-53d7-b3c0-ec3fd5e87c72",
+        text: "## Galvanic isolation\nThe three isolated converters (24-12 V ×2, 24-5 V analog, 24-12 V field bus) break the ground loop between the buses and the sensitive channels. The model treats them as converters with a limit on input voltage (18 to 36 V) and output power.",
+        font_size: 13.0,
+        width: 460.0,
+        height: 130.0,
+      ),
+      (
+        id: "c51354ed-42f2-5bd7-a246-55f6f31bc9a3",
+        text: "# Multichannel node: redundant power\nTwo independent **{v_bus}** buses (A and B) feed one backbone through fuses and ideal diodes, so either one can carry the node alone. A 12 V battery joins the 12 V rail through its own diode as a backup.\n- Channel 1: two **isolated** 24-12 V modules in parallel (N+1), ORed into the 12 V rail; the rail feeds a redundant 5 V buck pair, a PA behind a hot-swap, a radio buck-boost and fans.\n- Channel 2: heaters and actuators straight from 24 V through hot-swaps.\n- Channel 3: **galvanically isolated** analog 5 V and field-bus 12 V, each with its own isolated converter.\nSystem efficiency: **{system#eta}**. Try the scenarios, the Timeline and the single-point-of-failure findings.",
+        font_size: 14.0,
+        width: 620.0,
+        height: 230.0,
+      ),
+    ],
+    groups: [],
+  ),
+)

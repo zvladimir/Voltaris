@@ -1,0 +1,131 @@
+/* -------------------------------------------------------------- controls */
+button,
+select,
+input:not([type="checkbox"]):not([type="radio"]),
+textarea {
+  font: inherit;
+  color: var(--fg);
+}
+
+button {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--canvas));
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  height: var(--row);
+  box-sizing: border-box;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+textarea {
+  height: auto;
+  padding: 6px 7px;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+button.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  padding: 0;
+}
+
+button.mini {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+button.link,
+button.plain {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+button.plain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.icon {
+  display: block;
+}
+
+kbd {
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--muted);
+  font: 11px ui-monospace, monospace;
+}
+
+.count {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.chev {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: 2px;
+  transition: transform 0.1s;
+}
+
+.chev.open {
+  transform: rotate(90deg);
+}

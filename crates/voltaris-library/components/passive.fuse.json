@@ -1,0 +1,15 @@
+{
+  "id": "passive.fuse",
+  "version": 1,
+  "name": {
+    "en": "Fuse",
+    "ru": "Предохранитель",
+    "eo": "Fandfadeno"
+  },
+  "category": "Passive",
+  "kind": "Fuse",
+  "params": {
+    "resistance": 0.0
+  },
+  "limits": {}
+}

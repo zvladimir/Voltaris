@@ -1,0 +1,14 @@
+{
+  "id": "load.constant-power",
+  "version": 1,
+  "name": {
+    "en": "Constant-power load",
+    "ru": "Нагрузка постоянной мощности",
+    "eo": "Konstanta potenca ŝarĝo"
+  },
+  "category": "Loads",
+  "kind": "Load",
+  "params": {
+    "power": 1.0
+  }
+}

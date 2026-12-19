@@ -1,0 +1,199 @@
+* Voltaris netlist (generated)
+.options reltol=1e-6 vntol=1e-9 abstol=1e-12
+* Converter "Isolated 24-12 field bus"
+Bb0_v b0_oint 0 V = 12*min(1,max(v(n0),0)/0.5)
+Bb0_ro b0_oint b0_os I = (v(b0_oint)-v(b0_os))/(0.02+10000*(1-min(1,max(v(n0),0)/0.5))*(1-min(1,max(v(n0),0)/0.5)))
+vsob0 b0_os n1 0
+Bb0_in n0 0 I = max(i(vsob0),0)*v(n1)/(0.85*max(v(n0),0.1))
+Cb0_in n0 0 0.0000047
+Cb0_out n1 0 0.000047
+* Load "Compute module"
+Bb1 n2 0 I = 6*min(1/max(v(n2),0.1),v(n2)/0.010000000000000002)
+* Oring "5 V diode A"
+BDb2 n3 b2_mid I = 0.14468807130019043*(exp(min(v(n3,b2_mid)/0.025864186,13.446101998048238))-1+exp(min(v(n3,b2_mid)/0.025864186,13.446101998048238))*max(v(n3,b2_mid)/0.025864186-13.446101998048238,0))/(1+exp(-max(min(v(n3,b2_mid)/0.003,40),-40)))
+Rb2_on b2_mid n4 0.005
+* Load "Analog front-end"
+Bb3 n5 0 I = 1.5*min(1/max(v(n5),0.1),v(n5)/0.010000000000000002)
+* Source "Bus B 24 V"
+Vb4 b4_int 0 DC 24
+Rb4_s b4_int n6 0.05
+* HotSwap "Hot-swap radio PA"
+Cb5_g b5_g 0 1
+Rb5_g b5_g 0 1000000000
+Bb5_g b5_g 0 I = (v(b5_g)-min(1,max(0,(v(n7)-9)/0.2+0.5)))/0.0006666666666666666
+Bb5_x b5_x 0 V = min(1,max(0,v(b5_g)))*(v(n7)-v(n8))/0.01
+Bb5 n7 b5_s I = v(b5_x)/sqrt(sqrt(1+v(b5_x)/3*v(b5_x)/3*(v(b5_x)/3*v(b5_x)/3)))
+vsib5 b5_s n8 0
+* HotSwap "Hot-swap heaters"
+Cb6_g b6_g 0 1
+Rb6_g b6_g 0 1000000000
+Bb6_g b6_g 0 I = (v(b6_g)-min(1,max(0,(v(n0)-18)/0.2+0.5)))/0.0006666666666666666
+Bb6_x b6_x 0 V = min(1,max(0,v(b6_g)))*(v(n0)-v(n10))/0.01
+Bb6 n0 b6_s I = v(b6_x)/sqrt(sqrt(1+v(b6_x)/3*v(b6_x)/3*(v(b6_x)/3*v(b6_x)/3)))
+vsib6 b6_s n10 0
+* Oring "Schottky battery"
+BDb7 n11 b7_mid I = 0.00000917479491199026*(exp(min(v(n11,b7_mid)/0.025864186,23.11197598225204))-1+exp(min(v(n11,b7_mid)/0.025864186,23.11197598225204))*max(v(n11,b7_mid)/0.025864186-23.11197598225204,0))/(1+exp(-max(min(v(n11,b7_mid)/0.003,40),-40)))
+Rb7_on b7_mid n12 0.02
+* Source "Battery 12 V"
+Vb8 b8_int 0 DC 12
+Rb8_s b8_int n13 0.08
+* Oring "Module diode #1"
+BDb9 n14 b9_mid I = 0.14468807130019043*(exp(min(v(n14,b9_mid)/0.025864186,13.446101998048238))-1+exp(min(v(n14,b9_mid)/0.025864186,13.446101998048238))*max(v(n14,b9_mid)/0.025864186-13.446101998048238,0))/(1+exp(-max(min(v(n14,b9_mid)/0.003,40),-40)))
+Rb9_on b9_mid n12 0.005
+* Load "Sensors 3V3"
+Bb10 n16 0 I = 0*min(1/max(v(n16),0.1),v(n16)/0.010000000000000002)+0.08*min(1,max(v(n16),0)/0.1)
+* Load "MCU"
+Bb11 n16 0 I = 0.3*min(1/max(v(n16),0.1),v(n16)/0.010000000000000002)
+* Load "Fans 12 V"
+Bb12 n7 0 I = 0*min(1/max(v(n7),0.1),v(n7)/0.010000000000000002)+0.5*min(1,max(v(n7),0)/0.1)
+* Converter "Isolated 24-12 #2"
+Bb13_v b13_oint 0 V = 12*min(1,max(v(n0),0)/0.5)
+Bb13_ro b13_oint b13_os I = (v(b13_oint)-v(b13_os))/(0.02+10000*(1-min(1,max(v(n0),0)/0.5))*(1-min(1,max(v(n0),0)/0.5)))
+vsob13 b13_os n20 0
+Bb13_in n0 0 I = max(i(vsob13),0)*v(n20)/(0.88*max(v(n0),0.1))
+Cb13_in n0 0 0.0000047
+Cb13_out n20 0 0.000047
+* Cable "12 V rail"
+Rb14 n12 n7 0.01
+* HotSwap "Hot-swap actuators"
+Cb15_g b15_g 0 1
+Rb15_g b15_g 0 1000000000
+Bb15_g b15_g 0 I = (v(b15_g)-min(1,max(0,(v(n0)-18)/0.2+0.5)))/0.0006666666666666666
+Bb15_x b15_x 0 V = min(1,max(0,v(b15_g)))*(v(n0)-v(n24))/0.01
+Bb15 n0 b15_s I = v(b15_x)/sqrt(sqrt(1+v(b15_x)/3*v(b15_x)/3*(v(b15_x)/3*v(b15_x)/3)))
+vsib15 b15_s n24 0
+* Load "Radio baseband"
+Bb16 n25 0 I = 1.2*min(1/max(v(n25),0.1),v(n25)/0.010000000000000002)
+* Converter "Isolated 24-12 #1"
+Bb17_v b17_oint 0 V = 12*min(1,max(v(n0),0)/0.5)
+Bb17_ro b17_oint b17_os I = (v(b17_oint)-v(b17_os))/(0.02+10000*(1-min(1,max(v(n0),0)/0.5))*(1-min(1,max(v(n0),0)/0.5)))
+vsob17 b17_os n14 0
+Bb17_in n0 0 I = max(i(vsob17),0)*v(n14)/(0.88*max(v(n0),0.1))
+Cb17_in n0 0 0.0000047
+Cb17_out n14 0 0.000047
+* Converter "Buck-boost 3V3 radio"
+Bb18_v b18_oint 0 V = 3.3*min(1,max(v(n7),0)/0.5)
+Bb18_ro b18_oint b18_os I = (v(b18_oint)-v(b18_os))/(0.02+10000*(1-min(1,max(v(n7),0)/0.5))*(1-min(1,max(v(n7),0)/0.5)))
+vsob18 b18_os n25 0
+Bb18_eta b18_eta 0 V = pwl(min(max(i(vsob18),0.01),1),0.01,0.5,0.1,0.78,0.5,0.88,1,0.87)*pwl(min(max(v(n7),9),15),9,1,12,0,15,0)+pwl(min(max(i(vsob18),0.01),1),0.01,0.5,0.1,0.78,0.5,0.88,1,0.87)*pwl(min(max(v(n7),9),15),9,0,12,1,15,0)+pwl(min(max(i(vsob18),0.01),1),0.01,0.5,0.1,0.78,0.5,0.88,1,0.87)*pwl(min(max(v(n7),9),15),9,0,12,0,15,1)
+Bb18_in n7 0 I = max(i(vsob18),0)*v(n25)/(v(b18_eta)*max(v(n7),0.1))
+Cb18_in n7 0 0.00001
+Cb18_out n25 0 0.000022
+* Cable "5 V rail"
+Rb19 n4 n2 0.02
+* Cable "Fuse A"
+Rb20 n32 n33 0.02
+* Converter "Isolated 24-5 analog"
+Bb21_v b21_oint 0 V = 5.1*min(1,max(v(n0),0)/0.5)
+Bb21_ro b21_oint b21_os I = (v(b21_oint)-v(b21_os))/(0.05+10000*(1-min(1,max(v(n0),0)/0.5))*(1-min(1,max(v(n0),0)/0.5)))
+vsob21 b21_os n5 0
+Bb21_in n0 0 I = max(i(vsob21),0)*v(n5)/(0.8*max(v(n0),0.1))
+Cb21_in n0 0 0.0000047
+Cb21_out n5 0 0.000047
+* Converter "Buck 5 V B"
+Bb22_v b22_oint 0 V = 5.1*min(1,max(v(n7),0)/0.5)
+Bb22_ro b22_oint b22_os I = (v(b22_oint)-v(b22_os))/(0.01+10000*(1-min(1,max(v(n7),0)/0.5))*(1-min(1,max(v(n7),0)/0.5)))
+vsob22 b22_os n37 0
+Bb22_eta b22_eta 0 V = pwl(min(max(i(vsob22),0.01),3),0.01,0.62,0.1,0.85,1,0.92,3,0.9)*pwl(min(max(v(n7),9),15),9,1,12,0,15,0)+pwl(min(max(i(vsob22),0.01),3),0.01,0.62,0.1,0.85,1,0.92,3,0.9)*pwl(min(max(v(n7),9),15),9,0,12,1,15,0)+pwl(min(max(i(vsob22),0.01),3),0.01,0.62,0.1,0.85,1,0.92,3,0.9)*pwl(min(max(v(n7),9),15),9,0,12,0,15,1)
+Bb22_in n7 0 I = max(i(vsob22),0)*v(n37)/(v(b22_eta)*max(v(n7),0.1))
+Cb22_in n7 0 0.00001
+Cb22_out n37 0 0.000047
+* Oring "Module diode #2"
+BDb23 n20 b23_mid I = 0.14468807130019043*(exp(min(v(n20,b23_mid)/0.025864186,13.446101998048238))-1+exp(min(v(n20,b23_mid)/0.025864186,13.446101998048238))*max(v(n20,b23_mid)/0.025864186-13.446101998048238,0))/(1+exp(-max(min(v(n20,b23_mid)/0.003,40),-40)))
+Rb23_on b23_mid n12 0.005
+* Load "Field I/O 12 V"
+Bb24 n1 0 I = 0*min(1/max(v(n1),0.1),v(n1)/0.010000000000000002)+0.4*min(1,max(v(n1),0)/0.1)
+* Converter "LDO 3V3"
+Bb25_v b25_oint 0 V = 3.3*min(1,max(v(n2),0)/0.5)
+Bb25_ro b25_oint b25_os I = (v(b25_oint)-v(b25_os))/(0.05+10000*(1-min(1,max(v(n2),0)/0.5))*(1-min(1,max(v(n2),0)/0.5)))
+vsob25 b25_os n16 0
+Bb25_eta b25_eta 0 V = max(0.01,min(1,min(1,3.3/v(n2))))
+Bb25_in n2 0 I = max(i(vsob25),0)*v(n16)/(v(b25_eta)*max(v(n2),0.1))
+Cb25_out n16 0 0.000001
+* Source "Bus A 24 V"
+Vb26 b26_int 0 DC 24
+Rb26_s b26_int n32 0.05
+* Cable "Fuse B"
+Rb27 n6 n45 0.02
+* Load "Actuators 24 V"
+Bb28 n24 0 I = 20*min(1/max(v(n24),0.1),v(n24)/0.010000000000000002)
+* Cable "24 V backbone"
+Rb29 n47 n0 0.02
+* Load "Radio PA"
+Bb30 n8 0 I = 5*min(1/max(v(n8),0.1),v(n8)/0.010000000000000002)
+* Oring "Ideal diode A"
+BDb31 n33 b31_mid I = 0.14468807130019043*(exp(min(v(n33,b31_mid)/0.025864186,13.446101998048238))-1+exp(min(v(n33,b31_mid)/0.025864186,13.446101998048238))*max(v(n33,b31_mid)/0.025864186-13.446101998048238,0))/(1+exp(-max(min(v(n33,b31_mid)/0.003,40),-40)))
+Rb31_on b31_mid n47 0.005
+* Oring "Ideal diode B"
+BDb32 n45 b32_mid I = 0.14468807130019043*(exp(min(v(n45,b32_mid)/0.025864186,13.446101998048238))-1+exp(min(v(n45,b32_mid)/0.025864186,13.446101998048238))*max(v(n45,b32_mid)/0.025864186-13.446101998048238,0))/(1+exp(-max(min(v(n45,b32_mid)/0.003,40),-40)))
+Rb32_on b32_mid n47 0.005
+* Load "Heaters 24 V"
+Bb33 n10 0 I = 30*min(1/max(v(n10),0.1),v(n10)/0.010000000000000002)
+* Cable "Fuse battery"
+Rb34 n13 n11 0.02
+* Oring "5 V diode B"
+BDb35 n37 b35_mid I = 0.14468807130019043*(exp(min(v(n37,b35_mid)/0.025864186,13.446101998048238))-1+exp(min(v(n37,b35_mid)/0.025864186,13.446101998048238))*max(v(n37,b35_mid)/0.025864186-13.446101998048238,0))/(1+exp(-max(min(v(n37,b35_mid)/0.003,40),-40)))
+Rb35_on b35_mid n4 0.005
+* Converter "Buck 5 V A"
+Bb36_v b36_oint 0 V = 5.1*min(1,max(v(n7),0)/0.5)
+Bb36_ro b36_oint b36_os I = (v(b36_oint)-v(b36_os))/(0.01+10000*(1-min(1,max(v(n7),0)/0.5))*(1-min(1,max(v(n7),0)/0.5)))
+vsob36 b36_os n3 0
+Bb36_eta b36_eta 0 V = pwl(min(max(i(vsob36),0.01),3),0.01,0.62,0.1,0.85,1,0.92,3,0.9)*pwl(min(max(v(n7),9),15),9,1,12,0,15,0)+pwl(min(max(i(vsob36),0.01),3),0.01,0.62,0.1,0.85,1,0.92,3,0.9)*pwl(min(max(v(n7),9),15),9,0,12,1,15,0)+pwl(min(max(i(vsob36),0.01),3),0.01,0.62,0.1,0.85,1,0.92,3,0.9)*pwl(min(max(v(n7),9),15),9,0,12,0,15,1)
+Bb36_in n7 0 I = max(i(vsob36),0)*v(n3)/(v(b36_eta)*max(v(n7),0.1))
+Cb36_in n7 0 0.00001
+Cb36_out n3 0 0.000047
+* Load "Storage"
+Bb37 n2 0 I = 2.5*min(1/max(v(n2),0.1),v(n2)/0.010000000000000002)
+* auxiliary: leak to ground on every net
+Rxleak_n0 n0 0 1000000000
+Rxleak_n1 n1 0 1000000000
+Rxleak_n10 n10 0 1000000000
+Rxleak_n11 n11 0 1000000000
+Rxleak_n12 n12 0 1000000000
+Rxleak_n13 n13 0 1000000000
+Rxleak_n14 n14 0 1000000000
+Rxleak_n16 n16 0 1000000000
+Rxleak_n2 n2 0 1000000000
+Rxleak_n20 n20 0 1000000000
+Rxleak_n24 n24 0 1000000000
+Rxleak_n25 n25 0 1000000000
+Rxleak_n3 n3 0 1000000000
+Rxleak_n32 n32 0 1000000000
+Rxleak_n33 n33 0 1000000000
+Rxleak_n37 n37 0 1000000000
+Rxleak_n4 n4 0 1000000000
+Rxleak_n45 n45 0 1000000000
+Rxleak_n47 n47 0 1000000000
+Rxleak_n5 n5 0 1000000000
+Rxleak_n6 n6 0 1000000000
+Rxleak_n7 n7 0 1000000000
+Rxleak_n8 n8 0 1000000000
+.nodeset v(n0)=24
+.nodeset v(n1)=12
+.nodeset v(n10)=24
+.nodeset v(n11)=12
+.nodeset v(n12)=12
+.nodeset v(n13)=12
+.nodeset v(n14)=12
+.nodeset v(n16)=3.3
+.nodeset v(n2)=5.1
+.nodeset v(n20)=12
+.nodeset v(n24)=24
+.nodeset v(n25)=3.3
+.nodeset v(n3)=5.1
+.nodeset v(n32)=24
+.nodeset v(n33)=24
+.nodeset v(n37)=5.1
+.nodeset v(n4)=5.1
+.nodeset v(n45)=24
+.nodeset v(n47)=24
+.nodeset v(n5)=5.1
+.nodeset v(n6)=24
+.nodeset v(n7)=12
+.nodeset v(n8)=12
+.control
+set numdgt=15
+op
+print all
+.endc
+.end

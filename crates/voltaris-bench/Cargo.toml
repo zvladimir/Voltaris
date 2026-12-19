@@ -1,0 +1,30 @@
+[package]
+name = "voltaris-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+# Synthetic projects and benchmarks of the core. `cargo bench -p voltaris-bench`.
+
+[dependencies]
+voltaris-model.workspace = true
+voltaris-circuit.workspace = true
+voltaris-solver.workspace = true
+voltaris-engine.workspace = true
+voltaris-analysis.workspace = true
+voltaris-project.workspace = true
+voltaris-core.workspace = true
+voltaris-jobs.workspace = true
+serde_json.workspace = true
+
+[[bench]]
+name = "core"
+harness = false
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+criterion = "0.8.2"

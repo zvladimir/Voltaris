@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a problem in Voltaris
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail to reproduce it.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: Steps to reproduce...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Voltaris version
+      placeholder: "0.1.0 / commit hash / release asset name"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine (if relevant)
+      placeholder: "built-in solver / ngspice / both"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Attach relevant logs (`voltaris-ui.log`) and screenshots/GIF if useful.
+  - type: textarea
+    id: project
+    attributes:
+      label: Minimal project file
+      description: If possible, attach a minimal `.voltaris` project that reproduces the issue (remove private data first).

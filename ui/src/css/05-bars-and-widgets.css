@@ -1,0 +1,358 @@
+/* ------------------------------------------------------------ status bar */
+.kpis {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.kpis b {
+  font-size: 14px;
+}
+
+.kpis small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  align-self: center;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+button.problems {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button.problems .icon:first-of-type {
+  color: var(--muted);
+}
+
+button.problems.has-errors .icon:first-of-type {
+  color: var(--danger);
+}
+
+button.problems.has-warnings .icon:last-of-type {
+  color: var(--warn);
+}
+
+/* ------------------------------------------------------------ quick add */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding-top: 12vh;
+  background: color-mix(in srgb, #000 35%, transparent);
+}
+
+.quick-add {
+  align-self: flex-start;
+  width: min(520px, 92vw);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  overflow: hidden;
+}
+
+.quick-add input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--panel);
+  font-size: 15px;
+}
+
+.quick-add ul {
+  max-height: 50vh;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.quick-add li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.quick-add li.active {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.quick-add li small {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.quick-add li.none {
+  color: var(--muted);
+  cursor: default;
+}
+
+.swatch {
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--kind);
+}
+
+.problems-panel {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  overflow: auto;
+}
+
+.marquee {
+  position: absolute;
+  z-index: 5;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------- chart widget */
+.chart-node {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--block-bg);
+  box-shadow: var(--shadow-raised);
+  color: var(--fg);
+  overflow: hidden;
+}
+
+.chart-node.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow-raised);
+}
+
+.chart-title {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: grab;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px;
+  cursor: default;
+}
+
+.chart-body .hint {
+  margin: 6px;
+}
+
+.chart.fill {
+  height: 100%;
+}
+
+.series-group {
+  margin-bottom: 8px;
+}
+
+.series-group > b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 0 1px 8px;
+}
+
+.table-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  cursor: default;
+}
+
+.table-body.stale {
+  opacity: 0.75;
+}
+
+.table-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table-body th {
+  position: sticky;
+  top: 0;
+  padding: 3px 8px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-body td {
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table-body th:first-child,
+.table-body td:first-child {
+  text-align: left;
+}
+
+.table-body tr.is-error td:first-child {
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+.table-body tr.is-warning td:first-child {
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+
+.table-body tr.total td {
+  font-weight: 600;
+  background: var(--panel-2);
+}
+
+/* ------------------------------------------------------------ text field */
+.text-node {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.text-node:hover {
+  border-color: var(--border);
+}
+
+.text-node.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.text-edit {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 2px 4px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--canvas);
+  font: 13px/1.4 ui-monospace, monospace;
+  resize: none;
+}
+
+.md-h1 {
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.md-h2 {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.md-h3 {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.md-li {
+  padding-left: 1.1em;
+  text-indent: -0.9em;
+}
+
+.md-li::before {
+  content: "• ";
+}
+
+.md-gap {
+  height: 0.6em;
+}
+
+.md-ref {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.md-ref.bad {
+  background: color-mix(in srgb, var(--danger) 18%, transparent);
+  color: var(--danger);
+}
+
+.text-node code {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  font: 0.9em ui-monospace, monospace;
+}
+
+.format-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.format-bar button {
+  min-width: 28px;
+  padding: 0 6px;
+}
+
+.format-bar select {
+  max-width: 150px;
+}
+
+.text-source {
+  width: 100%;
+  box-sizing: border-box;
+  font: 12px/1.4 ui-monospace, monospace;
+  resize: vertical;
+}

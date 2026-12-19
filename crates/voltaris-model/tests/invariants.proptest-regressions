@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 46718ad1e48c883fb865fe6597550dab42e4dbdb3c655fb21de39c5554803c98 # shrinks to actions = [Chart { slot: 145, pos: None, remove: false }, Batch([Chart { slot: 46, pos: Some((0, 0)), remove: false }])]
+cc 0132b03c8dec3ad630682f10f3809f5926232381677621d5bdd2e4a53c479593 # shrinks to actions = [Add { kind: 0, x: 0, y: 0, group: None }, Group([0]), Add { kind: 0, x: 0, y: 0, group: None }, Add { kind: 0, x: 0, y: 0, group: None }, Move { block: 0, dx: 0, dy: 0 }, Batch([Ungroup(0), Add { kind: 0, x: 0, y: 0, group: Some(0) }])]
+cc dc15ace7e374988dcd9e160a5529dcc131cd2bc4fbf6c84e454c98004aad93f1 # shrinks to actions = [Add { kind: 5, x: 0, y: 0, group: None }, Add { kind: 89, x: 0, y: 0, group: None }, Rename(0, 0)]

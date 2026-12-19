@@ -1,0 +1,947 @@
+<!doctype html>
+<!-- A live mock: drag the tabs under the work area to move them or to split the window (branch ui/redesign). Made-up data.
+     The theme follows the system; to force one, put data-theme="light" or data-theme="dark" on <html>. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voltaris design: Short top row, live layout</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --canvas: #ffffff;
+    --dots: #cfd4dc;
+    --fg: #1b1f24;
+    --muted: #566070;
+    --panel: #eceef2;
+    --panel-2: #e2e5ea;
+    --border: #c5cad3;
+    --accent: #2563eb;
+    --accent-soft: #dbe6fd;
+    --wire: #0f7b3f;
+    --danger: #c62828;
+    --donate: #d33431;
+    --warn: #a86400;
+    --ok: #0f7b3f;
+    --kind-source: #d97706;
+    --kind-converter: #2563eb;
+    --kind-load: #7c3aed;
+    --hover: rgb(0 0 0 / 7%);
+    --shadow: 0 1px 2px rgb(0 0 0 / 14%), 0 4px 14px rgb(0 0 0 / 8%);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #14161a;
+      --canvas: #101216;
+      --dots: #2b3038;
+      --fg: #e6e8eb;
+      --muted: #9aa4b2;
+      --panel: #1d2026;
+      --panel-2: #262a32;
+      --border: #3a3f47;
+      --accent: #6ea0ff;
+      --accent-soft: #1f2c47;
+      --wire: #4ade80;
+      --danger: #ff7b72;
+      --donate: #ea5f5b;
+      --warn: #e3b341;
+      --ok: #4ade80;
+      --kind-source: #f59e0b;
+      --kind-converter: #60a5fa;
+      --kind-load: #a78bfa;
+      --hover: rgb(255 255 255 / 8%);
+      --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 14px rgb(0 0 0 / 30%);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #14161a;
+    --canvas: #101216;
+    --dots: #2b3038;
+    --fg: #e6e8eb;
+    --muted: #9aa4b2;
+    --panel: #1d2026;
+    --panel-2: #262a32;
+    --border: #3a3f47;
+    --accent: #6ea0ff;
+    --accent-soft: #1f2c47;
+    --wire: #4ade80;
+    --danger: #ff7b72;
+    --donate: #ea5f5b;
+    --warn: #e3b341;
+    --ok: #4ade80;
+    --kind-source: #f59e0b;
+    --kind-converter: #60a5fa;
+    --kind-load: #a78bfa;
+    --hover: rgb(255 255 255 / 8%);
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 14px rgb(0 0 0 / 30%);
+    color-scheme: dark;
+  }
+
+
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-columns: var(--left-w, 272px) minmax(0, 1fr) var(--side-w, 336px);
+         grid-template-rows: auto minmax(0, 1fr); background: var(--bg); color: var(--fg);
+         font: 13px/1.4 system-ui, "Noto Sans", "Segoe UI", sans-serif; overflow: hidden; }
+  .top { grid-column: 1 / -1; }
+  svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  button { font: inherit; color: inherit; cursor: default; }
+  .spacer { flex: 1; }
+  .stage { position: absolute; width: 1000px; height: 520px; }
+  .rad { position: absolute; opacity: 0; pointer-events: none; }
+  /* ---- The work field ---- */
+  .field {
+    position: relative; overflow: hidden;
+    background-color: var(--canvas);
+    background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wires path { fill: none; stroke: var(--wire); stroke-width: 2; }
+  .wires circle { fill: var(--wire); }
+
+  .block {
+    position: absolute; width: 160px; height: 76px;
+    padding: 9px 12px 0 14px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+  .block::before {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px;
+    border-radius: 0 3px 3px 0; background: var(--kind);
+  }
+  .block b { display: block; font-size: 13px; }
+  .block small { display: block; color: var(--muted); font-size: 12px; }
+  .block .val { margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .block .val i { font-style: normal; color: var(--muted); }
+  .block.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .block.src { --kind: var(--kind-source); }
+  .block.conv { --kind: var(--kind-converter); }
+  .block.load { --kind: var(--kind-load); }
+  .port {
+    position: absolute; top: 31px; width: 12px; height: 12px;
+    border: 2px solid var(--wire); border-radius: 50%; background: var(--canvas);
+  }
+  .port.in { left: -7px; }
+  .port.out { right: -7px; }
+  .badge {
+    position: absolute; right: 8px; top: 8px;
+    padding: 0 6px; border-radius: 9px; font-size: 11px;
+    background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn);
+  }
+
+  .zoom {
+    position: absolute; left: 14px; bottom: 14px;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    background: var(--panel); box-shadow: var(--shadow);
+  }
+  .zoom span { width: 34px; height: 32px; display: grid; place-items: center; font-size: 17px; color: var(--muted); }
+  .zoom span + span { border-top: 1px solid var(--border); }
+
+  .totals {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; gap: 22px; padding: 8px 18px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--panel); box-shadow: var(--shadow);
+    font-variant-numeric: tabular-nums;
+  }
+  .totals { white-space: nowrap; }
+  .totals span { color: var(--muted); }
+  .totals b { margin-left: 4px; color: var(--fg); }
+
+  /* ---- The right panel: always there, cannot be hidden ---- */
+  .side {
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--panel); border-left: 1px solid var(--border);
+  }
+  .side-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border); }
+  .side-head small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+  .side-head h2 { display: flex; align-items: center; gap: 8px; margin: 3px 0 0; font-size: 16px; }
+  .chip {
+    padding: 1px 8px; border-radius: 9px; font-size: 11px; font-weight: 600;
+    background: color-mix(in srgb, var(--kind-converter) 20%, transparent); color: var(--kind-converter);
+  }
+
+  .side-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px 16px; }
+  .sec { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .sec:last-child { border-bottom: none; }
+  .sec h3 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+  .row { display: grid; grid-template-columns: 1fr 128px; align-items: center; gap: 10px; min-height: 30px; }
+  .row label { color: var(--fg); }
+  .field-box {
+    height: 28px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 9px; border: 1px solid var(--border); border-radius: 5px;
+    background: var(--canvas); font-variant-numeric: tabular-nums;
+  }
+  .field-box i { font-style: normal; color: var(--muted); }
+  .field-box.focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--canvas); }
+  .stat span { display: block; color: var(--muted); font-size: 11px; }
+  .stat b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .stat b i { font-style: normal; font-size: 12px; font-weight: 400; color: var(--muted); }
+
+  .meter { height: 6px; margin-top: 8px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+  .meter div { height: 100%; width: 92%; background: var(--ok); }
+  .note { margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+  .finding {
+    display: flex; gap: 9px; padding: 9px 10px; border-radius: 7px;
+    background: color-mix(in srgb, var(--warn) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  }
+  .finding svg { width: 18px; height: 18px; color: var(--warn); margin-top: 1px; }
+  .finding b { display: block; }
+  .finding span { color: var(--muted); font-size: 12px; }
+
+  .side-foot {
+    display: flex; align-items: center; gap: 10px; padding: 9px 16px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
+  }
+  .side-foot .ok { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+
+  /* ports as arrows: an input points into the block, an output points away from it */
+  .port { width: 10px; height: 12px; top: 32px; border: none; border-radius: 0; background: var(--wire); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .port.in { left: -11px; } .port.out { right: -11px; }
+  /* ---- Left panel: the hierarchy of the project (idea from the IDE study) ---- */
+  .left { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-right: 1px solid var(--border); }
+  .ltabs { display: flex; align-items: stretch; height: 38px; padding: 0 6px 0 8px; border-bottom: 1px solid var(--border); }
+  .ltabs label { display: grid; place-items: center; padding: 0 11px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .ltabs label:hover { color: var(--fg); }
+  .ltabs .fold { margin-left: auto; align-self: center; width: 26px; height: 26px; display: grid; place-items: center; border: none; border-radius: 5px; background: none; color: var(--muted); }
+  .ltabs .fold:hover { background: var(--hover); } .ltabs .fold svg.i { width: 16px; height: 16px; }
+  .lpane { display: none; flex: 1; min-height: 0; flex-direction: column; }
+  .filter { margin: 10px 12px 6px; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border);
+            border-radius: 6px; background: var(--canvas); color: var(--muted); }
+  .filter svg.i { width: 15px; height: 15px; } .filter kbd { margin-left: auto; font: 11px ui-monospace, monospace; }
+  .tree { flex: 1; min-height: 0; overflow: auto; padding: 2px 0 8px; }
+  .tr { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 calc(8px + var(--d, 0) * 16px); white-space: nowrap; }
+  .tr:hover { background: var(--hover); }
+  .tr.cur { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+  .tr.off { opacity: .5; }
+  .tr .tw { width: 12px; height: 12px; color: var(--muted); display: grid; place-items: center; } .tr .tw svg.i { width: 12px; height: 12px; }
+  .tr .dot { width: 9px; height: 9px; border-radius: 2px; background: var(--k, var(--muted)); flex: none; }
+  .tr .gi { width: 14px; height: 14px; color: var(--muted); } .tr .wi { width: 14px; height: 14px; color: var(--warn); }
+  .tr .v { margin-left: auto; padding-left: 10px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tr.head { margin-top: 8px; height: 24px; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .tr.root { font-weight: 600; height: 30px; }
+  .nd > summary { list-style: none; cursor: default; } .nd > summary::-webkit-details-marker { display: none; }
+  .nd:not([open]) > summary .tw svg { transform: rotate(-90deg); }
+  .kids { background-image: linear-gradient(var(--border), var(--border)); background-size: 1px 100%; background-repeat: no-repeat; }
+  .tr .radio { width: 11px; height: 11px; border: 1.5px solid var(--muted); border-radius: 50%; } .tr .radio.on { border-color: var(--accent); background: radial-gradient(var(--accent) 40%, transparent 45%); }
+  .lfoot { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  .crumb { position: absolute; left: 14px; top: 12px; z-index: 3; display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px;
+           border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--muted); font-size: 12px; box-shadow: var(--shadow); }
+  .crumb b { color: var(--fg); font-weight: 600; }
+  .li { position: relative; margin: 2px 10px; padding: 7px 10px 7px 16px; border-radius: 6px; }
+  .li::before { content: ""; position: absolute; left: 6px; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--k); }
+  .li:hover { background: var(--hover); }
+  .cat { padding: 10px 14px 4px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 4px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--canvas); font-size: 12px; }
+  .cell:hover { border-color: var(--accent); background: var(--accent-soft); } .cell.off { opacity: .4; } .cell svg.i { width: 22px; height: 22px; color: var(--accent); }
+  .item { display: flex; align-items: center; gap: 12px; margin: 0 12px 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--canvas); }
+  .item:hover { border-color: var(--accent); } .item svg.i { color: var(--accent); width: 22px; height: 22px; }
+  .item b { display: block; } .item span { color: var(--muted); font-size: 12px; } .item i { margin-left: auto; color: var(--muted); font-style: normal; }
+
+
+  :root { --left-w: 272px; --side-w: 348px; }
+  .top { display: flex; align-items: center; gap: 8px; height: 62px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .main { display: flex; align-items: center; gap: 6px; }
+  .edit { display: flex; align-items: center; gap: 1px; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--border); }
+  .right { display: flex; align-items: center; gap: 1px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: 6px; width: 150px; }
+  .logo { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: #fff; } .logo svg { width: 21px; height: 21px; stroke-width: 1.8; }
+  .brand-name { display: flex; flex-direction: column; line-height: 1.15; } .brand-name b { font-size: 19px; } .brand-name span { color: var(--muted); font-size: 12.5px; }
+  .vsep { align-self: stretch; margin: 11px 3px; width: 1px; background: var(--border); }
+  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 52px; height: 50px; padding: 0 5px;
+         border: 1px solid transparent; border-radius: 7px; background: none; font-size: 12px; white-space: nowrap; }
+  .btn:hover { background: var(--hover); border-color: var(--border); } .btn svg.i { width: 22px; height: 22px; } .btn.off { opacity: .4; }
+  .btn.donate, .btn.donate svg { color: var(--donate); }
+  .btn.calc { min-width: 108px; font-size: 14px; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.calc:hover { background: var(--accent); filter: brightness(1.12); }
+  .btn.calc svg.i { stroke-width: 1.9; }
+  :root[data-theme="dark"] .btn.calc { color: #0b1020; } @media (prefers-color-scheme: dark) { :root:not([data-theme]) .btn.calc { color: #0b1020; } }
+  .calc-opts { display: flex; flex-direction: column; gap: 4px; margin-left: 2px; font-size: 12px; }
+  .calc-opts label { display: flex; align-items: center; gap: 6px; color: var(--muted); } .calc-opts input { margin: 0; accent-color: var(--accent); }
+  .calc-opts .field-box { height: 24px; width: 104px; font-size: 12px; }
+  /* a window too narrow for one row: the same buttons go to a second row, the three on the right stay up */
+  @media (max-width: 1400px) {
+    .top { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "main right" "edit edit"; height: auto; row-gap: 0; }
+    .main, .right { height: 62px; } .main { grid-area: main; } .right { grid-area: right; }
+    .edit { grid-area: edit; margin: 0 -14px; padding: 4px 14px 4px 14px; border-left: none; border-top: 1px solid var(--border); height: 58px;
+            background: color-mix(in srgb, var(--panel-2) 55%, var(--panel)); }
+    .spacer { display: none; }
+  }
+  body { grid-template-rows: auto minmax(0, 1fr) 28px; }
+  .status { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 14px; background: var(--panel-2);
+            border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .status .st-l { display: flex; gap: 16px; } .status .st-l .pr { color: var(--fg); }
+  .status .st-c { display: flex; gap: 22px; } .status .st-c b { color: var(--fg); margin-left: 5px; }
+  .status .st-r { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+  .status .ok { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  /* tabs: left = Project / Library, right = Block / Panels */
+  .ltabs label { cursor: default; }
+  #l1:checked ~ .left label[for=l1], #l2:checked ~ .left label[for=l2] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+  #l1:checked ~ .left .lp1, #l2:checked ~ .left .lp2 { display: flex; }
+  .work { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .views { position: relative; flex: 1; min-height: 0; }
+  .view { position: absolute; inset: 0; display: none; overflow: auto; background: var(--canvas); }
+  .view .field { position: absolute; inset: 0; }
+  .wtabs { display: flex; align-items: stretch; height: 36px; padding: 0 8px; gap: 2px; background: var(--panel); border-top: 1px solid var(--border); }
+  .wtabs label { display: flex; align-items: center; gap: 7px; padding: 0 16px; margin-top: -1px; color: var(--muted); border-top: 2px solid transparent; }
+  .wtabs label:hover { color: var(--fg); } .wtabs svg.i { width: 16px; height: 16px; }
+  #w1:checked ~ .work .pg1 { display: block; }
+  #w1:checked ~ .work label[for=w1] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  #w2:checked ~ .work .pg2 { display: block; }
+  #w2:checked ~ .work label[for=w2] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  #w3:checked ~ .work .pg3 { display: block; }
+  #w3:checked ~ .work label[for=w3] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  #w4:checked ~ .work .pg4 { display: block; }
+  #w4:checked ~ .work label[for=w4] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  #w5:checked ~ .work .pg5 { display: block; }
+  #w5:checked ~ .work label[for=w5] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  #w6:checked ~ .work .pg6 { display: block; }
+  #w6:checked ~ .work label[for=w6] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  #w7:checked ~ .work .pg7 { display: block; }
+  #w7:checked ~ .work label[for=w7] { color: var(--fg); border-top-color: var(--accent); background: var(--canvas); font-weight: 600; }
+  /* views under the tabs */
+  .vh { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+  .vh b { font-size: 14px; } .sp { flex: 1; }
+  .vf { display: flex; align-items: center; gap: 8px; color: var(--muted); } .vf span { min-width: 70px; height: 26px; display: flex; align-items: center; padding: 0 9px; border: 1px solid var(--border); border-radius: 5px; background: var(--canvas); color: var(--fg); }
+  .vb { height: 28px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); } .vb.go { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  :root[data-theme="dark"] .vb.go { color: #0b1020; } @media (prefers-color-scheme: dark) { :root:not([data-theme]) .vb.go { color: #0b1020; } }
+  .v2 { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100% - 49px); }
+  .vlist { border-right: 1px solid var(--border); padding: 10px 0; background: var(--panel); }
+  .vi { padding: 10px 18px; } .vi b { display: block; } .vi span { color: var(--muted); font-size: 12px; } .vi.on { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+  .vmain { padding: 16px 20px; } .vmain h4 { margin: 0 0 10px; font-size: 15px; } .vmain.pad { padding: 18px 22px; }
+  .vfs { display: flex; gap: 22px; margin-bottom: 14px; }
+  .chart { display: block; width: 100%; max-width: 980px; height: auto; } .legend { display: flex; gap: 20px; margin: 6px 0 0 46px; color: var(--muted); font-size: 12px; }
+  .legend i { display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: middle; border-radius: 2px; }
+  .vtiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 980px; margin-top: 18px; }
+  .vnote { margin-top: 10px; color: var(--muted); font-size: 12px; }
+  table.vt { border-collapse: collapse; min-width: 520px; font-variant-numeric: tabular-nums; } .vt th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--border); }
+  .vt td { padding: 7px 18px 7px 0; border-bottom: 1px solid var(--border); } .vt .nom { font-weight: 600; } .vt tr.hl td { background: var(--accent-soft); } .vt tr.sep td { border: none; padding: 6px; }
+  .v3 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: start; }
+  pre.code { margin: 0; font: 12.5px/1.65 ui-monospace, "DejaVu Sans Mono", monospace; color: var(--fg); } .code .ln { display: inline-block; width: 34px; color: var(--muted); user-select: none; }
+  .stabs { display: flex; padding: 0 10px; border-bottom: 1px solid var(--border); height: 38px; }
+  .stabs label { display: grid; place-items: center; padding: 0 12px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  #r1:checked ~ .side label[for=r1], #r2:checked ~ .side label[for=r2] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+  .rt { display: none; flex: 1; min-height: 0; flex-direction: column; }
+  #r1:checked ~ .side .rt1, #r2:checked ~ .side .rt2 { display: flex; }
+  .side { display: flex; flex-direction: column; }
+
+  .work { position: relative; }
+  .panes { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 5px minmax(0, 1fr); }
+  .col { display: grid; grid-template-rows: minmax(0, 1fr) 5px minmax(0, 1fr); min-width: 0; min-height: 0; }
+  .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+  .pbody { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--canvas); }
+  .pbody .field { position: absolute; inset: 0; }
+  .split { position: relative; background: var(--border); }
+  .split.v { cursor: col-resize; } .split.h { cursor: row-resize; }
+  .split::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--muted); border-radius: 2px; opacity: .55; }
+  .split.v::after { width: 2px; height: 34px; } .split.h::after { width: 34px; height: 2px; }
+  .wtabs .tb { display: flex; align-items: center; gap: 7px; padding: 0 14px; margin-top: -1px; color: var(--muted); border-top: 2px solid transparent; cursor: grab; }
+  .wtabs .tb:hover { color: var(--fg); }
+  .wtabs .tb.on { color: var(--fg); border-top-color: var(--muted); background: var(--canvas); font-weight: 600; }
+  .pane.focus .tb.on { border-top-color: var(--accent); }
+  .wtabs .tb.src { opacity: .35; }
+  .wtabs .more { margin-left: auto; align-self: center; width: 28px; height: 26px; display: grid; place-items: center; border-radius: 5px; color: var(--muted); }
+  .wtabs .more:hover { background: var(--hover); }
+  /* dragging a tab: where it will land */
+  .dz { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .dz-prev { position: absolute; top: 6px; bottom: 6px; right: 6px; width: calc(50% - 6px); border: 2px solid var(--accent); border-radius: 6px;
+             background: color-mix(in srgb, var(--accent) 22%, transparent); display: grid; place-items: center; }
+  .dz-prev span { padding: 4px 12px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; }
+  :root[data-theme="dark"] .dz-prev span { color: #0b1020; } @media (prefers-color-scheme: dark) { :root:not([data-theme]) .dz-prev span { color: #0b1020; } }
+  .compass { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 5px;
+             padding: 8px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .cz { position: relative; display: block; border: 1px solid var(--muted); border-radius: 4px; opacity: .85; } .cz:empty { }
+  .cz::before { content: ""; position: absolute; background: var(--muted); border-radius: 2px; }
+  .cz.t::before { left: 3px; right: 3px; top: 3px; height: 11px; } .cz.b::before { left: 3px; right: 3px; bottom: 3px; height: 11px; }
+  .cz.l::before { top: 3px; bottom: 3px; left: 3px; width: 13px; } .cz.r::before { top: 3px; bottom: 3px; right: 3px; width: 13px; } .cz.c::before { inset: 3px; }
+  .cz:not(.t):not(.b):not(.l):not(.r):not(.c) { visibility: hidden; }
+  .cz.on { border-color: var(--accent); background: var(--accent-soft); opacity: 1; } .cz.on::before { background: var(--accent); }
+  .ghost { position: absolute; left: 31%; top: 56%; z-index: 9; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border: 1px solid var(--accent);
+           border-radius: 6px; background: var(--panel); box-shadow: 0 8px 24px rgb(0 0 0 / 35%); font-weight: 600; transform: rotate(-3deg); }
+  .ghost svg.i { width: 16px; height: 16px; color: var(--accent); }
+
+  .work { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  #dock { flex: 1; min-height: 0; display: flex; }
+  .node { display: flex; flex: 1; min-width: 0; min-height: 0; } .node.n-row { flex-direction: row; } .node.n-col { flex-direction: column; }
+  .pane { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+  .bar { flex: none; background: var(--border); position: relative; }
+  .bar.v { width: 5px; cursor: col-resize; } .bar.h { height: 5px; cursor: row-resize; }
+  .bar::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--muted); border-radius: 2px; opacity: .5; }
+  .bar.v::after { width: 2px; height: 34px; } .bar.h::after { width: 34px; height: 2px; }
+  .bar:hover, .bar:active { background: var(--accent); }
+  body.resizing-row { cursor: col-resize; user-select: none; } body.resizing-col { cursor: row-resize; user-select: none; }
+  body.dragging { cursor: grabbing; user-select: none; } body.dragging .tb { cursor: grabbing; }
+  .vw { min-height: 100%; } .vw.schem { position: absolute; inset: 0; min-height: 0; } .vw.schem .field { position: absolute; inset: 0; }
+  #store { display: none; }
+  .ghost { position: fixed; left: 0; top: 0; display: none; pointer-events: none; }
+  #dropui { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; } #dropui.on { display: block; }
+  #dropui .dz-prev { position: fixed; top: 0; left: 0; right: auto; bottom: auto; width: 0; height: 0; }
+  #dropui .compass { position: fixed; } #dropui .cz { pointer-events: auto; }
+  #dropui .ins { position: fixed; display: none; background: var(--accent); border-radius: 2px; }
+  .menu { position: fixed; z-index: 60; min-width: 190px; padding: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+  .mi { padding: 7px 12px; border-radius: 5px; } .mi:hover { background: var(--hover); } .mi.off { opacity: .4; }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="new" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3M8 7.5v4M6 9.5h4"/></symbol>
+    <symbol id="open" viewBox="0 0 16 16"><path d="M1.5 3.5h4l1.5 1.5h7v8h-12.5z"/></symbol>
+    <symbol id="save" viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z"/><path d="M5 2.5v3.5h5V2.5M5 13.5v-4h6v4"/></symbol>
+    <symbol id="saveas" viewBox="0 0 16 16"><path d="M2.5 2.5h7M2.5 2.5v11h11V9"/><path d="M5 13.5v-4h4"/><path d="M12 1.5v5M9.5 4h5"/></symbol>
+    <symbol id="undo" viewBox="0 0 16 16"><path d="M5 4 2 7l3 3"/><path d="M2 7h7a4 4 0 0 1 0 8H5"/></symbol>
+    <symbol id="redo" viewBox="0 0 16 16"><path d="m11 4 3 3-3 3"/><path d="M14 7H7a4 4 0 0 0 0 8h4"/></symbol>
+    <symbol id="play" viewBox="0 0 16 16"><path d="M4.5 2.5v11l9-5.5z"/></symbol>
+    <symbol id="library" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></symbol>
+    <symbol id="chart" viewBox="0 0 16 16"><path d="M2 2v12h12"/><path d="M4.5 10.5l3-3.5 2.5 2L13 4.5"/></symbol>
+    <symbol id="export" viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3"/><path d="M3 9v5h10V9"/></symbol>
+    <symbol id="bug" viewBox="0 0 16 16"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M6.5 5a1.5 1.5 0 0 1 3 0M2 7.5h3M11 7.5h3M2.5 12 5 10.5M13.5 12 11 10.5M2.5 3.5 5 5.5M13.5 3.5 11 5.5M5 9h6"/></symbol>
+    <symbol id="gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></symbol>
+    <symbol id="heart" viewBox="0 0 16 16"><path d="M8 13.5S2 9.8 2 5.9A3.1 3.1 0 0 1 8 4.6a3.1 3.1 0 0 1 6 1.3c0 3.9-6 7.6-6 7.6z"/></symbol>
+    <symbol id="warn" viewBox="0 0 16 16"><path d="M8 2 1.5 13.5h13z"/><path d="M8 6.5v3.5M8 11.8v.4"/></symbol>
+    <symbol id="cut" viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2"/><circle cx="11.5" cy="12" r="2"/><path d="M5.5 10.2 11 2M10.5 10.2 5 2"/></symbol>
+    <symbol id="copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5v-3a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
+    <symbol id="paste" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11" rx="1.2"/><path d="M6 3V2h4v1M6 7h4M6 10h4"/></symbol>
+    <symbol id="trash" viewBox="0 0 16 16"><path d="M2.5 4.5h11M6 4.5V2.5h4v2M4 4.5l.7 9h6.6l.7-9"/><path d="M6.5 7v4M9.5 7v4"/></symbol>
+    <symbol id="align" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1.2"/><path d="M2 6h12M2 10h12M6 2v12M10 2v12"/></symbol>
+    <symbol id="group" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" stroke-dasharray="2 2"/><rect x="4" y="5" width="3.5" height="3.5" rx="0.6"/><rect x="9" y="8" width="3.5" height="3.5" rx="0.6"/></symbol>
+    <symbol id="clone" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="8.5" height="8.5" rx="1.2" stroke-dasharray="2 2"/><rect x="6" y="6" width="8.5" height="8.5" rx="1.2" stroke-dasharray="2 2"/></symbol>
+    <symbol id="ungroup" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 4.2h3.3v3.3M4.2 9v3.3h3.3"/></symbol>
+    <symbol id="table" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.2"/><path d="M2 6.5h12M2 9.8h12M6.5 3v10"/></symbol>
+    <symbol id="text" viewBox="0 0 16 16"><path d="M3 4V3h10v1M8 3v10M6 13h4"/></symbol>
+    <symbol id="search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></symbol>
+    <symbol id="profiles" viewBox="0 0 16 16"><path d="M2 12h3V5h3v5h3V3h3"/></symbol>
+    <symbol id="timeline" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></symbol>
+    <symbol id="transient" viewBox="0 0 16 16"><path d="M1.5 8c1.5-5 3-5 4 0s2.500 5 4 0 2-5 5 0"/></symbol>
+    <symbol id="scenarios" viewBox="0 0 16 16"><path d="M8 2 2 5l6 3 6-3z"/><path d="m2 8 6 3 6-3M2 11l6 3 6-3"/></symbol>
+    <symbol id="sweeps" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5" cy="4" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="7" cy="12" r="1.5"/></symbol>
+    <symbol id="spice" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6.5 1.5v2.500M9.5 1.500v2.500M6.5 12v2.500M9.5 12v2.500M1.5 6.500h2.500M1.5 9.500h2.500M12 6.500h2.500M12 9.500h2.500"/></symbol>
+    <symbol id="bolt" viewBox="0 0 16 16"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/></symbol>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="cursor" viewBox="0 0 16 16"><path d="M3 2l9 4.5-4 1.2L6.5 12z"/></symbol>
+  <symbol id="move" viewBox="0 0 16 16"><path d="M8 1.5v13M1.5 8h13M8 1.5 6.500 3M8 1.5 9.500 3M8 14.5 6.500 13M8 14.5 9.500 13M1.500 8 3 6.500M1.500 8 3 9.500M14.500 8 13 6.500M14.500 8 13 9.500"/></symbol>
+  <symbol id="wire" viewBox="0 0 16 16"><circle cx="3.500" cy="12.500" r="1.500"/><circle cx="12.500" cy="3.500" r="1.500"/><path d="M5 12.500h4v-9h2"/></symbol>
+  <symbol id="block" viewBox="0 0 16 16"><rect x="3.500" y="4" width="9" height="8" rx="1"/><path d="M1 8h2.500M12.500 8H15"/></symbol>
+  <symbol id="terminal" viewBox="0 0 16 16"><rect x="1.500" y="3" width="13" height="10" rx="1.500"/><path d="m4.500 6.500 2 1.500-2 1.500M8.500 10h3"/></symbol>
+  <symbol id="list" viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h10"/></symbol>
+  <symbol id="tree" viewBox="0 0 16 16"><path d="M3 3h5M5 3v9M5 7.500h5M5 12h5"/><circle cx="11" cy="7.500" r="1"/><circle cx="11" cy="12" r="1"/></symbol>
+  <symbol id="dash" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="7" rx="1"/><rect x="9" y="2" width="5" height="4" rx="1"/><rect x="9" y="8" width="5" height="6" rx="1"/><rect x="2" y="11" width="5" height="3" rx="1"/></symbol>
+  <symbol id="dots" viewBox="0 0 16 16"><circle cx="3.500" cy="8" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="12.500" cy="8" r=".9"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="minus" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+  <symbol id="menu" viewBox="0 0 16 16"><path d="M2.500 4.500h11M2.500 8h11M2.500 11.500h11"/></symbol>
+  <symbol id="close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="doc" viewBox="0 0 16 16"><path d="M3.500 1.500h6l3 3v10h-9z"/><path d="M9.500 1.500v3h3"/></symbol>
+  <symbol id="caret" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+  <symbol id="fit" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="panelLeft" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.200"/><path d="M6 3v10"/></symbol>
+  <symbol id="chevron" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol>
+  <symbol id="link" viewBox="0 0 16 16"><path d="M6.500 9.500a3 3 0 0 0 4.200 0l2-2a3 3 0 0 0-4.200-4.200l-1 1M9.500 6.500a3 3 0 0 0-4.200 0l-2 2a3 3 0 0 0 4.200 4.200l1-1"/></symbol>
+</defs></svg>
+
+<input class="rad" type="radio" name="l" id="l1" checked /><input class="rad" type="radio" name="l" id="l2" />
+<input class="rad" type="radio" name="w" id="w1" checked /><input class="rad" type="radio" name="w" id="w2" /><input class="rad" type="radio" name="w" id="w3" /><input class="rad" type="radio" name="w" id="w4" /><input class="rad" type="radio" name="w" id="w5" /><input class="rad" type="radio" name="w" id="w6" /><input class="rad" type="radio" name="w" id="w7" />
+<header class="top">
+  <div class="main">
+    <div class="brand"><div class="logo"><svg class="i"><use href="#bolt"/></svg></div><div class="brand-name"><b>Voltaris</b><span>rover.voltaris ●</span></div></div>
+    <button class="btn " title="New"><svg class="i"><use href="#new"/></svg><span>New</span></button><button class="btn " title="Open"><svg class="i"><use href="#open"/></svg><span>Open</span></button><button class="btn " title="Save"><svg class="i"><use href="#save"/></svg><span>Save</span></button><button class="btn " title="Export"><svg class="i"><use href="#export"/></svg><span>Export</span></button>
+    <div class="vsep"></div><button class="btn off" title="Undo"><svg class="i"><use href="#undo"/></svg><span>Undo</span></button><button class="btn off" title="Redo"><svg class="i"><use href="#redo"/></svg><span>Redo</span></button>
+    <div class="vsep"></div>
+    <button class="btn calc" title="Calculate"><svg class="i"><use href="#play"/></svg><span>Calculate</span></button><div class="calc-opts"><label><input type="checkbox" checked /> Auto</label>
+        <div class="field-box">Nominal <i>▾</i></div></div>
+  </div>
+  <div class="edit">
+    <button class="btn " title="Align"><svg class="i"><use href="#align"/></svg><span>Align</span></button><button class="btn " title="Group"><svg class="i"><use href="#group"/></svg><span>Group</span></button><button class="btn " title="Clone"><svg class="i"><use href="#clone"/></svg><span>Clone</span></button><button class="btn " title="Ungroup"><svg class="i"><use href="#ungroup"/></svg><span>Ungroup</span></button>
+    <div class="vsep"></div><button class="btn " title="Chart"><svg class="i"><use href="#chart"/></svg><span>Chart</span></button><button class="btn " title="Table"><svg class="i"><use href="#table"/></svg><span>Table</span></button><button class="btn " title="Text"><svg class="i"><use href="#text"/></svg><span>Text</span></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="right"><button class="btn " title="Capture bug"><svg class="i"><use href="#bug"/></svg><span>Capture bug</span></button><button class="btn " title="Settings"><svg class="i"><use href="#gear"/></svg><span>Settings</span></button><button class="btn donate" title="Donate"><svg class="i"><use href="#heart"/></svg><span>Donate</span></button></div>
+</header>
+<aside class="left">
+  <div class="ltabs"><label for="l1">Project</label><label for="l2">Library</label><button class="fold" title="Collapse"><svg class="i"><use href="#panelLeft"/></svg></button></div>
+  <div class="lpane lp1"><div class="filter"><svg class="i"><use href="#search"/></svg>Filter blocks…<kbd>Ctrl F</kbd></div><div class="tree"><details class="nd" open><summary class="tr root" style="--d:0"><span class="tw"><svg class="i"><use href="#caret"/></svg></span>rover.voltaris<span class="v">7 blocks</span></summary><div class="kids" style="background-image:none;"><details class="nd" open><summary class="tr " style="--d:1"><span class="tw"><svg class="i"><use href="#caret"/></svg></span><span class="dot" style="--k:var(--kind-source)"></span>Battery<span class="v">24.6 W</span></summary><div class="kids" style="background-position:30px 0;"><details class="nd" open><summary class="tr cur" style="--d:2"><span class="tw"><svg class="i"><use href="#caret"/></svg></span><span class="dot" style="--k:var(--kind-converter)"></span>Buck 5 V<span class="v">92 %</span></summary><div class="kids" style="background-position:46px 0;"><div class="tr " style="--d:3"><span class="tw"></span><span class="dot" style="--k:var(--kind-load)"></span>Sensors<span class="v">0.6 W</span></div><details class="nd" open><summary class="tr " style="--d:3"><span class="tw"><svg class="i"><use href="#caret"/></svg></span><span class="dot" style="--k:var(--kind-converter)"></span>LDO 3.3 V<svg class="i wi"><use href="#warn"/></svg><span class="v">66 %</span></summary><div class="kids" style="background-position:62px 0;"><div class="tr " style="--d:4"><span class="tw"></span><span class="dot" style="--k:var(--kind-load)"></span>MCU<span class="v">2.2 W</span></div></div></details></div></details><details class="nd" open><summary class="tr " style="--d:2"><span class="tw"><svg class="i"><use href="#caret"/></svg></span><span class="dot" style="--k:var(--kind-converter)"></span>Boost 12 V<span class="v">88 %</span></summary><div class="kids" style="background-position:46px 0;"><div class="tr " style="--d:3"><span class="tw"></span><span class="dot" style="--k:var(--kind-load)"></span>Motor<span class="v">17.0 W</span></div></div></details></div></details><details class="nd" open><summary class="tr head" style="--d:1"><span class="tw"><svg class="i"><use href="#caret"/></svg></span>Scenarios</summary><div class="kids" style="background-position:30px 0;"><div class="tr " style="--d:2"><span class="tw"></span><span class="radio on"></span>Nominal<span class="v">active</span></div><div class="tr " style="--d:2"><span class="tw"></span><span class="radio "></span>Min</div><div class="tr " style="--d:2"><span class="tw"></span><span class="radio "></span>Max</div></div></details><details class="nd"><summary class="tr head" style="--d:1"><span class="tw"><svg class="i"><use href="#caret"/></svg></span>Variables</summary><div class="kids" style="background-position:30px 0;"><div class="tr " style="--d:2"><span class="tw"></span>vbat<span class="v">24</span></div></div></details><details class="nd"><summary class="tr head" style="--d:1"><span class="tw"><svg class="i"><use href="#caret"/></svg></span>Widgets</summary><div class="kids" style="background-position:30px 0;"><div class="tr " style="--d:2"><span class="tw"></span>Chart · efficiency</div><div class="tr " style="--d:2"><span class="tw"></span>Table · loads</div></div></details></div></details></div></div>
+  <div class="lpane lp2"><div class="filter"><svg class="i"><use href="#search"/></svg>Search components…<kbd>Ctrl K</kbd></div><div class="tree"><div class="cat">Sources</div><div class="li" style="--k:var(--kind-source)">Custom source (output curve)</div><div class="li" style="--k:var(--kind-source)">Voltage source</div><div class="cat">Converters</div><div class="li" style="--k:var(--kind-converter)">DC-DC boost 12 V (generic)</div><div class="li" style="--k:var(--kind-converter)">DC-DC buck 5 V (generic)</div><div class="li" style="--k:var(--kind-converter)">Isolated DC-DC 24 V to 12 V</div><div class="li" style="--k:var(--kind-converter)">LDO 3.3 V</div><div class="cat">Loads</div><div class="li" style="--k:var(--kind-load)">Constant-current load</div><div class="li" style="--k:var(--kind-load)">Constant-power load</div><div class="li" style="--k:var(--kind-load)">Resistive load</div><div class="cat">Passive</div><div class="li" style="--k:#64748b">Cable / bus</div><div class="li" style="--k:#64748b">Resistor</div></div></div>
+</aside>
+<section class="work"><div id="dock"></div></section>
+<aside class="side"><div class="side-head"><small>Selected block</small>
+    <h2>Buck 5 V <span class="chip">Converter</span></h2></div><div class="side-body">
+    <section class="sec">
+      <h3>General</h3>
+      <div class="row"><label>Name</label><div class="field-box focus">Buck 5 V</div></div>
+      <div class="row"><label>Component</label><div class="field-box">DC-DC buck 5 V <i>▾</i></div></div>
+      <div class="row"><label>Enabled</label><div class="field-box">On <i>▾</i></div></div>
+    </section>
+    <section class="sec">
+      <h3>Parameters</h3>
+      <div class="row"><label>Output voltage</label><div class="field-box">5 <i>V</i></div></div>
+      <div class="row"><label>Max output current</label><div class="field-box">3 <i>A</i></div></div>
+      <div class="row"><label>Quiescent current</label><div class="field-box">45 <i>µA</i></div></div>
+      <div class="row"><label>Efficiency</label><div class="field-box">curve <i>▾</i></div></div>
+    </section>
+    <section class="sec">
+      <h3>Result · Nominal</h3>
+      <div class="stats">
+        <div class="stat"><span>Input power</span><b>6.52 <i>W</i></b></div>
+        <div class="stat"><span>Output power</span><b>6.00 <i>W</i></b></div>
+        <div class="stat"><span>Loss</span><b>0.52 <i>W</i></b></div>
+        <div class="stat"><span>Efficiency</span><b>92.0 <i>%</i></b></div>
+      </div>
+      <div class="meter"><div></div></div>
+      <div class="note">Output load: 1.2 A of 3 A (40 %)</div>
+    </section>
+    <section class="sec">
+      <h3>Findings</h3>
+      <div class="finding"><svg class="i"><use href="#warn"/></svg>
+        <div><b>LDO 3.3 V wastes power</b><span>Efficiency 66 %: it drops 1.7 V. A buck converter would lose less.</span></div></div>
+    </section></div></aside>
+<footer class="status">
+  <div class="st-l"><span>7 blocks · 6 wires</span><span class="pr">⊗ 0 &nbsp;⚠ 1</span></div>
+  <div class="st-c"><span>Sources<b>24.6 W</b></span><span>Loads<b>19.8 W</b></span><span>Loss<b>4.8 W</b></span><span>η<b>80.5 %</b></span></div>
+  <div class="st-r"><span class="ok"></span>Calculated · own engine · 3 ms</div>
+</footer>
+
+<div id="store"><div class="vw schem" data-view="schematic"><div class="field"><div class="stage" style="left:0; top:0; transform-origin:0 0">
+  <svg class="wires" aria-hidden="true">
+    <path d="M200 268 H250 V168 H300"/>
+    <path d="M200 268 H250 V368 H300"/>
+    <path d="M460 168 H510 V108 H560"/>
+    <path d="M460 168 H510 V248 H560"/>
+    <path d="M720 248 H800"/>
+    <path d="M460 368 H560"/>
+    <circle cx="250" cy="268" r="4"/>
+    <circle cx="510" cy="168" r="4"/>
+  </svg>
+
+  <div class="block src" style="left:40px; top:230px">
+    <b>Battery</b><small>Voltage source</small>
+    <div class="val"><i>V</i> 24 V</div>
+    <span class="port out"></span>
+  </div>
+
+  <div class="block conv sel" style="left:300px; top:130px">
+    <b>Buck 5 V</b><small>DC-DC converter</small>
+    <div class="val"><i>η</i> 92 %</div>
+    <span class="port in"></span><span class="port out"></span>
+  </div>
+
+  <div class="block conv" style="left:300px; top:330px">
+    <b>Boost 12 V</b><small>DC-DC converter</small>
+    <div class="val"><i>η</i> 88 %</div>
+    <span class="port in"></span><span class="port out"></span>
+  </div>
+
+  <div class="block load" style="left:560px; top:70px">
+    <b>Sensors</b><small>Constant current</small>
+    <div class="val"><i>I</i> 0.12 A</div>
+    <span class="port in"></span>
+  </div>
+
+  <div class="block conv" style="left:560px; top:210px">
+    <b>LDO 3.3 V</b><small>Linear regulator</small>
+    <div class="val"><i>η</i> 66 %</div>
+    <span class="badge">low η</span>
+    <span class="port in"></span><span class="port out"></span>
+  </div>
+
+  <div class="block load" style="left:800px; top:210px">
+    <b>MCU</b><small>Constant power</small>
+    <div class="val"><i>P</i> 0.4 W</div>
+    <span class="port in"></span>
+  </div>
+
+  <div class="block load" style="left:560px; top:330px">
+    <b>Motor</b><small>Constant current</small>
+    <div class="val"><i>I</i> 1.5 A</div>
+    <span class="port in"></span>
+  </div>
+
+  </div><div class="zoom"><span>+</span><span>−</span><span>⤢</span></div>
+  </div></div><div class="vw" data-view="profiles"><div class="vh"><b>Load profiles</b><span class="sp"></span><button class="vb">+ New profile</button></div><div class="v2"><div class="vlist"><div class="vi on"><b>Motor · rover drive</b><span>60 s period</span></div><div class="vi"><b>MCU · sleep / wake</b><span>5 s period</span></div><div class="vi"><b>Heater · thermostat</b><span>120 s period</span></div></div><div class="vmain"><h4>Motor · rover drive</h4><div class="vfs"><label class="vf">Period<span>60 s</span></label><label class="vf">Peak<span>1.2 A</span></label><label class="vf">Idle<span>0.18 A</span></label><label class="vf">Horizon<span>600 s</span></label></div><svg class="chart" viewBox="0 0 760 270" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="14.0" x2="744" y2="14.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="18.0" text-anchor="end" fill="var(--muted)" font-size="11">1.2 A</text><line x1="46" y1="70.5" x2="744" y2="70.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="74.5" text-anchor="end" fill="var(--muted)" font-size="11">0.9 A</text><line x1="46" y1="127.0" x2="744" y2="127.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="131.0" text-anchor="end" fill="var(--muted)" font-size="11">0.6 A</text><line x1="46" y1="183.5" x2="744" y2="183.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="187.5" text-anchor="end" fill="var(--muted)" font-size="11">0.3 A</text><line x1="46" y1="240.0" x2="744" y2="240.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="244.0" text-anchor="end" fill="var(--muted)" font-size="11">0</text><line x1="46.0" y1="14" x2="46.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="46.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">0</text><line x1="162.3" y1="14" x2="162.3" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="162.3" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">10 s</text><line x1="278.7" y1="14" x2="278.7" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="278.7" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">20 s</text><line x1="395.0" y1="14" x2="395.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="395.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">30 s</text><line x1="511.3" y1="14" x2="511.3" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="511.3" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">40 s</text><line x1="627.7" y1="14" x2="627.7" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="627.7" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">50 s</text><line x1="744.0" y1="14" x2="744.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="744.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">60 s</text><path d="M46.0 206.1 L150.7 206.1 L150.7 81.8 L325.2 81.8 L325.2 172.2 L429.9 172.2 L429.9 14.0 L604.4 14.0 L604.4 206.1 L744.0 206.1" fill="none" stroke="var(--kind-load)" stroke-width="2" stroke-linejoin="round"/></svg><div class="legend"><span><i style="background:var(--kind-load)"></i>Motor current</span></div></div></div></div><div class="vw" data-view="timeline"><div class="vh"><b>Timeline</b><span class="sp"></span><label class="vf">Horizon<span>600 s</span></label><button class="vb">Recalculate</button></div><div class="vmain pad"><svg class="chart" viewBox="0 0 760 270" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="14.0" x2="744" y2="14.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="18.0" text-anchor="end" fill="var(--muted)" font-size="11">60 W</text><line x1="46" y1="70.5" x2="744" y2="70.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="74.5" text-anchor="end" fill="var(--muted)" font-size="11">45 W</text><line x1="46" y1="127.0" x2="744" y2="127.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="131.0" text-anchor="end" fill="var(--muted)" font-size="11">30 W</text><line x1="46" y1="183.5" x2="744" y2="183.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="187.5" text-anchor="end" fill="var(--muted)" font-size="11">15 W</text><line x1="46" y1="240.0" x2="744" y2="240.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="244.0" text-anchor="end" fill="var(--muted)" font-size="11">0</text><line x1="46.0" y1="14" x2="46.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="46.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">0</text><line x1="162.3" y1="14" x2="162.3" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="162.3" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">100 s</text><line x1="278.7" y1="14" x2="278.7" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="278.7" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">200 s</text><line x1="395.0" y1="14" x2="395.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="395.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">300 s</text><line x1="511.3" y1="14" x2="511.3" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="511.3" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">400 s</text><line x1="627.7" y1="14" x2="627.7" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="627.7" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">500 s</text><line x1="744.0" y1="14" x2="744.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="744.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">600 s</text><path d="M46.0 99.9 L51.8 92.4 L57.6 85.2 L63.5 78.3 L69.3 71.8 L75.1 66.0 L80.9 60.9 L86.7 56.8 L92.5 53.5 L98.3 51.4 L104.2 50.3 L110.0 50.3 L115.8 51.5 L121.6 53.7 L127.4 57.0 L133.2 61.2 L139.1 66.3 L144.9 72.2 L150.7 78.6 L156.5 85.6 L162.3 92.9 L168.1 100.3 L174.0 107.7 L179.8 115.0 L185.6 121.9 L191.4 128.3 L197.2 134.1 L203.1 139.1 L208.9 143.2 L214.7 146.4 L220.5 148.5 L226.3 149.5 L232.1 149.4 L238.0 148.2 L243.8 145.9 L249.6 142.6 L255.4 138.3 L261.2 133.2 L267.0 127.3 L272.9 120.8 L278.7 113.8 L284.5 106.5 L290.3 99.0 L296.1 91.6 L301.9 84.4 L307.8 77.5 L313.6 71.1 L319.4 65.4 L325.2 60.4 L331.0 56.3 L336.8 53.2 L342.6 51.2 L348.5 50.2 L354.3 50.4 L360.1 51.7 L365.9 54.0 L371.7 57.4 L377.6 61.7 L383.4 66.9 L389.2 72.8 L395.0 79.4 L400.8 86.4 L406.6 93.7 L412.4 101.1 L418.3 108.5 L424.1 115.8 L429.9 113.5 L435.7 90.2 L441.5 93.6 L447.3 96.6 L453.2 99.0 L459.0 100.8 L464.8 102.0 L470.6 102.6 L476.4 102.4 L482.2 101.6 L488.1 100.2 L493.9 98.1 L499.7 95.5 L505.5 92.3 L511.3 88.8 L517.2 84.8 L523.0 80.6 L528.8 76.2 L534.6 71.8 L540.4 67.3 L546.2 63.0 L552.0 58.9 L557.9 55.1 L563.7 51.7 L569.5 48.8 L575.3 46.4 L581.1 44.6 L587.0 43.4 L592.8 42.9 L598.6 43.1 L604.4 71.1 L610.2 72.6 L616.0 74.6 L621.9 77.3 L627.7 80.5 L633.5 84.1 L639.3 88.0 L645.1 92.3 L650.9 96.7 L656.8 101.1 L662.6 105.6 L668.4 109.9 L674.2 114.0 L680.0 117.7 L685.8 121.1 L691.6 124.0 L697.5 126.4 L703.3 128.1 L709.1 129.2 L714.9 129.7 L720.7 129.5 L726.5 128.6 L732.4 127.1 L738.2 125.0 L744.0 122.3" fill="none" stroke="var(--kind-source)" stroke-width="2" stroke-linejoin="round"/><path d="M46.0 127.0 L51.8 120.9 L57.6 115.0 L63.5 109.3 L69.3 104.0 L75.1 99.3 L80.9 95.1 L86.7 91.7 L92.5 89.1 L98.3 87.3 L104.2 86.4 L110.0 86.4 L115.8 87.4 L121.6 89.2 L127.4 91.9 L133.2 95.3 L139.1 99.5 L144.9 104.3 L150.7 109.6 L156.5 115.3 L162.3 121.3 L168.1 127.3 L174.0 133.4 L179.8 139.3 L185.6 145.0 L191.4 150.3 L197.2 155.0 L203.1 159.1 L208.9 162.5 L214.7 165.0 L220.5 166.8 L226.3 167.6 L232.1 167.5 L238.0 166.5 L243.8 164.7 L249.6 161.9 L255.4 158.4 L261.2 154.2 L267.0 149.4 L272.9 144.1 L278.7 138.4 L284.5 132.4 L290.3 126.3 L296.1 120.2 L301.9 114.3 L307.8 108.7 L313.6 103.5 L319.4 98.8 L325.2 94.7 L331.0 91.4 L336.8 88.8 L342.6 87.2 L348.5 86.4 L354.3 86.5 L360.1 87.5 L365.9 89.5 L371.7 92.2 L377.6 95.8 L383.4 100.0 L389.2 104.9 L395.0 110.2 L400.8 116.0 L406.6 121.9 L412.4 128.0 L418.3 134.1 L424.1 140.0 L429.9 138.2 L435.7 118.7 L441.5 121.5 L447.3 123.9 L453.2 125.9 L459.0 127.4 L464.8 128.3 L470.6 128.8 L476.4 128.7 L482.2 128.0 L488.1 126.8 L493.9 125.2 L499.7 123.0 L505.5 120.4 L511.3 117.5 L517.2 114.3 L523.0 110.8 L528.8 107.2 L534.6 103.6 L540.4 99.9 L546.2 96.4 L552.0 93.1 L557.9 89.9 L563.7 87.2 L569.5 84.8 L575.3 82.8 L581.1 81.4 L587.0 80.4 L592.8 80.0 L598.6 80.1 L604.4 103.4 L610.2 104.6 L616.0 106.4 L621.9 108.5 L627.7 111.1 L633.5 114.1 L639.3 117.3 L645.1 120.8 L650.9 124.4 L656.8 128.0 L662.6 131.7 L668.4 135.2 L674.2 138.5 L680.0 141.6 L685.8 144.4 L691.6 146.7 L697.5 148.7 L703.3 150.1 L709.1 151.0 L714.9 151.4 L720.7 151.2 L726.5 150.5 L732.4 149.3 L738.2 147.5 L744.0 145.3" fill="none" stroke="var(--kind-load)" stroke-width="2" stroke-linejoin="round"/><path d="M46.0 208.4 L51.8 207.0 L57.6 205.7 L63.5 204.4 L69.3 203.3 L75.1 202.2 L80.9 201.3 L86.7 200.5 L92.5 199.9 L98.3 199.5 L104.2 199.3 L110.0 199.3 L115.8 199.6 L121.6 200.0 L127.4 200.6 L133.2 201.3 L139.1 202.3 L144.9 203.3 L150.7 204.5 L156.5 205.8 L162.3 207.1 L168.1 208.4 L174.0 209.8 L179.8 211.1 L185.6 212.4 L191.4 213.5 L197.2 214.6 L203.1 215.5 L208.9 216.2 L214.7 216.8 L220.5 217.2 L226.3 217.4 L232.1 217.4 L238.0 217.1 L243.8 216.7 L249.6 216.1 L255.4 215.3 L261.2 214.4 L267.0 213.3 L272.9 212.2 L278.7 210.9 L284.5 209.6 L290.3 208.2 L296.1 206.9 L301.9 205.5 L307.8 204.3 L313.6 203.1 L319.4 202.1 L325.2 201.2 L331.0 200.4 L336.8 199.9 L342.6 199.5 L348.5 199.3 L354.3 199.4 L360.1 199.6 L365.9 200.0 L371.7 200.6 L377.6 201.4 L383.4 202.4 L389.2 203.4 L395.0 204.6 L400.8 205.9 L406.6 207.2 L412.4 208.6 L418.3 209.9 L424.1 211.2 L429.9 212.5 L435.7 213.7 L441.5 214.7 L447.3 215.6 L453.2 216.3 L459.0 216.9 L464.8 217.2 L470.6 217.4 L476.4 217.4 L482.2 217.1 L488.1 216.7 L493.9 216.0 L499.7 215.2 L505.5 214.3 L511.3 213.2 L517.2 212.0 L523.0 210.7 L528.8 209.4 L534.6 208.1 L540.4 206.7 L546.2 205.4 L552.0 204.2 L557.9 203.0 L563.7 202.0 L569.5 201.1 L575.3 200.4 L581.1 199.8 L587.0 199.5 L592.8 199.3 L598.6 199.4 L604.4 199.6 L610.2 200.1 L616.0 200.7 L621.9 201.5 L627.7 202.5 L633.5 203.6 L639.3 204.8 L645.1 206.1 L650.9 207.4 L656.8 208.7 L662.6 210.1 L668.4 211.4 L674.2 212.6 L680.0 213.8 L685.8 214.8 L691.6 215.7 L697.5 216.4 L703.3 216.9 L709.1 217.3 L714.9 217.4 L720.7 217.3 L726.5 217.1 L732.4 216.6 L738.2 216.0 L744.0 215.1" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linejoin="round"/></svg><div class="legend"><span><i style="background:var(--kind-source)"></i>Sources</span><span><i style="background:var(--kind-load)"></i>Loads</span><span><i style="background:var(--danger)"></i>Loss</span></div><div class="vtiles"><div class="stat"><span>Energy from sources</span><b>5.1 <i>Wh</i></b></div><div class="stat"><span>Energy to loads</span><b>4.0 <i>Wh</i></b></div><div class="stat"><span>Lost as heat</span><b>1.1 <i>Wh</i></b></div><div class="stat"><span>Peak power</span><b>56.4 <i>W</i></b></div></div></div></div><div class="vw" data-view="transient"><div class="vh"><b>Transient</b><span class="sp"></span><label class="vf">Stop<span>10 ms</span></label><label class="vf">Step<span>1 µs</span></label><label class="vf">Engine<span>ngspice</span></label><button class="vb go">Run</button></div><div class="vmain pad"><svg class="chart" viewBox="0 0 760 270" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="14.0" x2="744" y2="14.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="18.0" text-anchor="end" fill="var(--muted)" font-size="11">6 V</text><line x1="46" y1="70.5" x2="744" y2="70.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="74.5" text-anchor="end" fill="var(--muted)" font-size="11">4.5 V</text><line x1="46" y1="127.0" x2="744" y2="127.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="131.0" text-anchor="end" fill="var(--muted)" font-size="11">3 V</text><line x1="46" y1="183.5" x2="744" y2="183.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="187.5" text-anchor="end" fill="var(--muted)" font-size="11">1.5 V</text><line x1="46" y1="240.0" x2="744" y2="240.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="244.0" text-anchor="end" fill="var(--muted)" font-size="11">0</text><line x1="46.0" y1="14" x2="46.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="46.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">0</text><line x1="185.6" y1="14" x2="185.6" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="185.6" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">2 ms</text><line x1="325.2" y1="14" x2="325.2" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="325.2" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">4 ms</text><line x1="464.8" y1="14" x2="464.8" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="464.8" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">6 ms</text><line x1="604.4" y1="14" x2="604.4" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="604.4" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">8 ms</text><line x1="744.0" y1="14" x2="744.0" y2="240" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="744.0" y="262" text-anchor="middle" fill="var(--muted)" font-size="11">10 ms</text><path d="M46.0 240.0 L51.8 240.0 L57.6 240.0 L63.5 240.0 L69.3 240.0 L75.1 59.2 L80.9 59.2 L86.7 59.2 L92.5 59.2 L98.3 59.2 L104.2 59.2 L110.0 59.2 L115.8 59.2 L121.6 59.2 L127.4 59.2 L133.2 68.1 L139.1 75.5 L144.9 79.5 L150.7 80.5 L156.5 78.9 L162.3 75.5 L168.1 71.0 L174.0 66.1 L179.8 61.5 L185.6 59.2 L191.4 59.2 L197.2 59.2 L203.1 59.2 L208.9 59.2 L214.7 59.2 L220.5 59.2 L226.3 59.2 L232.1 59.2 L238.0 59.2 L243.8 60.3 L249.6 61.1 L255.4 61.5 L261.2 61.5 L267.0 61.3 L272.9 60.9 L278.7 60.4 L284.5 59.9 L290.3 59.4 L296.1 59.2 L301.9 59.2 L307.8 59.2 L313.6 59.2 L319.4 59.2 L325.2 59.2 L331.0 59.2 L336.8 59.2 L342.6 59.2 L348.5 59.2 L354.3 59.3 L360.1 59.4 L365.9 59.5 L371.7 59.5 L377.6 59.4 L383.4 59.4 L389.2 59.3 L395.0 59.3 L400.8 59.2 L406.6 59.2 L412.4 59.2 L418.3 59.2 L424.1 59.2 L429.9 59.2 L435.7 59.2 L441.5 59.2 L447.3 59.2 L453.2 59.2 L459.0 59.2 L464.8 59.2 L470.6 59.2 L476.4 59.2 L482.2 59.2 L488.1 59.2 L493.9 59.2 L499.7 59.2 L505.5 59.2 L511.3 59.2 L517.2 59.2 L523.0 59.2 L528.8 59.2 L534.6 59.2 L540.4 59.2 L546.2 59.2 L552.0 59.2 L557.9 59.2 L563.7 59.2 L569.5 59.2 L575.3 59.2 L581.1 59.2 L587.0 59.2 L592.8 59.2 L598.6 59.2 L604.4 59.2 L610.2 59.2 L616.0 59.2 L621.9 59.2 L627.7 59.2 L633.5 59.2 L639.3 59.2 L645.1 59.2 L650.9 59.2 L656.8 59.2 L662.6 59.2 L668.4 59.2 L674.2 59.2 L680.0 59.2 L685.8 59.2 L691.6 59.2 L697.5 59.2 L703.3 59.2 L709.1 59.2 L714.9 59.2 L720.7 59.2 L726.5 59.2 L732.4 59.2 L738.2 59.2 L744.0 59.2" fill="none" stroke="var(--kind-converter)" stroke-width="2" stroke-linejoin="round"/><path d="M46.0 235.5 L51.8 235.5 L57.6 235.5 L63.5 235.5 L69.3 235.5 L75.1 90.0 L80.9 113.8 L86.7 135.8 L92.5 152.9 L98.3 163.4 L104.2 167.2 L110.0 165.7 L115.8 161.3 L121.6 156.6 L127.4 153.8 L133.2 154.2 L139.1 158.4 L144.9 165.6 L150.7 174.5 L156.5 183.7 L162.3 191.5 L168.1 197.1 L174.0 200.0 L179.8 200.5 L185.6 199.4 L191.4 197.5 L197.2 195.9 L203.1 195.3 L208.9 196.1 L214.7 198.2 L220.5 201.4 L226.3 205.0 L232.1 208.4 L238.0 211.1 L243.8 212.9 L249.6 213.6 L255.4 213.4 L261.2 212.8 L267.0 212.1 L272.9 211.6 L278.7 211.6 L284.5 212.2 L290.3 213.2 L296.1 214.5 L301.9 215.9 L307.8 217.2 L313.6 218.1 L319.4 218.6 L325.2 218.7 L331.0 218.5 L336.8 218.2 L342.6 218.0 L348.5 217.9 L354.3 218.0 L360.1 218.3 L365.9 218.7 L371.7 219.3 L377.6 219.8 L383.4 220.2 L389.2 220.5 L395.0 220.6 L400.8 220.6 L406.6 220.6 L412.4 220.4 L418.3 220.4 L424.1 220.3 L429.9 220.4 L435.7 220.6 L441.5 220.8 L447.3 221.0 L453.2 221.2 L459.0 221.3 L464.8 221.4 L470.6 221.4 L476.4 221.4 L482.2 221.4 L488.1 221.3 L493.9 221.3 L499.7 221.3 L505.5 221.4 L511.3 221.4 L517.2 221.5 L523.0 221.6 L528.8 221.7 L534.6 221.7 L540.4 221.7 L546.2 221.7 L552.0 221.7 L557.9 221.7 L563.7 221.7 L569.5 221.7 L575.3 221.7 L581.1 221.7 L587.0 221.7 L592.8 221.8 L598.6 221.8 L604.4 221.8 L610.2 221.8 L616.0 221.8 L621.9 221.8 L627.7 221.8 L633.5 221.8 L639.3 221.8 L645.1 221.8 L650.9 221.8 L656.8 221.8 L662.6 221.9 L668.4 221.9 L674.2 221.9 L680.0 221.9 L685.8 221.9 L691.6 221.9 L697.5 221.9 L703.3 221.9 L709.1 221.9 L714.9 221.9 L720.7 221.9 L726.5 221.9 L732.4 221.9 L738.2 221.9 L744.0 221.9" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linejoin="round"/><path d="M46.0 45.6 L51.8 44.3 L57.6 43.2 L63.5 42.1 L69.3 41.2 L75.1 40.3 L80.9 39.5 L86.7 38.8 L92.5 38.2 L98.3 37.6 L104.2 37.1 L110.0 36.6 L115.8 36.2 L121.6 35.8 L127.4 35.4 L133.2 35.1 L139.1 34.8 L144.9 34.6 L150.7 34.3 L156.5 34.1 L162.3 33.9 L168.1 33.7 L174.0 33.6 L179.8 33.4 L185.6 33.3 L191.4 33.2 L197.2 33.1 L203.1 33.0 L208.9 32.9 L214.7 32.8 L220.5 32.8 L226.3 32.7 L232.1 32.6 L238.0 32.6 L243.8 32.5 L249.6 32.5 L255.4 32.5 L261.2 32.4 L267.0 32.4 L272.9 32.4 L278.7 32.3 L284.5 32.3 L290.3 32.3 L296.1 32.3 L301.9 32.2 L307.8 32.2 L313.6 32.2 L319.4 32.2 L325.2 32.2 L331.0 32.2 L336.8 32.2 L342.6 32.2 L348.5 32.2 L354.3 32.1 L360.1 32.1 L365.9 32.1 L371.7 32.1 L377.6 32.1 L383.4 32.1 L389.2 32.1 L395.0 32.1 L400.8 32.1 L406.6 32.1 L412.4 32.1 L418.3 32.1 L424.1 32.1 L429.9 32.1 L435.7 32.1 L441.5 32.1 L447.3 32.1 L453.2 32.1 L459.0 32.1 L464.8 32.1 L470.6 32.1 L476.4 32.1 L482.2 32.1 L488.1 32.1 L493.9 32.1 L499.7 32.1 L505.5 32.1 L511.3 32.1 L517.2 32.1 L523.0 32.1 L528.8 32.1 L534.6 32.1 L540.4 32.1 L546.2 32.1 L552.0 32.1 L557.9 32.1 L563.7 32.1 L569.5 32.1 L575.3 32.1 L581.1 32.1 L587.0 32.1 L592.8 32.1 L598.6 32.1 L604.4 32.1 L610.2 32.1 L616.0 32.1 L621.9 32.1 L627.7 32.1 L633.5 32.1 L639.3 32.1 L645.1 32.1 L650.9 32.1 L656.8 32.1 L662.6 32.1 L668.4 32.1 L674.2 32.1 L680.0 32.1 L685.8 32.1 L691.6 32.1 L697.5 32.1 L703.3 32.1 L709.1 32.1 L714.9 32.1 L720.7 32.1 L726.5 32.1 L732.4 32.1 L738.2 32.1 L744.0 32.1" fill="none" stroke="var(--kind-source)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/></svg><div class="legend"><span><i style="background:var(--kind-converter)"></i>Buck 5 V · output</span><span><i style="background:var(--warn)"></i>Inrush current</span><span><i style="background:var(--kind-source)"></i>Battery 24 V</span></div><div class="vnote">Startup of the whole tree, 10 000 points · solved in 0.8 s</div></div></div><div class="vw" data-view="scenarios"><div class="vh"><b>Scenarios</b><span class="sp"></span><button class="vb">+ New scenario</button></div><div class="vmain pad"><table class="vt"><tr><th></th><th>Min</th><th class="nom">Nominal</th><th>Max</th></tr><tr><td>Battery voltage</td><td>21 V</td><td class="nom">24 V</td><td>28 V</td></tr><tr><td>Motor current</td><td>0.4 A</td><td class="nom">0.6 A</td><td>1.2 A</td></tr><tr><td>Heater</td><td>off</td><td class="nom">on</td><td>on</td></tr><tr class="sep"><td colspan="4"></td></tr><tr><td>Sources</td><td>31.2 W</td><td class="nom">52.0 W</td><td>88.4 W</td></tr><tr><td>Loads</td><td>25.9 W</td><td class="nom">40.3 W</td><td>68.7 W</td></tr><tr><td>Loss</td><td>5.3 W</td><td class="nom">11.7 W</td><td>19.7 W</td></tr><tr class=hl><td>Efficiency</td><td>83.0 %</td><td class="nom">77.5 %</td><td>77.7 %</td></tr><tr><td>Worst block</td><td>LDO 3.3 V</td><td class="nom">LDO 3.3 V</td><td>Boost 24 V</td></tr><tr><td>Warnings</td><td>1</td><td class="nom">2</td><td>4</td></tr></table></div></div><div class="vw" data-view="sweeps"><div class="vh"><b>Sweeps</b><span class="sp"></span><label class="vf">Parameter<span>Battery · V</span></label><label class="vf">From<span>18 V</span></label><label class="vf">To<span>30 V</span></label><label class="vf">Cases<span>7</span></label><button class="vb go">Run sweep</button></div><div class="vmain pad"><div class="v3"><table class="vt"><tr><th>Case</th><th>Battery</th><th>η</th><th>Loss</th><th>State</th></tr><tr><td>1</td><td>18 V</td><td>74.1 %</td><td>12.4 W</td><td>done</td></tr><tr><td>2</td><td>20 V</td><td>75.8 %</td><td>11.9 W</td><td>done</td></tr><tr><td>3</td><td>22 V</td><td>76.9 %</td><td>11.8 W</td><td>done</td></tr><tr class=hl><td>4</td><td>24 V</td><td>77.5 %</td><td>11.7 W</td><td>done</td></tr><tr><td>5</td><td>26 V</td><td>77.9 %</td><td>11.6 W</td><td>done</td></tr><tr><td>6</td><td>28 V</td><td>78.0 %</td><td>11.6 W</td><td>done</td></tr><tr><td>7</td><td>30 V</td><td>78.0 %</td><td>11.7 W</td><td>done</td></tr></table><div><svg class="chart" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="14.0" x2="404" y2="14.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="18.0" text-anchor="end" fill="var(--muted)" font-size="11">79</text><line x1="46" y1="58.0" x2="404" y2="58.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="62.0" text-anchor="end" fill="var(--muted)" font-size="11">77.5</text><line x1="46" y1="102.0" x2="404" y2="102.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="106.0" text-anchor="end" fill="var(--muted)" font-size="11">76</text><line x1="46" y1="146.0" x2="404" y2="146.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="150.0" text-anchor="end" fill="var(--muted)" font-size="11">74.5</text><line x1="46" y1="190.0" x2="404" y2="190.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="194.0" text-anchor="end" fill="var(--muted)" font-size="11">73</text><line x1="46.0" y1="14" x2="46.0" y2="190" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="46.0" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">18 V</text><line x1="165.3" y1="14" x2="165.3" y2="190" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="165.3" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">22 V</text><line x1="284.7" y1="14" x2="284.7" y2="190" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="284.7" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">26 V</text><line x1="404.0" y1="14" x2="404.0" y2="190" stroke="var(--border)" stroke-width="1" opacity=".5"/><text x="404.0" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">30 V</text><path d="M46.0 157.7 L105.7 107.9 L165.3 75.6 L225.0 58.0 L284.7 46.3 L344.3 43.3 L404.0 43.3" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linejoin="round"/></svg><div class="legend"><span><i style="background:var(--ok)"></i>η, %</span></div></div></div></div></div><div class="vw" data-view="spice"><div class="vh"><b>SPICE</b><span class="sp"></span><label class="vf">Engine<span>own</span></label><button class="vb">Copy</button><button class="vb">Save .cir</button></div><div class="vmain pad"><pre class="code"><span class="ln">1</span>* Voltaris netlist · rover.voltaris · nominal · own engine
+<span class="ln">2</span>
+<span class="ln">3</span>V_battery  n_bat   0       DC 24
+<span class="ln">4</span>R_cable    n_bat2  n_boost 0.04
+<span class="ln">5</span>X_buck     n_bat   n_5v    BUCK5 eta=0.92 imax=3
+<span class="ln">6</span>X_ldo33    n_5v    n_3v3   LDO eta=0.66
+<span class="ln">7</span>X_boost    n_bat   n_12v   BOOST12 eta=0.88
+<span class="ln">8</span>I_sensors  n_5v    0       DC 0.12
+<span class="ln">9</span>P_mcu      n_3v3   0       POWER 2.2
+<span class="ln">10</span>I_motor_l  n_12v2  0       DC 0.6
+<span class="ln">11</span>I_motor_r  n_12v2  0       DC 0.6
+<span class="ln">12</span>
+<span class="ln">13</span>.op
+<span class="ln">14</span>.end</pre></div></div></div>
+<div id="dropui" aria-hidden="true"></div>
+
+<script>
+(() => {
+  "use strict";
+  const TABS = {
+    schematic: { label: "Schematic", icon: "doc" },
+    profiles: { label: "Profiles", icon: "profiles" },
+    timeline: { label: "Timeline", icon: "timeline" },
+    transient: { label: "Transient", icon: "transient" },
+    scenarios: { label: "Scenarios", icon: "scenarios" },
+    sweeps: { label: "Sweeps", icon: "sweeps" },
+    spice: { label: "SPICE", icon: "spice" },
+  };
+  const KEY = "voltaris.mock.layout.v1";
+  const BAR = 5, MIN = 0.08;
+  const dock = document.getElementById("dock");
+  const store = document.getElementById("store");
+  const dropui = document.getElementById("dropui");
+  const views = {};
+  store.querySelectorAll("[data-view]").forEach((el) => { views[el.dataset.view] = el; });
+
+  const defaultLayout = () => ({ type: "pane", tabs: Object.keys(TABS), active: "schematic" });
+
+  // ---- the model: a tree of splits (dir "row" | "col", children, sizes) and panes (tabs, active)
+  function collect(n, acc) {
+    if (n.type === "pane") n.tabs.forEach((t) => acc.push(t));
+    else n.children.forEach((c) => collect(c, acc));
+    return acc;
+  }
+  function valid(n) {
+    try {
+      const all = collect(n, []).sort().join();
+      return all === Object.keys(TABS).sort().join();
+    } catch (e) { return false; }
+  }
+  function load() {
+    try {
+      const t = JSON.parse(localStorage.getItem(KEY));
+      if (t && valid(t)) return t;
+    } catch (e) { /* no saved layout */ }
+    return null;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(root)); } catch (e) { /* ignore */ } }
+
+  let root = load() || defaultLayout();
+  let focusNode = null;
+
+  function normalize(n) {
+    if (n.type === "pane") return n;
+    n.children = n.children.map(normalize);
+    const kids = [], sizes = [];
+    n.children.forEach((c, i) => {
+      if (c.type === "split" && c.dir === n.dir) {
+        c.children.forEach((cc, j) => { kids.push(cc); sizes.push(n.sizes[i] * c.sizes[j]); });
+      } else { kids.push(c); sizes.push(n.sizes[i]); }
+    });
+    const sum = sizes.reduce((a, b) => a + b, 0) || 1;
+    n.children = kids;
+    n.sizes = sizes.map((s) => s / sum);
+    return kids.length === 1 ? kids[0] : n;
+  }
+  function findParent(n, target, parent = null) {
+    if (n === target) return parent ? { parent, index: parent.children.indexOf(n) } : { parent: null, index: 0 };
+    if (n.type === "pane") return null;
+    for (const c of n.children) {
+      const r = findParent(c, target, n);
+      if (r) return r;
+    }
+    return null;
+  }
+  function replaceNode(target, replacement) {
+    const f = findParent(root, target);
+    if (!f.parent) root = replacement; else f.parent.children[f.index] = replacement;
+  }
+  function removeNode(target) {
+    const f = findParent(root, target);
+    if (!f || !f.parent) return;
+    f.parent.children.splice(f.index, 1);
+    f.parent.sizes.splice(f.index, 1);
+    root = normalize(root);
+  }
+  function insertSplit(target, np, zone) {
+    const dir = zone === "left" || zone === "right" ? "row" : "col";
+    const before = zone === "left" || zone === "top";
+    const f = findParent(root, target);
+    if (f.parent && f.parent.dir === dir) {
+      const share = f.parent.sizes[f.index] / 2;
+      f.parent.sizes[f.index] = share;
+      f.parent.children.splice(f.index + (before ? 0 : 1), 0, np);
+      f.parent.sizes.splice(f.index + (before ? 0 : 1), 0, share);
+    } else {
+      replaceNode(target, { type: "split", dir, children: before ? [np, target] : [target, np], sizes: [0.5, 0.5] });
+    }
+  }
+  function moveTab(tabId, src, t) {
+    const target = t.node, zone = t.zone;
+    if (zone !== "strip" && zone !== "center" && target === src && src.tabs.length === 1) return false;
+    const srcIdx = src.tabs.indexOf(tabId);
+    let at = t.index;
+    src.tabs.splice(srcIdx, 1);
+    if (src.active === tabId) src.active = src.tabs[Math.max(0, srcIdx - 1)];
+    if (zone === "center" || zone === "strip") {
+      if (zone === "center") at = target.tabs.length;
+      else if (src === target && srcIdx < at) at -= 1;
+      target.tabs.splice(at, 0, tabId);
+      target.active = tabId;
+      focusNode = target;
+    } else {
+      const np = { type: "pane", tabs: [tabId], active: tabId };
+      insertSplit(target, np, zone);
+      focusNode = np;
+    }
+    if (src.tabs.length === 0 && src !== target) removeNode(src);
+    root = normalize(root);
+    return true;
+  }
+
+  // ---- drawing
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function render() {
+    dock.textContent = "";
+    dock.appendChild(build(root));
+    requestAnimationFrame(fitSchematic);
+  }
+  function build(n) {
+    if (n.type === "pane") return buildPane(n);
+    const box = el("div", "node n-" + n.dir);
+    const childEls = [];
+    n.children.forEach((c, i) => {
+      if (i > 0) box.appendChild(makeBar(n, i - 1, box, childEls));
+      const ce = build(c);
+      ce.style.flex = `${n.sizes[i]} 1 0px`;
+      childEls.push(ce);
+      box.appendChild(ce);
+    });
+    return box;
+  }
+  function buildPane(n) {
+    if (!n.tabs.includes(n.active)) n.active = n.tabs[0];
+    const pane = el("section", "pane" + (n === focusNode ? " focus" : ""));
+    pane._node = n;
+    const body = el("div", "pbody");
+    body.appendChild(views[n.active]);
+    const nav = el("nav", "wtabs");
+    n.tabs.forEach((id) => {
+      const tb = el("span", "tb" + (id === n.active ? " on" : ""), `<svg class="i"><use href="#${TABS[id].icon}"/></svg>${TABS[id].label}`);
+      tb.dataset.tab = id;
+      tb.addEventListener("pointerdown", (e) => startDrag(e, n, id, tb));
+      nav.appendChild(tb);
+    });
+    const more = el("span", "more", '<svg class="i"><use href="#dots"/></svg>');
+    more.title = "Split, reset layout";
+    more.addEventListener("pointerdown", (e) => { e.stopPropagation(); openMenu(more, n); });
+    nav.appendChild(more);
+    pane.append(body, nav);
+    pane.addEventListener("pointerdown", () => setFocus(n, pane), true);
+    return pane;
+  }
+  function setFocus(n, paneEl) {
+    focusNode = n;
+    dock.querySelectorAll(".pane").forEach((p) => p.classList.toggle("focus", p === paneEl));
+  }
+
+  // ---- resizing with the bars
+  function makeBar(node, i, box, childEls) {
+    const bar = el("div", "bar " + (node.dir === "row" ? "v" : "h"));
+    bar.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const rect = box.getBoundingClientRect();
+      const total = (node.dir === "row" ? rect.width : rect.height) - BAR * (node.children.length - 1);
+      const start = node.dir === "row" ? e.clientX : e.clientY;
+      const s0 = node.sizes.slice();
+      document.body.classList.add("resizing-" + node.dir);
+      const move = (ev) => {
+        let d = ((node.dir === "row" ? ev.clientX : ev.clientY) - start) / total;
+        d = Math.max(-(s0[i] - MIN), Math.min(s0[i + 1] - MIN, d));
+        node.sizes[i] = s0[i] + d;
+        node.sizes[i + 1] = s0[i + 1] - d;
+        childEls[i].style.flex = `${node.sizes[i]} 1 0px`;
+        childEls[i + 1].style.flex = `${node.sizes[i + 1]} 1 0px`;
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+        document.body.classList.remove("resizing-" + node.dir);
+        save();
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    });
+    return bar;
+  }
+
+  // ---- dragging a tab
+  const ghost = el("div", "ghost");
+  ghost.style.display = "none";
+  document.body.appendChild(ghost);
+  const prev = el("div", "dz-prev", "<span></span>");
+  const ins = el("div", "ins");
+  const compass = el("div", "compass");
+  const ZONES = ["", "top", "", "left", "center", "right", "", "bottom", ""];
+  const SHORT = { top: "t", bottom: "b", left: "l", right: "r", center: "c" };
+  ZONES.forEach((z) => {
+    const c = el("i", "cz " + (SHORT[z] || ""));
+    if (z) c.dataset.zone = z;
+    compass.appendChild(c);
+  });
+  dropui.append(prev, ins, compass);
+
+  function zoneAt(paneEl, x, y, hits) {
+    const body = paneEl.querySelector(".pbody");
+    const nav = paneEl.querySelector(".wtabs");
+    const nr = nav.getBoundingClientRect();
+    if (y >= nr.top && y <= nr.bottom) {
+      const tabs = [...nav.querySelectorAll(".tb")];
+      let index = 0;
+      tabs.forEach((t) => { const r = t.getBoundingClientRect(); if (x > r.left + r.width / 2) index += 1; });
+      return { zone: "strip", index, paneEl, node: paneEl._node };
+    }
+    const cz = hits.find((e) => e.classList && e.classList.contains("cz") && e.dataset.zone);
+    let zone = cz ? cz.dataset.zone : null;
+    if (!zone) {
+      const r = body.getBoundingClientRect();
+      const fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+      const d = { left: fx, right: 1 - fx, top: fy, bottom: 1 - fy };
+      const m = Object.keys(d).reduce((a, b) => (d[a] <= d[b] ? a : b));
+      zone = d[m] < 0.28 ? m : "center";
+    }
+    return { zone, index: 0, paneEl, node: paneEl._node };
+  }
+  function targetAt(x, y, src, tabId) {
+    const hits = document.elementsFromPoint(x, y);
+    const paneEl = hits.find((e) => e.classList && e.classList.contains("pane"));
+    if (!paneEl) return null;
+    const t = zoneAt(paneEl, x, y, hits);
+    if (t.zone !== "strip" && t.zone !== "center" && t.node === src && src.tabs.length === 1) return { ...t, none: true };
+    return t;
+  }
+  function showDrop(t) {
+    if (!t) { dropui.classList.remove("on"); return; }
+    dropui.classList.add("on");
+    const body = t.paneEl.querySelector(".pbody");
+    const br = body.getBoundingClientRect();
+    const nr = t.paneEl.querySelector(".wtabs").getBoundingClientRect();
+    const box = (r, l, tp, w, h) => { r.style.left = l + "px"; r.style.top = tp + "px"; r.style.width = w + "px"; r.style.height = h + "px"; };
+    const label = prev.firstChild;
+    prev.style.display = "grid"; ins.style.display = "none";
+    compass.style.display = "grid";
+    compass.style.left = br.left + br.width / 2 + "px"; compass.style.top = br.top + br.height / 2 + "px";
+    compass.querySelectorAll(".cz").forEach((c) => c.classList.toggle("on", c.dataset.zone === t.zone));
+    if (t.none) { prev.style.display = "none"; compass.style.display = "none"; return; }
+    const hw = br.width / 2, hh = br.height / 2;
+    switch (t.zone) {
+      case "left": box(prev, br.left + 4, br.top + 4, hw - 4, br.height - 8); label.textContent = "Split left"; break;
+      case "right": box(prev, br.left + hw, br.top + 4, hw - 4, br.height - 8); label.textContent = "Split right"; break;
+      case "top": box(prev, br.left + 4, br.top + 4, br.width - 8, hh - 4); label.textContent = "Split up"; break;
+      case "bottom": box(prev, br.left + 4, br.top + hh, br.width - 8, hh - 4); label.textContent = "Split down"; break;
+      case "center": box(prev, br.left + 4, br.top + 4, br.width - 8, br.height - 8); label.textContent = "Add as a tab"; break;
+      default: {
+        prev.style.display = "none"; compass.style.display = "none"; ins.style.display = "block";
+        const tabs = [...t.paneEl.querySelectorAll(".wtabs .tb")];
+        let x;
+        if (!tabs.length) x = nr.left + 8;
+        else if (t.index >= tabs.length) x = tabs[tabs.length - 1].getBoundingClientRect().right;
+        else x = tabs[t.index].getBoundingClientRect().left;
+        box(ins, x - 1, nr.top + 4, 3, nr.height - 8);
+      }
+    }
+  }
+  function startDrag(e, src, tabId, tabEl) {
+    if (e.button !== 0) return;
+    const sx = e.clientX, sy = e.clientY;
+    let dragging = false, target = null;
+    const move = (ev) => {
+      if (!dragging) {
+        if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+        dragging = true;
+        document.body.classList.add("dragging");
+        tabEl.classList.add("src");
+        ghost.innerHTML = `<svg class="i"><use href="#${TABS[tabId].icon}"/></svg>${TABS[tabId].label}`;
+        ghost.style.display = "flex";
+      }
+      ghost.style.left = ev.clientX + 12 + "px";
+      ghost.style.top = ev.clientY + 10 + "px";
+      target = targetAt(ev.clientX, ev.clientY, src, tabId);
+      showDrop(target);
+    };
+    const finish = (apply) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("keydown", key);
+      document.body.classList.remove("dragging");
+      ghost.style.display = "none";
+      showDrop(null);
+      if (!dragging) { if (apply) { src.active = tabId; focusNode = src; render(); } return; }
+      tabEl.classList.remove("src");
+      if (apply && target && !target.none && moveTab(tabId, src, target)) { render(); save(); }
+    };
+    const up = () => finish(true);
+    const key = (ev) => { if (ev.key === "Escape") finish(false); };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("keydown", key);
+  }
+
+  // ---- the menu of a part
+  let menu = null;
+  function closeMenu() { if (menu) { menu.remove(); menu = null; } }
+  function openMenu(anchor, n) {
+    closeMenu();
+    menu = el("div", "menu");
+    const item = (text, fn, off) => {
+      const b = el("div", "mi" + (off ? " off" : ""), text);
+      if (!off) b.addEventListener("pointerdown", (e) => { e.stopPropagation(); closeMenu(); fn(); });
+      menu.appendChild(b);
+    };
+    const can = n.tabs.length > 1;
+    item("Split right (move this tab)", () => { moveTab(n.active, n, { node: n, zone: "right", index: 0 }); render(); save(); }, !can);
+    item("Split down (move this tab)", () => { moveTab(n.active, n, { node: n, zone: "bottom", index: 0 }); render(); save(); }, !can);
+    item("Reset layout", () => { root = defaultLayout(); focusNode = null; render(); save(); });
+    document.body.appendChild(menu);
+    const r = anchor.getBoundingClientRect();
+    menu.style.left = Math.min(r.right - 190, innerWidth - 200) + "px";
+    menu.style.top = r.top - menu.offsetHeight - 4 + "px";
+    setTimeout(() => window.addEventListener("pointerdown", closeMenu, { once: true }), 0);
+  }
+
+  // ---- the schematic always fits the part it is in
+  function fitSchematic() {
+    const f = views.schematic.querySelector(".field");
+    const st = f.querySelector(".stage");
+    const w = f.clientWidth, h = f.clientHeight;
+    if (!w || !h) return;
+    const bw = 944, bh = 356, minX = 30, minY = 60;
+    const s = Math.min((w - 36) / bw, (h - 36) / bh, 1.5);
+    st.style.transform = `translate(${(w - bw * s) / 2 - minX * s}px, ${(h - bh * s) / 2 - minY * s}px) scale(${s})`;
+  }
+  new ResizeObserver(fitSchematic).observe(views.schematic.querySelector(".field"));
+
+  // for the test page
+  window.__layout = { get: () => JSON.parse(JSON.stringify(root)), moveTab, render, reset: () => { root = defaultLayout(); render(); } };
+  root = normalize(root);
+  render();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+[workspace]
+resolver = "2"
+members = [
+    "src-tauri",
+    "crates/voltaris-model",
+    "crates/voltaris-circuit",
+    "crates/voltaris-library",
+    "crates/voltaris-engine",
+    "crates/voltaris-ngspice",
+    "crates/voltaris-jobs",
+    "crates/voltaris-worker",
+    "crates/voltaris-analysis",
+    "crates/voltaris-project",
+    "crates/voltaris-core",
+    "crates/voltaris-mcp",
+    "crates/voltaris-bench",
+]
+
+# Plain `cargo run` starts the app. Use `--workspace` for test/clippy/fmt over all crates.
+default-members = ["src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.90"
+repository = "https://github.com/zvladimir/Voltaris"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+voltaris-model = { path = "crates/voltaris-model", features = ["specta"] }
+voltaris-circuit = { path = "crates/voltaris-circuit" }
+voltaris-solver = { git = "https://github.com/zvladimir/voltaris-solver", rev = "e59ed7046c43ccf6bc7ecc9b9a09ae3375180ccd" }
+voltaris-library = { path = "crates/voltaris-library" }
+voltaris-engine = { path = "crates/voltaris-engine", features = ["specta"] }
+voltaris-ngspice = { path = "crates/voltaris-ngspice" }
+voltaris-jobs = { path = "crates/voltaris-jobs", features = ["specta"] }
+voltaris-worker = { path = "crates/voltaris-worker" }
+voltaris-analysis = { path = "crates/voltaris-analysis", features = ["specta"] }
+voltaris-project = { path = "crates/voltaris-project" }
+voltaris-core = { path = "crates/voltaris-core", features = ["specta"] }
+voltaris-mcp = { path = "crates/voltaris-mcp", features = ["specta"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# A debug build (`cargo run`) is still used on big projects. Numeric code without optimization is
+# 10 to 50 times slower (a transient of the 1000-block example: 51 s against 4.5 s), so the
+# dependencies and the crates that calculate are optimized even there; the app and the UI glue
+# keep full debug information.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.dev.package.voltaris-solver]
+opt-level = 2
+[profile.dev.package.voltaris-circuit]
+opt-level = 2
+[profile.dev.package.voltaris-model]
+opt-level = 2
+[profile.dev.package.voltaris-engine]
+opt-level = 2
+[profile.dev.package.voltaris-analysis]
+opt-level = 2
+
+# One codegen unit and whole-program LTO: the release app (and `cargo bench`, which inherits this
+# profile) does not depend on how the code is split into modules and crates. Without it, moving
+# hot code into another module cost the edit benchmarks 25-40 % (see crates/voltaris-bench).
+[profile.release]
+codegen-units = 1
+lto = "fat"

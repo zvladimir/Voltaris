@@ -1,0 +1,25 @@
+{
+  "id": "converter.buck-generic",
+  "version": 1,
+  "name": {
+    "en": "DC/DC",
+    "ru": "DC/DC",
+    "eo": "DC/DC"
+  },
+  "category": "Converters",
+  "kind": "Converter",
+  "params": {
+    "vout": 5.0,
+    "efficiency": 1.0,
+    "rout": 0.0,
+    "cin": 0.0,
+    "cout": 0.0
+  },
+  "limits": {},
+  "curves": [],
+  "note": {
+    "en": "Generic DC/DC converter: buck, boost or buck-boost, the model only steps the voltage with an efficiency. Set the output voltage, the input range and the efficiency curves from the datasheet.",
+    "ru": "Общий DC/DC: повышающий, понижающий или повышающе-понижающий; модель только преобразует напряжение с учётом КПД. Задайте выходное напряжение, входной диапазон и кривые КПД по документации.",
+    "eo": "Ĝenerala DC/DC: kreskiga, malaltiga aŭ malaltiga-kreskiga; la modelo nur ŝanĝas la tension kun efikeco. Agordu la eligan tension, la enigan intervalon kaj la efikecajn kurbojn laŭ la datenoj."
+  }
+}

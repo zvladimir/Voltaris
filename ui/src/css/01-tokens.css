@@ -1,0 +1,291 @@
+/* ---------------------------------------------------------------- tokens */
+/* The colours, spacing and radii follow the Voltaris design system (design-system/tokens.json): `bg` is the window
+   behind the panels, `canvas` the schematic and every input, `panel` the bars and panels, `panel-2` chips and quiet
+   buttons. The roles are colour plus a word or icon, never colour alone. */
+:root {
+  --bg: #eeece7;
+  --canvas: #f6f5f1;
+  --dots: #d2cec4;
+  --fg: #26282c;
+  --muted: #5b5f67;
+  --panel: #e8e6e0;
+  --panel-2: #dedbd3;
+  --border: #c9c5ba;
+  --accent: #2c5bc4;
+  --accent-soft: #dde4f3;
+  --on-accent: #ffffff;
+  --wire: #2b7a4b;
+  --danger: #b3261e;
+  --donate: #c9332f;
+  --warn: #9a5b00;
+  --warn-text: #7d4b00;
+  --ok: #1f6f43;
+  --kind-source: #c46a08;
+  --kind-converter: #2c5bc4;
+  --kind-load: #6f42c1;
+  --kind-passive: #5f6b7c;
+  --hover: rgba(60, 45, 20, 0.07);
+  --shadow-raised: 0 1px 2px rgba(60, 45, 20, 0.14), 0 4px 14px rgba(60, 45, 20, 0.08);
+  --kind-pass: var(--kind-passive);
+  --block-bg: #fbfaf6;
+  --row: 28px; /* height of a field row */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 16px;
+  --space-8: 22px;
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 8px;
+  --radius-chip: 9px;
+  --radius-pill: 999px;
+  --toolbar-h: 62px;
+  --tabs-h: 36px;
+  --status-h: 28px;
+  --font-sans: system-ui, "Noto Sans", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "DejaVu Sans Mono", monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #14161a;
+    --canvas: #101216;
+    --dots: #2b3038;
+    --fg: #e6e8eb;
+    --muted: #9aa4b2;
+    --panel: #1d2026;
+    --panel-2: #262a32;
+    --border: #3a3f47;
+    --accent: #6ea0ff;
+    --accent-soft: #1f2c47;
+    --on-accent: #0b1020;
+    --wire: #4ade80;
+    --danger: #ff7b72;
+    --donate: #ea5f5b;
+    --warn: #e3b341;
+    --warn-text: #e3b341;
+    --ok: #4ade80;
+    --kind-source: #f59e0b;
+    --kind-converter: #60a5fa;
+    --kind-load: #a78bfa;
+    --kind-passive: #94a3b8;
+    --hover: rgba(255, 255, 255, 0.08);
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+    --block-bg: var(--panel);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eeece7;
+  --canvas: #f6f5f1;
+  --dots: #d2cec4;
+  --fg: #26282c;
+  --muted: #5b5f67;
+  --panel: #e8e6e0;
+  --panel-2: #dedbd3;
+  --border: #c9c5ba;
+  --accent: #2c5bc4;
+  --accent-soft: #dde4f3;
+  --on-accent: #ffffff;
+  --wire: #2b7a4b;
+  --danger: #b3261e;
+  --donate: #c9332f;
+  --warn: #9a5b00;
+  --warn-text: #7d4b00;
+  --ok: #1f6f43;
+  --kind-source: #c46a08;
+  --kind-converter: #2c5bc4;
+  --kind-load: #6f42c1;
+  --kind-passive: #5f6b7c;
+  --hover: rgba(60, 45, 20, 0.07);
+  --shadow-raised: 0 1px 2px rgba(60, 45, 20, 0.14), 0 4px 14px rgba(60, 45, 20, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161a;
+  --canvas: #101216;
+  --dots: #2b3038;
+  --fg: #e6e8eb;
+  --muted: #9aa4b2;
+  --panel: #1d2026;
+  --panel-2: #262a32;
+  --border: #3a3f47;
+  --accent: #6ea0ff;
+  --accent-soft: #1f2c47;
+  --on-accent: #0b1020;
+  --wire: #4ade80;
+  --danger: #ff7b72;
+  --donate: #ea5f5b;
+  --warn: #e3b341;
+  --warn-text: #e3b341;
+  --ok: #4ade80;
+  --kind-source: #f59e0b;
+  --kind-converter: #60a5fa;
+  --kind-load: #a78bfa;
+  --kind-passive: #94a3b8;
+  --hover: rgba(255, 255, 255, 0.08);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --block-bg: var(--panel);
+}
+
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --canvas: #080c18;
+  --dots: #1c2644;
+  --fg: #dbe4ff;
+  --muted: #9aa8cc;
+  --panel: #121a30;
+  --panel-2: #1b2542;
+  --border: #2c3a63;
+  --accent: #7aa2ff;
+  --accent-soft: #1a2850;
+  --on-accent: #0b1020;
+  --wire: #5eead4;
+  --danger: #ff8b8b;
+  --donate: #ea5f5b;
+  --warn: #f2c14e;
+  --warn-text: #f2c14e;
+  --ok: #5eead4;
+  --kind-source: #f5a524;
+  --kind-converter: #7aa2ff;
+  --kind-load: #c4a7ff;
+  --kind-passive: #9db0d6;
+  --hover: rgba(255, 255, 255, 0.08);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --block-bg: var(--panel);
+}
+
+:root[data-theme="nord"] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --canvas: #2a2f3a;
+  --dots: #3f4757;
+  --fg: #eceff4;
+  --muted: #a9b4c4;
+  --panel: #3b4252;
+  --panel-2: #434c5e;
+  --border: #4c566a;
+  --accent: #88c0d0;
+  --accent-soft: #3a4d5c;
+  --on-accent: #2e3440;
+  --wire: #a3be8c;
+  --danger: #e5959d;
+  --donate: #e5818b;
+  --warn: #ebcb8b;
+  --warn-text: #ebcb8b;
+  --ok: #a3be8c;
+  --kind-source: #d08770;
+  --kind-converter: #81a1c1;
+  --kind-load: #b48ead;
+  --kind-passive: #9aa5b8;
+  --hover: rgba(255, 255, 255, 0.08);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --block-bg: var(--panel);
+}
+
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #ebe2cc;
+  --canvas: #fffaf0;
+  --dots: #d8cba9;
+  --fg: #3b2f20;
+  --muted: #6b5a41;
+  --panel: #f1e8d4;
+  --panel-2: #e7dcc2;
+  --border: #cdbf9f;
+  --accent: #b45309;
+  --accent-soft: #f2dfc2;
+  --on-accent: #ffffff;
+  --wire: #166534;
+  --danger: #b91c1c;
+  --donate: #b3342f;
+  --warn: #92400e;
+  --warn-text: #7c3a0a;
+  --ok: #166534;
+  --kind-source: #b45309;
+  --kind-converter: #1d4ed8;
+  --kind-load: #6d28d9;
+  --kind-passive: #6b6252;
+  --hover: rgba(60, 40, 10, 0.07);
+  --shadow-raised: 0 1px 2px rgba(60, 40, 10, 0.16), 0 4px 14px rgba(60, 40, 10, 0.08);
+  --block-bg: #fffdf6;
+}
+
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --canvas: #000000;
+  --dots: #3a3a3a;
+  --fg: #ffffff;
+  --muted: #d6d6d6;
+  --panel: #0a0a0a;
+  --panel-2: #1c1c1c;
+  --border: #9a9a9a;
+  --accent: #ffd400;
+  --accent-soft: #3a3300;
+  --on-accent: #000000;
+  --wire: #00ff7f;
+  --danger: #ff6b6b;
+  --donate: #ff6b6b;
+  --warn: #ffb000;
+  --warn-text: #ffb000;
+  --ok: #00ff7f;
+  --kind-source: #ffb000;
+  --kind-converter: #4da3ff;
+  --kind-load: #d6a4ff;
+  --kind-passive: #d6d6d6;
+  --hover: rgba(255, 255, 255, 0.14);
+  --shadow-raised: none;
+  --block-bg: var(--panel);
+}
+
+.canvas .react-flow {
+  --xy-background-color-props: var(--canvas);
+  --xy-background-pattern-color-props: var(--grid, var(--dots));
+  --xy-controls-button-background-color-props: var(--panel);
+  --xy-controls-button-background-color-hover-props: var(--panel-2);
+  --xy-controls-button-color-props: var(--fg);
+  --xy-controls-button-color-hover-props: var(--fg);
+  --xy-controls-button-border-color-props: var(--border);
+  --xy-minimap-background-color-props: var(--panel);
+  --xy-minimap-mask-background-color-props: color-mix(in srgb, var(--canvas) 70%, transparent);
+  --xy-minimap-node-background-color-props: var(--border);
+  --xy-edge-stroke-default: var(--wire);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.hint,
+small.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.bad {
+  color: var(--danger);
+}
+
+.warn {
+  color: var(--warn-text);
+}

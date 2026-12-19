@@ -1,0 +1,706 @@
+(
+  format_version: 2,
+  project: (
+    name: "Rover power tree",
+    blocks: [
+      (
+        id: "1b0fc54e-efa8-4e52-925d-7d2014c3595c",
+        kind: Load,
+        name: "MCU",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.00001,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 0.3,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "v_in_max": 3.6,
+          "v_in_min": 3.0,
+        },
+        ranges: {
+          "power": (
+            min: 0.05,
+            max: 0.6,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("1f5d203d-3891-4027-a091-9f4a63a5cfac"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "366fd177-9e98-476f-9d63-89a7b3b71b06",
+        kind: HotSwap,
+        name: "Hot-swap",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "ilimit": 8.0,
+          "ramp": 0.002,
+          "ron": 0.01,
+          "uvlo": 9.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 9.0,
+          "p_loss_max": 2.0,
+          "v_in_max": 16.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.hotswap",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "6362005e-b428-406a-8ae8-1ed5b012c968",
+        kind: Load,
+        name: "Motors",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 1.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {
+          "power": "motor_power",
+        },
+        limits: {},
+        ranges: {
+          "power": (
+            min: 20.0,
+            max: 45.0,
+          ),
+        },
+        component: Some((
+          id: "load.constant-power",
+          version: 1,
+        )),
+        profile: Some("c2028104-412f-4cb5-a97b-367ddae0ffd9"),
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "63a6a67b-e537-4143-b1dc-eece8b7a0323",
+        kind: Converter,
+        name: "LDO 3V3",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.0,
+          "cout": 0.000001,
+          "efficiency": 0.9,
+          "rout": 0.05,
+          "vout": 3.3,
+        },
+        curves: [],
+        formulas: {
+          "efficiency": "min(1, vout / Vin)",
+        },
+        limits: {
+          "i_out_max": 0.5,
+          "p_loss_max": 1.0,
+          "v_in_max": 12.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.ldo",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "6c8abb64-a5be-49f0-ad9c-1cf14cc851f7",
+        kind: Load,
+        name: "LED strip",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.3,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 0.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {},
+        component: Some((
+          id: "load.constant-current",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "6f9111ac-711c-4959-85f7-c64e16d86118",
+        kind: Source,
+        name: "Battery 4S",
+        ports: [
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "resistance": 0.1,
+          "voltage": 12.0,
+        },
+        curves: [],
+        formulas: {
+          "voltage": "vbat",
+        },
+        limits: {
+          "i_out_max": 10.0,
+        },
+        ranges: {
+          "voltage": (
+            min: 12.0,
+            max: 16.8,
+          ),
+        },
+        component: Some((
+          id: "source.ideal",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "a55dff11-3157-4c65-9fad-9009238bc0a8",
+        kind: Converter,
+        name: "Buck 5V",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "cin": 0.00001,
+          "cout": 0.000047,
+          "efficiency": 0.9,
+          "rout": 0.01,
+          "vout": 5.0,
+        },
+        curves: [
+          (
+            vin: 12.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.62,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.85,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.92,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.9,
+              ),
+            ],
+          ),
+          (
+            vin: 24.0,
+            points: [
+              (
+                iout: 0.01,
+                eta: 0.55,
+              ),
+              (
+                iout: 0.1,
+                eta: 0.8,
+              ),
+              (
+                iout: 1.0,
+                eta: 0.9,
+              ),
+              (
+                iout: 3.0,
+                eta: 0.88,
+              ),
+            ],
+          ),
+        ],
+        formulas: {},
+        limits: {
+          "i_out_max": 3.0,
+          "v_in_max": 28.0,
+          "v_in_min": 4.5,
+        },
+        ranges: {},
+        component: Some((
+          id: "converter.buck-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "c388e5c0-efbf-43b0-bf3a-a886e162a0d5",
+        kind: Cable,
+        name: "Main cable",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+          (
+            name: "out",
+            direction: Out,
+          ),
+        ],
+        params: {
+          "inductance": 0.000002,
+          "resistance": 0.03,
+        },
+        curves: [],
+        formulas: {},
+        limits: {
+          "i_in_max": 10.0,
+        },
+        ranges: {},
+        component: Some((
+          id: "passive.cable-generic",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+      (
+        id: "f2439cd0-241d-4df2-9e8e-681e6dfa07af",
+        kind: Load,
+        name: "Sensors",
+        ports: [
+          (
+            name: "in",
+            direction: In,
+          ),
+        ],
+        params: {
+          "capacitance": 0.0,
+          "current": 0.0,
+          "esr": 0.0,
+          "power": 0.0,
+          "resistance": 100.0,
+        },
+        curves: [],
+        formulas: {},
+        limits: {},
+        ranges: {},
+        component: Some((
+          id: "load.resistive",
+          version: 1,
+        )),
+        profile: None,
+        custom: None,
+        geometry: None,
+        group: None,
+        twin: None,
+      ),
+    ],
+    wires: [
+      (
+        id: "0b7edd8b-30af-456c-ac6b-f13e430c45ef",
+        from: (
+          block: "a55dff11-3157-4c65-9fad-9009238bc0a8",
+          port: "out",
+        ),
+        to: (
+          block: "63a6a67b-e537-4143-b1dc-eece8b7a0323",
+          port: "in",
+        ),
+      ),
+      (
+        id: "1e467511-d709-48b4-9eb5-4fcc4289bcc5",
+        from: (
+          block: "a55dff11-3157-4c65-9fad-9009238bc0a8",
+          port: "out",
+        ),
+        to: (
+          block: "f2439cd0-241d-4df2-9e8e-681e6dfa07af",
+          port: "in",
+        ),
+      ),
+      (
+        id: "31578f17-ca21-48e9-a2fe-a39f4d026d8d",
+        from: (
+          block: "366fd177-9e98-476f-9d63-89a7b3b71b06",
+          port: "out",
+        ),
+        to: (
+          block: "c388e5c0-efbf-43b0-bf3a-a886e162a0d5",
+          port: "in",
+        ),
+      ),
+      (
+        id: "3455757f-d413-4850-ba63-8ff90ccd68fa",
+        from: (
+          block: "c388e5c0-efbf-43b0-bf3a-a886e162a0d5",
+          port: "out",
+        ),
+        to: (
+          block: "6362005e-b428-406a-8ae8-1ed5b012c968",
+          port: "in",
+        ),
+      ),
+      (
+        id: "65a6d484-392d-42cf-9ec7-6a9d15e98f0d",
+        from: (
+          block: "a55dff11-3157-4c65-9fad-9009238bc0a8",
+          port: "out",
+        ),
+        to: (
+          block: "6c8abb64-a5be-49f0-ad9c-1cf14cc851f7",
+          port: "in",
+        ),
+      ),
+      (
+        id: "8b4f9d2e-a40c-43a0-acc9-82ed49b53616",
+        from: (
+          block: "63a6a67b-e537-4143-b1dc-eece8b7a0323",
+          port: "out",
+        ),
+        to: (
+          block: "1b0fc54e-efa8-4e52-925d-7d2014c3595c",
+          port: "in",
+        ),
+      ),
+      (
+        id: "ba8b38c5-3771-4708-ae8b-e3c648230f65",
+        from: (
+          block: "c388e5c0-efbf-43b0-bf3a-a886e162a0d5",
+          port: "out",
+        ),
+        to: (
+          block: "a55dff11-3157-4c65-9fad-9009238bc0a8",
+          port: "in",
+        ),
+      ),
+      (
+        id: "fa4c060d-4942-4723-9410-dd190d39a31c",
+        from: (
+          block: "6f9111ac-711c-4959-85f7-c64e16d86118",
+          port: "out",
+        ),
+        to: (
+          block: "366fd177-9e98-476f-9d63-89a7b3b71b06",
+          port: "in",
+        ),
+      ),
+    ],
+    layout: {
+      "0857d2fb-8d4c-48b1-8d08-ca5e3ba5d8e7": (
+        x: 0.0,
+        y: 330.0,
+      ),
+      "1b0fc54e-efa8-4e52-925d-7d2014c3595c": (
+        x: 1150.0,
+        y: 40.0,
+      ),
+      "366fd177-9e98-476f-9d63-89a7b3b71b06": (
+        x: 230.0,
+        y: 140.0,
+      ),
+      "3e884adc-f0a4-4ca5-90a9-ee0aedd4ab19": (
+        x: 750.0,
+        y: 500.0,
+      ),
+      "6362005e-b428-406a-8ae8-1ed5b012c968": (
+        x: 690.0,
+        y: 330.0,
+      ),
+      "63a6a67b-e537-4143-b1dc-eece8b7a0323": (
+        x: 920.0,
+        y: 40.0,
+      ),
+      "6c8abb64-a5be-49f0-ad9c-1cf14cc851f7": (
+        x: 920.0,
+        y: 280.0,
+      ),
+      "6f9111ac-711c-4959-85f7-c64e16d86118": (
+        x: 0.0,
+        y: 140.0,
+      ),
+      "a55dff11-3157-4c65-9fad-9009238bc0a8": (
+        x: 690.0,
+        y: 40.0,
+      ),
+      "c15a8e40-c4d5-4c45-a0c3-b05f2bd94523": (
+        x: 0.0,
+        y: -170.0,
+      ),
+      "c388e5c0-efbf-43b0-bf3a-a886e162a0d5": (
+        x: 460.0,
+        y: 140.0,
+      ),
+      "f2439cd0-241d-4df2-9e8e-681e6dfa07af": (
+        x: 920.0,
+        y: 170.0,
+      ),
+    },
+    variables: [
+      (
+        name: "motor_power",
+        value: 30.0,
+        unit: "W",
+      ),
+      (
+        name: "vbat",
+        value: 14.8,
+        unit: "V",
+      ),
+    ],
+    scenarios: [
+      (
+        id: "420c1524-a3ef-4f32-ac34-9da9ad6ba2d4",
+        name: "High load",
+        picks: [
+          (
+            block: "6362005e-b428-406a-8ae8-1ed5b012c968",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "1b0fc54e-efa8-4e52-925d-7d2014c3595c",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+      ),
+      (
+        id: "559cdc95-0223-4190-bf71-ace2dc9d408e",
+        name: "Worst case",
+        picks: [
+          (
+            block: "6f9111ac-711c-4959-85f7-c64e16d86118",
+            key: "voltage",
+            pick: Min,
+          ),
+          (
+            block: "6362005e-b428-406a-8ae8-1ed5b012c968",
+            key: "power",
+            pick: Max,
+          ),
+          (
+            block: "1b0fc54e-efa8-4e52-925d-7d2014c3595c",
+            key: "power",
+            pick: Max,
+          ),
+        ],
+        profiles: [],
+      ),
+      (
+        id: "9d946c8a-d202-4167-92f7-4420082b96c6",
+        name: "Low battery",
+        picks: [
+          (
+            block: "6f9111ac-711c-4959-85f7-c64e16d86118",
+            key: "voltage",
+            pick: Min,
+          ),
+        ],
+        profiles: [],
+      ),
+    ],
+    components: [],
+    profiles: [
+      (
+        id: "1f5d203d-3891-4027-a091-9f4a63a5cfac",
+        name: "MCU sleep / active",
+        quantity: Power,
+        shape: States(
+          states: [
+            (
+              name: "sleep",
+              value: 0.05,
+            ),
+            (
+              name: "active",
+              value: 0.5,
+            ),
+          ],
+          sequence: [
+            (
+              state: 0,
+              duration: 1.5,
+            ),
+            (
+              state: 1,
+              duration: 0.5,
+            ),
+          ],
+          repeat: true,
+        ),
+      ),
+      (
+        id: "c2028104-412f-4cb5-a97b-367ddae0ffd9",
+        name: "Motor run",
+        quantity: Power,
+        shape: Table(
+          points: [
+            (
+              t: 0.0,
+              value: 2.0,
+            ),
+            (
+              t: 2.0,
+              value: 30.0,
+            ),
+            (
+              t: 6.0,
+              value: 45.0,
+            ),
+            (
+              t: 6.5,
+              value: 30.0,
+            ),
+            (
+              t: 8.0,
+              value: 2.0,
+            ),
+          ],
+          interpolation: Step,
+        ),
+      ),
+    ],
+    charts: [
+      (
+        id: "3e884adc-f0a4-4ca5-90a9-ee0aedd4ab19",
+        title: "System power (Timeline)",
+        source: Timeline,
+        unit: W,
+        series: [
+          (
+            block: None,
+            quantity: PSources,
+          ),
+          (
+            block: None,
+            quantity: PLoads,
+          ),
+          (
+            block: None,
+            quantity: PLoss,
+          ),
+        ],
+        width: 480.0,
+        height: 260.0,
+      ),
+    ],
+    tables: [
+      (
+        id: "0857d2fb-8d4c-48b1-8d08-ca5e3ba5d8e7",
+        title: "Operating point",
+        blocks: [
+          "6f9111ac-711c-4959-85f7-c64e16d86118",
+          "366fd177-9e98-476f-9d63-89a7b3b71b06",
+          "c388e5c0-efbf-43b0-bf3a-a886e162a0d5",
+          "a55dff11-3157-4c65-9fad-9009238bc0a8",
+          "63a6a67b-e537-4143-b1dc-eece8b7a0323",
+          "f2439cd0-241d-4df2-9e8e-681e6dfa07af",
+          "6c8abb64-a5be-49f0-ad9c-1cf14cc851f7",
+          "6362005e-b428-406a-8ae8-1ed5b012c968",
+          "1b0fc54e-efa8-4e52-925d-7d2014c3595c",
+        ],
+        system: true,
+        columns: [
+          VIn,
+          IIn,
+          PIn,
+          PLoss,
+          Eta,
+        ],
+        width: 520.0,
+        height: 300.0,
+      ),
+    ],
+    texts: [
+      (
+        id: "c15a8e40-c4d5-4c45-a0c3-b05f2bd94523",
+        text: "# Rover power tree\nBattery **{vbat}** through a hot-swap and a cable to a 5 V buck and the motors.\n- System efficiency: **{system#eta}**\n- Cable loss: {\"Main cable\"#p_loss}\n- Motors: {Motors.power}\nTry the *Timeline*, *Transient* and *Scenarios* panels.",
+        font_size: 14.0,
+        width: 560.0,
+        height: 170.0,
+      ),
+    ],
+    groups: [],
+  ),
+)

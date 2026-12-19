@@ -1,0 +1,10 @@
+/* The styles of the window, in the order they cascade. Each file is a part of the window. */
+@import "./css/01-tokens.css";
+@import "./css/02-controls.css";
+@import "./css/03-layout.css";
+@import "./css/04-canvas.css";
+@import "./css/05-bars-and-widgets.css";
+@import "./css/06-settings-and-groups.css";
+@import "./css/07-topbar-and-panels.css";
+@import "./css/08-overlays-and-dialogs.css";
+@import "./css/09-overflow-row.css";

@@ -1,0 +1,21 @@
+{
+  "id": "passive.diode",
+  "version": 1,
+  "name": {
+    "en": "Diode",
+    "ru": "Диод",
+    "eo": "Diodo"
+  },
+  "category": "Passive",
+  "kind": "Oring",
+  "params": {
+    "vf": 0.0,
+    "ron": 0.0
+  },
+  "limits": {},
+  "note": {
+    "en": "Conducts from IN to OUT only. Set the forward voltage (at 1 A) and the on-resistance: 0.7 V / 50 mOhm is a silicon diode, 0.3 V / 10 mOhm a Schottky, 0.05 V / 5 mOhm an ideal diode.",
+    "ru": "Проводит только от IN к OUT. Задайте прямое напряжение (при 1 А) и сопротивление в открытом состоянии: 0,7 В / 50 мОм — кремниевый диод, 0,3 В / 10 мОм — Шоттки, 0,05 В / 5 мОм — идеальный диод.",
+    "eo": "Konduktas nur de IN al OUT. Agordu la direkton tension (je 1 A) kaj la enan rezistancon: 0.7 V / 50 mΩ estas silicia diodo, 0.3 V / 10 mΩ Schottky, 0.05 V / 5 mΩ ideala diodo."
+  }
+}

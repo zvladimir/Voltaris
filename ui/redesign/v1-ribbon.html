@@ -1,0 +1,360 @@
+<!doctype html>
+<!-- A picture of a possible interface, nothing works here: no scripts, no data (branch ui/redesign). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voltaris design: Ribbon with tabs</title>
+<style>
+  :root {
+    --bg:#f4f5f7; --canvas:#ffffff; --dots:#cfd4dc; --fg:#1b1f24; --muted:#566070;
+    --panel:#f3f5f9; --panel-2:#e2e5ea; --border:#c5cad3; --accent:#2563eb; --accent-soft:#dbe6fd;
+    --wire:#0f7b3f; --danger:#c62828; --donate:#d33431; --warn:#a86400; --ok:#0f7b3f;
+    --kind-source:#d97706; --kind-converter:#2563eb; --kind-load:#7c3aed;
+    --hover:rgb(0 0 0 / 7%); --shadow:0 1px 2px rgb(0 0 0 / 14%), 0 4px 14px rgb(0 0 0 / 8%);
+    color-scheme: light;
+    --ribbon:#f7f9fc;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side-w, 340px);
+    grid-template-rows: auto minmax(0, 1fr);
+    background: var(--bg); color: var(--fg);
+    font: 13px/1.4 var(--font, system-ui, "Noto Sans", "Segoe UI", sans-serif);
+    overflow: hidden;
+  }
+  .top { grid-column: 1 / -1; }
+  svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4;
+          stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  button { font: inherit; color: inherit; cursor: default; }
+  .spacer { flex: 1; }
+  .rad { position: absolute; opacity: 0; pointer-events: none; }
+  .logo { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+          background: var(--accent); color: var(--on-accent, #fff); flex: none; }
+  .logo svg { width: 21px; height: 21px; stroke-width: 1.8; }
+  /* ---- The work field ---- */
+  .field {
+    position: relative; overflow: hidden;
+    background-color: var(--canvas);
+    background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wires path { fill: none; stroke: var(--wire); stroke-width: 2; }
+  .wires circle { fill: var(--wire); }
+
+  .block {
+    position: absolute; width: 160px; height: 76px;
+    padding: 9px 12px 0 14px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+  .block::before {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px;
+    border-radius: 0 3px 3px 0; background: var(--kind);
+  }
+  .block b { display: block; font-size: 13px; }
+  .block small { display: block; color: var(--muted); font-size: 12px; }
+  .block .val { margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .block .val i { font-style: normal; color: var(--muted); }
+  .block.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .block.src { --kind: var(--kind-source); }
+  .block.conv { --kind: var(--kind-converter); }
+  .block.load { --kind: var(--kind-load); }
+  .port {
+    position: absolute; top: 31px; width: 12px; height: 12px;
+    border: 2px solid var(--wire); border-radius: 50%; background: var(--canvas);
+  }
+  .port.in { left: -7px; }
+  .port.out { right: -7px; }
+  .badge {
+    position: absolute; right: 8px; top: 8px;
+    padding: 0 6px; border-radius: 9px; font-size: 11px;
+    background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn);
+  }
+
+  .zoom {
+    position: absolute; left: 14px; bottom: 14px;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    background: var(--panel); box-shadow: var(--shadow);
+  }
+  .zoom span { width: 34px; height: 32px; display: grid; place-items: center; font-size: 17px; color: var(--muted); }
+  .zoom span + span { border-top: 1px solid var(--border); }
+
+  .totals {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; gap: 22px; padding: 8px 18px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--panel); box-shadow: var(--shadow);
+    font-variant-numeric: tabular-nums;
+  }
+  .totals { white-space: nowrap; }
+  .totals span { color: var(--muted); }
+  .totals b { margin-left: 4px; color: var(--fg); }
+
+  /* ---- The right panel: always there, cannot be hidden ---- */
+  .side {
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--panel); border-left: 1px solid var(--border);
+  }
+  .side-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border); }
+  .side-head small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+  .side-head h2 { display: flex; align-items: center; gap: 8px; margin: 3px 0 0; font-size: 16px; }
+  .chip {
+    padding: 1px 8px; border-radius: 9px; font-size: 11px; font-weight: 600;
+    background: color-mix(in srgb, var(--kind-converter) 20%, transparent); color: var(--kind-converter);
+  }
+
+  .side-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 16px 16px; }
+  .sec { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .sec:last-child { border-bottom: none; }
+  .sec h3 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+  .row { display: grid; grid-template-columns: 1fr 128px; align-items: center; gap: 10px; min-height: 30px; }
+  .row label { color: var(--fg); }
+  .field-box {
+    height: 28px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 9px; border: 1px solid var(--border); border-radius: 5px;
+    background: var(--canvas); font-variant-numeric: tabular-nums;
+  }
+  .field-box i { font-style: normal; color: var(--muted); }
+  .field-box.focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--canvas); }
+  .stat span { display: block; color: var(--muted); font-size: 11px; }
+  .stat b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .stat b i { font-style: normal; font-size: 12px; font-weight: 400; color: var(--muted); }
+
+  .meter { height: 6px; margin-top: 8px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+  .meter div { height: 100%; width: 92%; background: var(--ok); }
+  .note { margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+  .finding {
+    display: flex; gap: 9px; padding: 9px 10px; border-radius: 7px;
+    background: color-mix(in srgb, var(--warn) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  }
+  .finding svg { width: 18px; height: 18px; color: var(--warn); margin-top: 1px; }
+  .finding b { display: block; }
+  .finding span { color: var(--muted); font-size: 12px; }
+
+  .side-foot {
+    display: flex; align-items: center; gap: 10px; padding: 9px 16px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
+  }
+  .side-foot .ok { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+
+
+  :root { --side-w: 330px; --font: "Segoe UI", system-ui, "Noto Sans", sans-serif; }
+  .titlebar { display: flex; align-items: center; gap: 18px; height: 46px; padding: 0 12px;
+              background: #1e3a5f; color: #fff; }
+  .titlebar .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; }
+  .titlebar .brand span { opacity: .7; font-size: 13px; }
+  .titlebar .logo { background: #fff; color: #1e3a5f; width: 28px; height: 28px; }
+  .tabs { display: flex; align-self: stretch; margin-left: 10px; }
+  .tabs label { display: grid; place-items: center; padding: 0 16px; margin-top: 8px;
+                border-radius: 6px 6px 0 0; color: #cfe0f7; }
+  .tabs label:hover { background: rgb(255 255 255 / 10%); }
+  #t1:checked ~ .top label[for=t1], #t2:checked ~ .top label[for=t2], #t3:checked ~ .top label[for=t3] {
+    background: var(--ribbon); color: var(--fg); font-weight: 600; }
+  .calc { display: flex; align-items: center; gap: 12px; }
+  .calc label { display: flex; align-items: center; gap: 6px; color: #cfe0f7; }
+  .calc .sel { height: 26px; padding: 0 10px; display: flex; align-items: center; gap: 10px;
+               border-radius: 5px; background: rgb(255 255 255 / 12%); color: #fff; }
+  .go { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 16px; border: none;
+        border-radius: 6px; background: #22c55e; color: #052e16; font-weight: 700; }
+  .go svg { width: 16px; height: 16px; stroke-width: 2; }
+  .ribbon { display: flex; align-items: stretch; height: 92px; padding: 6px 10px 0;
+            background: var(--ribbon); border-bottom: 1px solid var(--border); }
+  .pane { display: none; align-items: stretch; }
+  #t1:checked ~ .top .p1, #t2:checked ~ .top .p2, #t3:checked ~ .top .p3 { display: flex; }
+  .grp { display: flex; flex-direction: column; padding: 0 8px; }
+  .grp + .grp, .app { border-left: 1px solid var(--border); }
+  .grp .btns { display: flex; flex: 1; align-items: center; }
+  .grp .cap { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0 4px; }
+  .app { display: flex; flex-direction: column; padding: 0 0 0 8px; margin-left: auto; }
+  .app .btns { display: flex; flex: 1; align-items: center; }
+  .app .cap { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0 4px; }
+  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+         min-width: 54px; height: 58px; padding: 0 5px; border: 1px solid transparent; border-radius: 5px;
+         background: none; font-size: 12px; white-space: nowrap; }
+  .btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .btn svg.i { width: 24px; height: 24px; }
+  .btn.off { opacity: .4; } .btn.on { background: var(--accent-soft); border-color: var(--accent); }
+  .btn.donate, .btn.donate svg { color: var(--donate); }
+  .side { background: #fff; }
+  .side-head { background: var(--ribbon); }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="new" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3M8 7.5v4M6 9.5h4"/></symbol>
+    <symbol id="open" viewBox="0 0 16 16"><path d="M1.5 3.5h4l1.5 1.5h7v8h-12.5z"/></symbol>
+    <symbol id="save" viewBox="0 0 16 16"><path d="M2.5 2.5h9l2 2v9h-11z"/><path d="M5 2.5v3.5h5V2.5M5 13.5v-4h6v4"/></symbol>
+    <symbol id="saveas" viewBox="0 0 16 16"><path d="M2.5 2.5h7M2.5 2.5v11h11V9"/><path d="M5 13.5v-4h4"/><path d="M12 1.5v5M9.5 4h5"/></symbol>
+    <symbol id="undo" viewBox="0 0 16 16"><path d="M5 4 2 7l3 3"/><path d="M2 7h7a4 4 0 0 1 0 8H5"/></symbol>
+    <symbol id="redo" viewBox="0 0 16 16"><path d="m11 4 3 3-3 3"/><path d="M14 7H7a4 4 0 0 0 0 8h4"/></symbol>
+    <symbol id="play" viewBox="0 0 16 16"><path d="M4.5 2.5v11l9-5.5z"/></symbol>
+    <symbol id="library" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></symbol>
+    <symbol id="chart" viewBox="0 0 16 16"><path d="M2 2v12h12"/><path d="M4.5 10.5l3-3.5 2.5 2L13 4.5"/></symbol>
+    <symbol id="export" viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3"/><path d="M3 9v5h10V9"/></symbol>
+    <symbol id="bug" viewBox="0 0 16 16"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M6.5 5a1.5 1.5 0 0 1 3 0M2 7.5h3M11 7.5h3M2.5 12 5 10.5M13.5 12 11 10.5M2.5 3.5 5 5.5M13.5 3.5 11 5.5M5 9h6"/></symbol>
+    <symbol id="gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></symbol>
+    <symbol id="heart" viewBox="0 0 16 16"><path d="M8 13.5S2 9.8 2 5.9A3.1 3.1 0 0 1 8 4.6a3.1 3.1 0 0 1 6 1.3c0 3.9-6 7.6-6 7.6z"/></symbol>
+    <symbol id="warn" viewBox="0 0 16 16"><path d="M8 2 1.5 13.5h13z"/><path d="M8 6.5v3.5M8 11.8v.4"/></symbol>
+    <symbol id="cut" viewBox="0 0 16 16"><circle cx="4.5" cy="12" r="2"/><circle cx="11.5" cy="12" r="2"/><path d="M5.5 10.2 11 2M10.5 10.2 5 2"/></symbol>
+    <symbol id="copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5v-3a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
+    <symbol id="paste" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11" rx="1.2"/><path d="M6 3V2h4v1M6 7h4M6 10h4"/></symbol>
+    <symbol id="trash" viewBox="0 0 16 16"><path d="M2.5 4.5h11M6 4.5V2.5h4v2M4 4.5l.7 9h6.6l.7-9"/><path d="M6.5 7v4M9.5 7v4"/></symbol>
+    <symbol id="align" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1.2"/><path d="M2 6h12M2 10h12M6 2v12M10 2v12"/></symbol>
+    <symbol id="group" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" stroke-dasharray="2 2"/><rect x="4" y="5" width="3.5" height="3.5" rx="0.6"/><rect x="9" y="8" width="3.5" height="3.5" rx="0.6"/></symbol>
+    <symbol id="clone" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="8.5" height="8.5" rx="1.2" stroke-dasharray="2 2"/><rect x="6" y="6" width="8.5" height="8.5" rx="1.2" stroke-dasharray="2 2"/></symbol>
+    <symbol id="ungroup" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 4.2h3.3v3.3M4.2 9v3.3h3.3"/></symbol>
+    <symbol id="table" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.2"/><path d="M2 6.5h12M2 9.8h12M6.5 3v10"/></symbol>
+    <symbol id="text" viewBox="0 0 16 16"><path d="M3 4V3h10v1M8 3v10M6 13h4"/></symbol>
+    <symbol id="search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></symbol>
+    <symbol id="profiles" viewBox="0 0 16 16"><path d="M2 12h3V5h3v5h3V3h3"/></symbol>
+    <symbol id="timeline" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></symbol>
+    <symbol id="transient" viewBox="0 0 16 16"><path d="M1.5 8c1.5-5 3-5 4 0s2.500 5 4 0 2-5 5 0"/></symbol>
+    <symbol id="scenarios" viewBox="0 0 16 16"><path d="M8 2 2 5l6 3 6-3z"/><path d="m2 8 6 3 6-3M2 11l6 3 6-3"/></symbol>
+    <symbol id="sweeps" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5" cy="4" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="7" cy="12" r="1.5"/></symbol>
+    <symbol id="spice" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6.5 1.5v2.500M9.5 1.500v2.500M6.5 12v2.500M9.5 12v2.500M1.5 6.500h2.500M1.5 9.500h2.500M12 6.500h2.500M12 9.500h2.500"/></symbol>
+    <symbol id="bolt" viewBox="0 0 16 16"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/></symbol>
+  </defs>
+</svg>
+
+<input class="rad" type="radio" name="tab" id="t1" checked />
+<input class="rad" type="radio" name="tab" id="t2" />
+<input class="rad" type="radio" name="tab" id="t3" />
+<header class="top">
+  <div class="titlebar">
+    <div class="brand"><div class="logo"><svg class="i"><use href="#bolt"/></svg></div><b>Voltaris</b><span>rover.voltaris ●</span></div>
+    <nav class="tabs"><label for="t1">Home</label><label for="t2">Insert</label><label for="t3">Analysis</label></nav>
+    <div class="spacer"></div>
+    <div class="calc"><label><input type="checkbox" checked /> Auto</label>
+      <div class="sel">Nominal <i style="font-style:normal">▾</i></div>
+      <button class="go"><svg class="i"><use href="#play"/></svg>Calculate</button></div>
+  </div>
+  <div class="ribbon">
+    <div class="pane p1">
+      <div class="grp"><div class="btns"><button class="btn " title="New"><svg class="i"><use href="#new"/></svg><span>New</span></button><button class="btn " title="Open"><svg class="i"><use href="#open"/></svg><span>Open</span></button><button class="btn " title="Save"><svg class="i"><use href="#save"/></svg><span>Save</span></button><button class="btn " title="Save as"><svg class="i"><use href="#saveas"/></svg><span>Save as</span></button><button class="btn " title="Export"><svg class="i"><use href="#export"/></svg><span>Export</span></button></div><div class="cap">File</div></div>
+      <div class="grp"><div class="btns"><button class="btn off" title="Undo"><svg class="i"><use href="#undo"/></svg><span>Undo</span></button><button class="btn off" title="Redo"><svg class="i"><use href="#redo"/></svg><span>Redo</span></button></div><div class="cap">History</div></div>
+      <div class="grp"><div class="btns"><button class="btn " title="Cut"><svg class="i"><use href="#cut"/></svg><span>Cut</span></button><button class="btn " title="Copy"><svg class="i"><use href="#copy"/></svg><span>Copy</span></button><button class="btn " title="Paste"><svg class="i"><use href="#paste"/></svg><span>Paste</span></button><button class="btn " title="Delete"><svg class="i"><use href="#trash"/></svg><span>Delete</span></button><button class="btn " title="Align"><svg class="i"><use href="#align"/></svg><span>Align</span></button></div><div class="cap">Edit</div></div>
+      <div class="grp"><div class="btns"><button class="btn " title="Group"><svg class="i"><use href="#group"/></svg><span>Group</span></button><button class="btn " title="Clone"><svg class="i"><use href="#clone"/></svg><span>Clone</span></button><button class="btn " title="Ungroup"><svg class="i"><use href="#ungroup"/></svg><span>Ungroup</span></button></div><div class="cap">Groups</div></div>
+    </div>
+    <div class="pane p2">
+      <div class="grp"><div class="btns"><button class="btn on" title="Library"><svg class="i"><use href="#library"/></svg><span>Library</span></button><button class="btn " title="Add component"><svg class="i"><use href="#search"/></svg><span>Add component</span></button></div><div class="cap">Components</div></div>
+      <div class="grp"><div class="btns"><button class="btn " title="Chart"><svg class="i"><use href="#chart"/></svg><span>Chart</span></button><button class="btn " title="Table"><svg class="i"><use href="#table"/></svg><span>Table</span></button><button class="btn " title="Text"><svg class="i"><use href="#text"/></svg><span>Text</span></button></div><div class="cap">Widgets</div></div>
+    </div>
+    <div class="pane p3">
+      <div class="grp"><div class="btns"><button class="btn " title="Profiles"><svg class="i"><use href="#profiles"/></svg><span>Profiles</span></button><button class="btn " title="Timeline"><svg class="i"><use href="#timeline"/></svg><span>Timeline</span></button><button class="btn " title="Transient"><svg class="i"><use href="#transient"/></svg><span>Transient</span></button><button class="btn " title="Scenarios"><svg class="i"><use href="#scenarios"/></svg><span>Scenarios</span></button><button class="btn " title="Sweeps"><svg class="i"><use href="#sweeps"/></svg><span>Sweeps</span></button><button class="btn " title="SPICE"><svg class="i"><use href="#spice"/></svg><span>SPICE</span></button></div><div class="cap">Panels</div></div>
+    </div>
+    <div class="app"><div class="btns"><button class="btn " title="Capture bug"><svg class="i"><use href="#bug"/></svg><span>Capture bug</span></button><button class="btn " title="Settings"><svg class="i"><use href="#gear"/></svg><span>Settings</span></button><button class="btn donate" title="Donate"><svg class="i"><use href="#heart"/></svg><span>Donate</span></button></div><div class="cap">Program</div></div>
+  </div>
+</header>
+<main class="field">
+  <svg class="wires" aria-hidden="true">
+    <path d="M200 268 H250 V168 H300"/>
+    <path d="M200 268 H250 V368 H300"/>
+    <path d="M460 168 H510 V108 H560"/>
+    <path d="M460 168 H510 V248 H560"/>
+    <path d="M720 248 H800"/>
+    <path d="M460 368 H560"/>
+    <circle cx="250" cy="268" r="4"/>
+    <circle cx="510" cy="168" r="4"/>
+  </svg>
+
+  <div class="block src" style="left:40px; top:230px">
+    <b>Battery</b><small>Voltage source</small>
+    <div class="val"><i>V</i> 24 V</div>
+    <span class="port out"></span>
+  </div>
+
+  <div class="block conv sel" style="left:300px; top:130px">
+    <b>Buck 5 V</b><small>DC-DC converter</small>
+    <div class="val"><i>η</i> 92 %</div>
+    <span class="port in"></span><span class="port out"></span>
+  </div>
+
+  <div class="block conv" style="left:300px; top:330px">
+    <b>Boost 12 V</b><small>DC-DC converter</small>
+    <div class="val"><i>η</i> 88 %</div>
+    <span class="port in"></span><span class="port out"></span>
+  </div>
+
+  <div class="block load" style="left:560px; top:70px">
+    <b>Sensors</b><small>Constant current</small>
+    <div class="val"><i>I</i> 0.12 A</div>
+    <span class="port in"></span>
+  </div>
+
+  <div class="block conv" style="left:560px; top:210px">
+    <b>LDO 3.3 V</b><small>Linear regulator</small>
+    <div class="val"><i>η</i> 66 %</div>
+    <span class="badge">low η</span>
+    <span class="port in"></span><span class="port out"></span>
+  </div>
+
+  <div class="block load" style="left:800px; top:210px">
+    <b>MCU</b><small>Constant power</small>
+    <div class="val"><i>P</i> 0.4 W</div>
+    <span class="port in"></span>
+  </div>
+
+  <div class="block load" style="left:560px; top:330px">
+    <b>Motor</b><small>Constant current</small>
+    <div class="val"><i>I</i> 1.5 A</div>
+    <span class="port in"></span>
+  </div>
+
+  <div class="zoom"><span>+</span><span>−</span><span>⤢</span></div>
+  <div class="totals">
+    <span>Sources<b>24.6 W</b></span>
+    <span>Loads<b>19.8 W</b></span>
+    <span>Loss<b>4.8 W</b></span>
+    <span>η<b>80.5 %</b></span>
+  </div>
+</main>
+<aside class="side"><div class="side-head"><small>Selected block</small>
+    <h2>Buck 5 V <span class="chip">Converter</span></h2></div><div class="side-body">
+    <section class="sec">
+      <h3>General</h3>
+      <div class="row"><label>Name</label><div class="field-box focus">Buck 5 V</div></div>
+      <div class="row"><label>Component</label><div class="field-box">DC-DC buck 5 V <i>▾</i></div></div>
+      <div class="row"><label>Enabled</label><div class="field-box">On <i>▾</i></div></div>
+    </section>
+    <section class="sec">
+      <h3>Parameters</h3>
+      <div class="row"><label>Output voltage</label><div class="field-box">5 <i>V</i></div></div>
+      <div class="row"><label>Max output current</label><div class="field-box">3 <i>A</i></div></div>
+      <div class="row"><label>Quiescent current</label><div class="field-box">45 <i>µA</i></div></div>
+      <div class="row"><label>Efficiency</label><div class="field-box">curve <i>▾</i></div></div>
+    </section>
+    <section class="sec">
+      <h3>Result · Nominal</h3>
+      <div class="stats">
+        <div class="stat"><span>Input power</span><b>6.52 <i>W</i></b></div>
+        <div class="stat"><span>Output power</span><b>6.00 <i>W</i></b></div>
+        <div class="stat"><span>Loss</span><b>0.52 <i>W</i></b></div>
+        <div class="stat"><span>Efficiency</span><b>92.0 <i>%</i></b></div>
+      </div>
+      <div class="meter"><div></div></div>
+      <div class="note">Output load: 1.2 A of 3 A (40 %)</div>
+    </section>
+    <section class="sec">
+      <h3>Findings</h3>
+      <div class="finding"><svg class="i"><use href="#warn"/></svg>
+        <div><b>LDO 3.3 V wastes power</b><span>Efficiency 66 %: it drops 1.7 V. A buck converter would lose less.</span></div></div>
+    </section></div><div class="side-foot"><span class="ok"></span>Calculated · own engine · 3 ms<span class="spacer"></span>⊗ 0 &nbsp;⚠ 1</div></aside>
+
+</body>
+</html>

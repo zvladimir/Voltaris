@@ -1,0 +1,26 @@
+{
+  "id": "converter.ldo",
+  "version": 1,
+  "name": {
+    "en": "LDO",
+    "ru": "LDO",
+    "eo": "LDO"
+  },
+  "category": "Converters",
+  "kind": "Converter",
+  "params": {
+    "vout": 3.3,
+    "efficiency": 1.0,
+    "rout": 0.0,
+    "cout": 0.0
+  },
+  "formulas": {
+    "efficiency": "min(1, vout / Vin)"
+  },
+  "limits": {},
+  "note": {
+    "en": "Efficiency is Vout / Vin: the dropped voltage is burnt in the pass element.",
+    "ru": "КПД равен Vout / Vin: разность напряжений рассеивается в регулирующем элементе.",
+    "eo": "Efikeco estas Vout / Vin: la falinta tensio brulas en la regula elemento."
+  }
+}

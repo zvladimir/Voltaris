@@ -1,0 +1,26 @@
+{
+  "id": "custom.source-curve",
+  "version": 1,
+  "name": {
+    "en": "Custom source (output curve)",
+    "ru": "Свой источник (выходная кривая)",
+    "eo": "Propra fonto (eliga kurbo)"
+  },
+  "category": "Sources",
+  "kind": "Custom",
+  "params": {
+    "voltage": 12.0,
+    "rint": 0.1
+  },
+  "ports": [
+    {
+      "name": "out",
+      "direction": "Out"
+    }
+  ],
+  "custom": {
+    "currents": {
+      "out": "(V_out - voltage) / rint"
+    }
+  }
+}

@@ -1,0 +1,510 @@
+/* Bottom panels: sweeps, scenarios, SPICE, problems. */
+
+.sweep-panel {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(260px, 0.8fr) minmax(420px,
+    2fr);
+  gap: 16px;
+  height: 100%;
+  padding: 10px 14px;
+  overflow: hidden;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.sweep-panel > div {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.sweep-panel h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.axis-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 0.7fr 0.7fr 0.7fr 18px 28px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.axis-row input,
+.axis-row select {
+  min-width: 0;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--canvas);
+  color: var(--fg);
+  font: inherit;
+}
+
+.axis-row input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.axis-row em {
+  font-style: normal;
+  opacity: 0.7;
+}
+
+.sweep-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sweep-runs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run-counts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sweep-runs li {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.sweep-runs li.selected {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.sweep-panel .bad {
+  color: var(--danger);
+}
+
+.stale-tag {
+  padding: 0 6px;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  color: var(--warn-text);
+  font-size: 11px;
+}
+
+.sweep-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.sweep-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  text-align: left;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.sweep-table th,
+.sweep-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.case-state {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--border);
+  font-size: 11px;
+}
+
+.case-state.Running {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.case-state.Done {
+  background: var(--ok);
+  color: var(--on-accent);
+}
+
+.case-state.Failed,
+.case-state.Timeout {
+  background: var(--danger);
+  color: var(--on-accent);
+}
+
+.case-error {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.scenario-panel {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.4fr) minmax(360px,
+    1.4fr);
+  gap: 16px;
+  height: 100%;
+  padding: 10px 14px;
+  overflow: hidden;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.scenario-panel > div {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.scenario-panel h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.scenario-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.scenario-panel th,
+.scenario-panel td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.scenario-panel td select {
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--canvas);
+  color: var(--fg);
+  font: inherit;
+}
+
+.scenario-row,
+.scenario-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.scenario-row.selected {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-radius: 4px;
+}
+
+.scenario-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.comparison button {
+  margin-bottom: 8px;
+}
+
+.netlist-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 14px;
+  overflow: hidden;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.netlist-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.netlist-bar h3 {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.netlist-bar button {
+  margin-left: auto;
+}
+
+.netlist-text {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--canvas);
+  color: var(--fg);
+  font: 12px/1.5 ui-monospace, monospace;
+  user-select: text;
+  white-space: pre;
+}
+
+.diagnostics ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.diagnostics li {
+  margin-bottom: 8px;
+  padding-left: 8px;
+  border-left: 3px solid var(--border);
+}
+
+.diagnostics li.is-error {
+  border-left-color: var(--danger);
+}
+
+.diagnostics li.is-warning {
+  border-left-color: var(--warn);
+}
+
+.diagnostics li.is-info {
+  border-left-color: var(--accent);
+}
+
+.diagnostics .problem-hint {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.diagnostics pre {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+button.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.diagnostics li.info {
+  border-left-color: var(--accent);
+}
+
+.diagnostics .counts b {
+  margin-left: 6px;
+}
+
+.warn {
+  color: var(--warn-text);
+}
+
+.profiles-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(280px, 1fr) minmax(320px,
+    1.4fr);
+  gap: 16px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  overflow: hidden;
+}
+
+.profiles-panel > div {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.profile-row.selected {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.profile-row .plain {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+}
+
+.profile-none {
+  grid-column: 2 / -1;
+}
+
+.field.check {
+  grid-template-columns: 20px 1fr;
+}
+
+.chart {
+  width: 100%;
+}
+
+.timeline-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.5fr) minmax(0, 3fr);
+  gap: 16px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  overflow: hidden;
+}
+
+.timeline-panel > div {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.timeline-runs {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-runs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.timeline-runs li.selected {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.timeline-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.timeline-charts h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chart-head {
+  display: flex;
+  gap: 6px;
+}
+
+.timeline-tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.timeline-tables table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.timeline-tables th,
+.timeline-tables td {
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.u-legend {
+  font-size: 11px;
+  text-align: left;
+}
+
+.u-legend .u-series {
+  padding: 1px 6px;
+}
+
+.u-legend th {
+  font-weight: 400;
+  color: var(--fg);
+}
+
+/* Reliability: cut sets and injected faults */
+.reliability-panel {
+  overflow: auto;
+}
+
+.reliability-panel h4 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+}
+
+.reliability .reliability-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 13px;
+  list-style: disc;
+}
+
+.reliability .reliability-list li {
+  margin-bottom: 4px;
+  padding-left: 0;
+  border-left: none;
+}
+
+.reliability .reliability-list ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  list-style: circle;
+}
+
+/* Reliability: one row per injected fault */
+.reliability-table-wrap {
+  overflow: auto;
+}
+
+.reliability-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.reliability-matrix th,
+.reliability-matrix td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.reliability-matrix th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reliability-matrix td:first-child {
+  white-space: nowrap;
+}

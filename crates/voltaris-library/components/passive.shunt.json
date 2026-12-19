@@ -1,0 +1,15 @@
+{
+  "id": "passive.shunt",
+  "version": 1,
+  "name": {
+    "en": "Shunt",
+    "ru": "Шунт",
+    "eo": "Ŝunto"
+  },
+  "category": "Passive",
+  "kind": "Shunt",
+  "params": {
+    "resistance": 0.0
+  },
+  "limits": {}
+}

@@ -1,0 +1,16 @@
+[package]
+name = "voltaris-ngspice"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "ngspice backend for Voltaris: netlist text, the ngspice process, reading its output."
+
+[dependencies]
+voltaris-model.workspace = true
+voltaris-circuit.workspace = true
+voltaris-solver.workspace = true
+tempfile = "3"
+
+[lints]
+workspace = true

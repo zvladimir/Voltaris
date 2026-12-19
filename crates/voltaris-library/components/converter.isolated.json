@@ -1,0 +1,24 @@
+{
+  "id": "converter.isolated",
+  "version": 1,
+  "name": {
+    "en": "Isolated DC/DC",
+    "ru": "Изолированный DC/DC",
+    "eo": "Izolita DC/DC"
+  },
+  "category": "Converters",
+  "kind": "Converter",
+  "params": {
+    "vout": 12.0,
+    "efficiency": 1.0,
+    "rout": 0.0,
+    "cin": 0.0,
+    "cout": 0.0
+  },
+  "limits": {},
+  "note": {
+    "en": "Example: 24 V in, 12 V out. Set the output voltage and the input range for your converter.",
+    "ru": "Пример: 24 В на входе, 12 В на выходе. Задайте выходное напряжение и входной диапазон для своего преобразователя.",
+    "eo": "Ekzemplo: 24 V enire, 12 V elire. Agordu la eligan tension kaj la enigan intervalon por via konvertilo."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "source.ideal",
+  "version": 1,
+  "name": {
+    "en": "Voltage source",
+    "ru": "Источник напряжения",
+    "eo": "Tensia fonto"
+  },
+  "category": "Sources",
+  "kind": "Source",
+  "params": {
+    "voltage": 12.0,
+    "resistance": 0.0
+  },
+  "note": {
+    "en": "Set the voltage, the internal resistance (droop) and the range (min / max for scenarios) in the settings; this one block stands in for batteries, adapters and ports. With zero resistance parallel sources need a droop or a diode.",
+    "ru": "Задайте напряжение, внутреннее сопротивление (просадку) и диапазон (мин/макс для сценариев) в свойствах; один такой блок заменяет батареи, адаптеры и порты. Если сопротивление равно нулю, для параллельного включения источников нужны просадка или диод.",
+    "eo": "Agordu la tension, la internan rezistancon (falon) kaj la intervalon (min / maks por scenaroj) en la agordoj; ĉi tiu unu bloko anstataŭas kuirilarojn, adaptilojn kaj havenojn. Kun nula rezistanco paralelaj fontoj bezonas falon aŭ diodon."
+  },
+  "ranges": {
+    "voltage": {
+      "min": 10.8,
+      "max": 13.2
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "custom.converter-table",
+  "version": 1,
+  "name": {
+    "en": "Custom converter (efficiency table)",
+    "ru": "Свой преобразователь (таблица КПД)",
+    "eo": "Propra konvertilo (efikeca tabelo)"
+  },
+  "category": "Converters",
+  "kind": "Custom",
+  "params": {
+    "vset": 5.0,
+    "rout": 0.01
+  },
+  "custom": {
+    "defs": [
+      {
+        "name": "vref",
+        "formula": "vset * min(1, max(V_in, 0) / 0.5)"
+      },
+      {
+        "name": "iout",
+        "formula": "max((vref - V_out) / rout, 0)"
+      },
+      {
+        "name": "eta",
+        "formula": "eta_table(iout, V_in)"
+      }
+    ],
+    "currents": {
+      "in": "iout * V_out / (eta * max(V_in, 0.1))",
+      "out": "(V_out - vref) / rout"
+    },
+    "tables": {
+      "eta_table": {
+        "xs": [
+          0.0,
+          0.5,
+          1.0,
+          2.0
+        ],
+        "ys": [
+          8.0,
+          12.0,
+          24.0
+        ],
+        "values": [
+          0.8,
+          0.88,
+          0.9,
+          0.88,
+          0.82,
+          0.9,
+          0.93,
+          0.91,
+          0.78,
+          0.87,
+          0.9,
+          0.89
+        ]
+      }
+    }
+  }
+}

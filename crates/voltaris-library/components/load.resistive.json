@@ -1,0 +1,15 @@
+{
+  "id": "load.resistive",
+  "version": 1,
+  "name": {
+    "en": "Resistive load",
+    "ru": "Резистивная нагрузка",
+    "eo": "Rezista ŝarĝo"
+  },
+  "category": "Loads",
+  "kind": "Load",
+  "params": {
+    "power": 0.0,
+    "resistance": 100.0
+  }
+}

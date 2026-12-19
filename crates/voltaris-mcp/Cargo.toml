@@ -1,0 +1,29 @@
+[package]
+name = "voltaris-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "MCP server inside Voltaris: an AI agent edits and calculates the open project through tools."
+
+[features]
+# Derives `specta::Type` for the settings so the IPC layer can export TypeScript bindings.
+specta = ["dep:specta"]
+
+[dependencies]
+voltaris-core.workspace = true
+voltaris-model.workspace = true
+voltaris-engine.workspace = true
+voltaris-analysis.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# A small blocking HTTP server: the core is blocking too, so no async runtime is needed.
+tiny_http = "0.12"
+getrandom = "0.3"
+specta = { version = "=2.0.0-rc.25", features = ["derive", "uuid"], optional = true }
+
+[dev-dependencies]
+voltaris-jobs.workspace = true
+
+[lints]
+workspace = true

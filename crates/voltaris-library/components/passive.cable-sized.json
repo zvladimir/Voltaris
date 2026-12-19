@@ -1,0 +1,32 @@
+{
+  "id": "passive.cable-sized",
+  "version": 1,
+  "name": {
+    "en": "Cable / bus bar by size",
+    "ru": "Кабель / шина по размерам",
+    "eo": "Kablo / buso laŭ grandeco"
+  },
+  "category": "Passive",
+  "kind": "Cable",
+  "params": {
+    "resistance": 0.0
+  },
+  "limits": {},
+  "geometry": {
+    "shape": "Round",
+    "diameter": 0.0016,
+    "width": 0.02,
+    "thickness": 0.003,
+    "area": 2e-06,
+    "length": 1.0,
+    "material": "Copper",
+    "resistivity": 1.724e-08,
+    "temp_coeff": 0.00393,
+    "temperature": 20.0
+  },
+  "note": {
+    "en": "The resistance is computed from the shape (round, rectangular or a given cross-section), the length, the material and the temperature. Check the current limit against your conductor: it is not computed.",
+    "ru": "Сопротивление вычисляется по форме (круг, прямоугольник или заданное сечение), длине, материалу и температуре. Предельный ток задаётся вручную: программа не рассчитывает его по размерам.",
+    "eo": "La rezistanco estas kalkulata el la formo (ronda, ortangula aŭ donita sekco), la longo, la materialo kaj la temperaturo. Kontrolu la kurentan limon mem kontraŭ via konduktilo: ĝi ne estas kalkulata."
+  }
+}

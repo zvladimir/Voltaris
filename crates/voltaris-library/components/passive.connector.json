@@ -1,0 +1,22 @@
+{
+  "id": "passive.connector",
+  "version": 1,
+  "name": {
+    "en": "Connector",
+    "ru": "Разъём",
+    "eo": "Konektilo"
+  },
+  "category": "Passive",
+  "kind": "Connector",
+  "params": {
+    "pins": 2.0,
+    "resistance": 0.0,
+    "i_max": 0.0
+  },
+  "limits": {},
+  "note": {
+    "en": "Each pin is its own series contact: set the number of pins, the resistance of one pin and its current rating. The loss of the block is the sum over the pins.",
+    "ru": "Каждый пин — отдельный последовательный контакт: задайте число пинов, сопротивление одного пина и его предельный ток. Потери блока складываются по всем пинам.",
+    "eo": "Ĉiu pinglo estas propra seria kontakto: agordu la nombron de pingloj, la rezistancon de unu pinglo kaj ĝian kurentan limon. La perdo de la bloko estas la sumo super la pingloj."
+  }
+}

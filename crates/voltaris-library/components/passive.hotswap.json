@@ -1,0 +1,23 @@
+{
+  "id": "passive.hotswap",
+  "version": 1,
+  "name": {
+    "en": "Hot-swap",
+    "ru": "Горячая замена",
+    "eo": "Varmŝanĝo"
+  },
+  "category": "Passive",
+  "kind": "HotSwap",
+  "params": {
+    "ron": 0.0,
+    "ilimit": 0.0,
+    "ramp": 0.0,
+    "uvlo": 0.0
+  },
+  "limits": {},
+  "note": {
+    "en": "Soft start over the turn-on time, a current limit and an undervoltage lockout. Set the limit, the turn-on time and the lockout in the settings; in a transient run it holds the inrush into the load capacitance to the current limit.",
+    "ru": "Плавный пуск, ограничение тока и защита от пониженного напряжения. Порог ограничения тока, время включения и порог отключения задаются в свойствах; в переходном процессе блок удерживает ток заряда ёмкости нагрузки на уровне ограничения.",
+    "eo": "Mola ekstarto dum la ŝaltiĝa tempo, kurenta limo kaj sub-tensia protekto. Agordu la limon, la ŝaltiĝan tempon kaj la sojlon en la agordoj; en transira kuro ĝi tenas la enŝaltan kurenton en la ŝarĝa kapacitanco je la limo."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "custom.load-table",
+  "version": 1,
+  "name": {
+    "en": "Custom load (current by voltage table)",
+    "ru": "Своя нагрузка (ток по таблице напряжения)",
+    "eo": "Propra ŝarĝo (kurento laŭ tensia tabelo)"
+  },
+  "category": "Loads",
+  "kind": "Custom",
+  "params": {},
+  "ports": [
+    {
+      "name": "in",
+      "direction": "In"
+    }
+  ],
+  "custom": {
+    "currents": {
+      "in": "draw(V_in)"
+    },
+    "tables": {
+      "draw": {
+        "xs": [
+          0.0,
+          3.0,
+          5.0,
+          12.0
+        ],
+        "values": [
+          0.0,
+          0.2,
+          0.5,
+          0.6
+        ]
+      }
+    }
+  }
+}

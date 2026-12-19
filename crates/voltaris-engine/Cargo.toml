@@ -1,0 +1,21 @@
+[package]
+name = "voltaris-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+# Derives `specta::Type` so the IPC layer can export TypeScript bindings.
+specta = ["dep:specta", "voltaris-model/specta"]
+
+[dependencies]
+voltaris-model.workspace = true
+voltaris-circuit.workspace = true
+voltaris-ngspice.workspace = true
+voltaris-solver.workspace = true
+serde.workspace = true
+specta = { version = "=2.0.0-rc.25", features = ["derive", "uuid"], optional = true }
+
+[lints]
+workspace = true

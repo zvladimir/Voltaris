@@ -1,0 +1,17 @@
+[package]
+name = "voltaris-project"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+voltaris-engine.workspace = true
+voltaris-model.workspace = true
+serde.workspace = true
+ron = "0.10"
+tempfile = "3"
+serde_json.workspace = true
+
+[lints]
+workspace = true
